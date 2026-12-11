@@ -146,6 +146,8 @@ export type ProjectBlock = {
     }
     linkLabel: LocalizedString
     linkUrl: string
+    /** Optional per-language URL for the main button (e.g. the shop in EN / DE / RU); falls back to `linkUrl`. */
+    linkUrlByLang?: LocalizedString
     align: "left" | "right"
     /** Status pill above the title. Omitted = "Live" (legacy default); tone "none" hides it. */
     badge?: {

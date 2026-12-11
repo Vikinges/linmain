@@ -22,11 +22,11 @@ const SITE_URL = process.env.NEXTAUTH_URL?.startsWith("http")
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "LinArt Labs — Private IoT, Cloud & AI from Bavaria",
+    default: "LinArt Labs — Smart Devices, IoT Cloud & Rental Automation from Bavaria",
     template: "%s · LinArt Labs",
   },
   description:
-    "LinArt Labs builds and hosts IoT platforms, smart-lock automation for rentals, private cloud and AI assistants on our own servers in Germany. No US cloud, no data resale.",
+    "LinArt Labs hand-builds CO₂ and noise monitors and smart-lock gateways, and runs the IoT cloud, rental host app, private cloud and AI assistants behind them on our own servers in Germany. No US cloud, no data resale.",
   applicationName: "LinArt Labs",
   keywords: [
     "LinArt",
@@ -34,7 +34,8 @@ export const metadata: Metadata = {
     "smart lock rental automation",
     "private cloud Germany",
     "AI consultant self-hosted",
-    "Sensor Hub",
+    "Mini Display Hub",
+    "CO2 monitor",
     "QR generator",
     "Bavaria",
   ],
@@ -42,19 +43,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "LinArt Labs",
-    title: "LinArt Labs — Private IoT, Cloud & AI from Bavaria",
+    title: "LinArt Labs — Smart Devices, IoT Cloud & Rental Automation from Bavaria",
     description:
-      "IoT platform, smart-lock automation, private cloud and AI assistants — hosted on our own hardware in Germany.",
+      "CO₂ & noise monitors, smart-lock automation for rentals, IoT cloud and AI assistants — hosted on our own hardware in Germany.",
     url: SITE_URL,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "LinArt Labs — private IoT, cloud and AI from Bavaria" }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "LinArt Labs — smart devices, IoT cloud and rental automation from Bavaria" }],
     locale: "en_US",
     alternateLocale: ["de_DE", "ru_RU"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LinArt Labs — Private IoT, Cloud & AI from Bavaria",
+    title: "LinArt Labs — Smart Devices, IoT Cloud & Rental Automation from Bavaria",
     description:
-      "IoT platform, smart-lock automation, private cloud and AI assistants — hosted on our own hardware in Germany.",
+      "CO₂ & noise monitors, smart-lock automation for rentals, IoT cloud and AI assistants — hosted on our own hardware in Germany.",
     images: ["/og-image.jpg"],
   },
   robots: { index: true, follow: true },

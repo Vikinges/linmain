@@ -1490,6 +1490,12 @@ function BlockFields({
               />
             </div>
           </div>
+          <LocalizedInput
+            label="Button URL per language (optional, overrides the URL above)"
+            value={block.data.linkUrlByLang ?? { en: "", de: "", ru: "" }}
+            language={language}
+            onChange={(value) => updateData({ ...block.data, linkUrlByLang: value })}
+          />
           <div className="grid gap-4 md:grid-cols-2">
             <LocalizedInput
               label="Secondary Button Label"

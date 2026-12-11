@@ -322,6 +322,18 @@ Each subdomain running as an independent service must have its own Impressum and
 
 ## Change Log
 
+### 2026-12-11 (v1.33) — sales first: hardware on top, blocks sorted by priority
+
+- New project block **hardware** right after the hero: Mini Display Hub v2 (real photo `public/assets/mini-display-hub-v2.jpg`, local IP blurred), €99 instead of €150, v1 €89, honest feature list (SCD30 NDIR CO₂, noise level only — nothing recorded, Apple Home / Home Assistant, offline, sound alarm). Main button → shop product page per language.
+- Project blocks: optional `linkUrlByLang` for the main button (renderer + block editor field), like `secondaryLink.urlByLang`.
+- CRM-IoT card gets the Mini Rental Kit paragraph (€389: v2, lock with keypad, 3 Zigbee plugs, LockerHub, ZigHub, 6 months cloud for 1 property); "LockHub" → "LockerHub" everywhere.
+- Hero names the hardware (new subtitle / description, CTA "See devices" → `#projects` = the hardware block). Meta title/description updated in `src/app/layout.tsx`.
+- Portfolio "View Projects / Live maps…" → "AI & apps"; the duplicate "Smart Hub Store" card is removed (the hardware block links to the shop).
+- Home order (`SALES_ORDER` in `migrations.ts`): hero, hardware, crm-iot, iot-server, coldart, portfolio, cloud-services, duet, entertainment, about, callout, contact; blocks added in the editor stay before "about".
+- All iOS apps of the developer account are on the page: new cards **LiNet Gefahr-Mesh** (id6834845586) and **LSC LED Doc** (id6783413456) after the Smart Home app; banners `public/assets/app-linet-gefahr-mesh.jpg`, `app-lsc-led-doc.jpg` (App Store screenshots, demo data), icons in `public/assets/brands/`.
+- New portfolio block **open-source** (after Duet): LinArt Diktat, Wissen, Belege, 3D Studio — github.com/Vikinges, Apache-2.0; brand keys `oss-*`, `linet`, `lsc-led-doc` in `brand-mark.tsx`.
+- Live migration `v1.33-sales-first` (`applySalesFirstV133`, also applied to the seed); only replaces hero texts still equal to the v1.24 defaults.
+
 ### 2026-10-28 (v1.32) — company landline instead of any mobile
 
 - The only published phone is the company landline **+49 9175 9069642** (`COMPANY_PHONE` in `migrations.ts`, owner 2026-10-28); the owner's mobile must not appear anywhere.

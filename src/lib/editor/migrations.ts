@@ -30,6 +30,7 @@ const AI_OPERATOR_V129 = "v1.29-ai-operator-app"
 const DUET_V130 = "v1.30-duet-file-manager"
 const BRAND_LOGOS_V131 = "v1.31-brand-logos"
 const COMPANY_PHONE_V132 = "v1.32-company-landline"
+const SALES_FIRST_V133 = "v1.33-sales-first"
 const BG_POSTER = "/assets/bg-poster.jpg"
 export const PRIVATE_CLOUD_IMAGE = "/assets/private-cloud.jpeg"
 
@@ -1127,6 +1128,356 @@ export function applyDuetV130(blocks: PageBlock[]): { blocks: PageBlock[]; chang
   return { blocks: next, changed: true }
 }
 
+// ---------------------------------------------------------------------------
+// v1.33: sales first — hardware on top, then rentals, then the cloud services
+// ---------------------------------------------------------------------------
+
+const SHOP = "https://shop.linart.club"
+const shopUrl = (path: string) => L(`${SHOP}/en${path}`, `${SHOP}/de${path}`, `${SHOP}/ru${path}`)
+
+export const SALES_COPY = {
+  hero: {
+    subtitle: L(
+      "Devices, IoT cloud and rental automation from Bavaria",
+      "Geräte, IoT-Cloud und Vermieter-Automatik aus Bayern",
+      "Устройства, IoT-облако и автоматизация аренды из Баварии"
+    ),
+    description: L(
+      "<p>We hand-build CO₂ and noise monitors, smart-lock and Zigbee gateways, and run the platform they connect to: an IoT cloud, a host app for holiday rentals, private cloud and AI assistants — on our own servers in Germany. No US clouds, no data resale.</p>",
+      "<p>Wir bauen CO₂- und Lärmmonitore, Smart-Lock- und Zigbee-Gateways von Hand und betreiben die Plattform dahinter: IoT-Cloud, Gastgeber-App für Ferienwohnungen, Private Cloud und KI-Assistenten — auf eigenen Servern in Deutschland. Keine US-Clouds, kein Datenverkauf.</p>",
+      "<p>Мы вручную собираем мониторы CO₂ и шума, шлюзы для умных замков и Zigbee и держим платформу, к которой они подключаются: IoT-облако, приложение для посуточной аренды, приватное облако и ИИ-ассистентов — на своих серверах в Германии. Без облаков США и без перепродажи данных.</p>"
+    ),
+    primaryCta: L("See devices", "Geräte ansehen", "Смотреть устройства"),
+  },
+  hardware: {
+    badge: L("New · €99 instead of €150", "Neu · 99 € statt 150 €", "Новинка · 99 € вместо 150 €"),
+    title: L(
+      "Mini Display Hub v2 — air and noise at a glance",
+      "Mini Display Hub v2 — Luft und Lärm auf einen Blick",
+      "Mini Display Hub v2 — воздух и шум с одного взгляда"
+    ),
+    description: L(
+      "<p>A small touch-screen device for the desk or the wall, hand-built in Bavaria. It shows when to air the room and warns when it gets too loud — with or without the internet.</p>" +
+        "<ul><li><strong>Real CO₂</strong> — Sensirion SCD30 NDIR sensor, plus temperature and humidity</li>" +
+        "<li><strong>Noise in dB(A)</strong> with a quiet-hours alarm — only the level is measured, nothing is recorded</li>" +
+        "<li><strong>Apple Home &amp; Home Assistant</strong> — or fully offline with its own web interface</li>" +
+        "<li><strong>Sound alarm</strong> for stuffy air or noise, your name 3D-printed on the case</li></ul>" +
+        "<p><strong>€99</strong> instead of €150 · v1 without the noise meter: €89 · ships from Bavaria in 1–2 working days, 30-day returns.</p>",
+      "<p>Ein kleines Gerät mit Touchscreen für Schreibtisch oder Wand, von Hand gebaut in Bayern. Es zeigt, wann gelüftet werden sollte, und warnt, wenn es zu laut wird — mit oder ohne Internet.</p>" +
+        "<ul><li><strong>Echtes CO₂</strong> — Sensirion-SCD30-NDIR-Sensor, dazu Temperatur und Luftfeuchte</li>" +
+        "<li><strong>Lärm in dB(A)</strong> mit Alarm für die Ruhezeit — gemessen wird nur der Pegel, nichts wird aufgenommen</li>" +
+        "<li><strong>Apple Home &amp; Home Assistant</strong> — oder komplett offline mit eigener Weboberfläche</li>" +
+        "<li><strong>Tonsignal</strong> bei schlechter Luft oder Lärm, Ihr Name im 3D-Druck auf dem Gehäuse</li></ul>" +
+        "<p><strong>99 €</strong> statt 150 € · v1 ohne Lärmmessung: 89 € · Versand aus Bayern in 1–2 Werktagen, 30 Tage Rückgabe.</p>",
+      "<p>Небольшое устройство с сенсорным экраном для стола или стены, собрано вручную в Баварии. Показывает, когда пора проветрить, и предупреждает, когда становится слишком шумно — с интернетом и без.</p>" +
+        "<ul><li><strong>Настоящий CO₂</strong> — NDIR-датчик Sensirion SCD30, плюс температура и влажность</li>" +
+        "<li><strong>Шум в дБ(A)</strong> с сигналом в часы тишины — измеряется только уровень, ничего не записывается</li>" +
+        "<li><strong>Apple Home и Home Assistant</strong> — или полностью офлайн со своим веб-интерфейсом</li>" +
+        "<li><strong>Звуковой сигнал</strong> при душном воздухе или шуме, ваше имя 3D-печатью на корпусе</li></ul>" +
+        "<p><strong>99 €</strong> вместо 150 € · v1 без шумомера: 89 € · отправка из Баварии за 1–2 рабочих дня, 30 дней на возврат.</p>"
+    ),
+    imageUrl: "/assets/mini-display-hub-v2.jpg",
+    imageAlt: L(
+      "Mini Display Hub v2 with CO₂, temperature, humidity and noise on the screen",
+      "Mini Display Hub v2 mit CO₂, Temperatur, Luftfeuchte und Lärm auf dem Bildschirm",
+      "Mini Display Hub v2: CO₂, температура, влажность и шум на экране"
+    ),
+    linkLabel: L("Buy — €99", "Kaufen — 99 €", "Купить — 99 €"),
+    linkUrl: `${SHOP}/en/products/mini-display-hub-v2`,
+    linkUrlByLang: shopUrl("/products/mini-display-hub-v2"),
+    secondaryLabel: L("All devices in the shop", "Alle Geräte im Shop", "Все устройства в магазине"),
+    secondaryUrlByLang: shopUrl(""),
+  },
+  portfolio: {
+    title: L("AI & apps", "KI & Apps", "ИИ и приложения"),
+    subtitle: L(
+      "AI consultant, iOS apps and tools — built and hosted by us.",
+      "KI-Berater, iOS-Apps und Werkzeuge — von uns entwickelt und gehostet.",
+      "ИИ-консультант, iOS-приложения и инструменты — разработаны и размещены у нас."
+    ),
+  },
+  appLinet: {
+    title: L("LiNet Gefahr-Mesh (iOS)", "LiNet Gefahr-Mesh (iOS)", "LiNet Gefahr-Mesh (iOS)"),
+    description: L(
+      "<p>Warnings about hazards on your route — accidents, traffic jams, road works, ice, animals, breakdowns — even where the mobile network ends: in the Alps, in rural Bavaria, abroad without roaming.</p>" +
+        "<ul><li>Only hazards in your direction, with distance, age and number of confirmations</li>" +
+        "<li>Optional LiNet LoRa device: warnings travel car to car by radio — no mobile network needed</li>" +
+        "<li>Travel: viewpoints, camper and tent pitches, water points, workshops — reviews, photos, GPX export, offline</li>" +
+        "<li>Voice hints in German, English or Russian</li></ul><p>Free.</p>",
+      "<p>Warnt vor Gefahren auf der Strecke — Unfälle, Stau, Baustellen, Glätte, Tiere, Pannenfahrzeuge — auch dort, wo das Mobilfunknetz endet: in den Alpen, auf dem Land in Bayern, im Ausland ohne Roaming.</p>" +
+        "<ul><li>Nur Gefahren in Fahrtrichtung, mit Entfernung, Alter und Zahl der Bestätigungen</li>" +
+        "<li>Optionales LiNet-LoRa-Gerät: Warnungen gehen per Funk von Auto zu Auto — ohne Mobilfunk</li>" +
+        "<li>Reisen: Aussichtspunkte, Stellplätze für Wohnmobil und Zelt, Wasserstellen, Werkstätten — Bewertungen, Fotos, GPX-Export, offline</li>" +
+        "<li>Sprachhinweise auf Deutsch, Englisch oder Russisch</li></ul><p>Kostenlos.</p>",
+      "<p>Предупреждает об опасностях на маршруте — ДТП, пробки, ремонт дороги, гололёд, животные, сломанные машины — даже там, где нет мобильной связи: в Альпах, в баварской глубинке, за границей без роуминга.</p>" +
+        "<ul><li>Только опасности по направлению движения — с расстоянием, временем и числом подтверждений</li>" +
+        "<li>Дополнительное устройство LiNet LoRa: предупреждения передаются от машины к машине по радио — без мобильной сети</li>" +
+        "<li>Путешествия: смотровые площадки, стоянки для кемперов и палаток, вода, мастерские — отзывы, фото, экспорт GPX, офлайн</li>" +
+        "<li>Голосовые подсказки на немецком, английском или русском</li></ul><p>Бесплатно.</p>"
+    ),
+    linkUrl: "https://apps.apple.com/de/app/linet-gefahr-mesh/id6834845586",
+    imageUrl: "/assets/app-linet-gefahr-mesh.jpg",
+  },
+  appLscDoc: {
+    title: L("LSC LED Doc (iOS / iPad)", "LSC LED Doc (iOS / iPad)", "LSC LED Doc (iOS / iPad)"),
+    description: L(
+      "<p>The field companion for LED installation and service teams: service reports on site with checklists, working hours, photos and signatures — a clean branded PDF for the office, even without signal in the hall.</p>" +
+        "<ul><li>Live PDF preview while you fill in; drafts saved offline and synced later</li>" +
+        "<li>Find any report by project number, technician, customer or LED model</li>" +
+        "<li>Signature links with PIN, an AI assistant for LED datasheets, team chat</li></ul><p>Free on the App Store.</p>",
+      "<p>Der Außendienst-Begleiter für LED-Montage- und Wartungsteams: Serviceberichte direkt vor Ort mit Checklisten, Arbeitszeiten, Fotos und Unterschriften — ein sauberes, gebrandetes PDF fürs Büro, auch ohne Netz in der Halle.</p>" +
+        "<ul><li>Live-PDF-Vorschau beim Ausfüllen; Entwürfe offline gespeichert und später synchronisiert</li>" +
+        "<li>Jeden Bericht nach Projektnummer, Techniker, Kunde oder LED-Modell finden</li>" +
+        "<li>Signatur-Links mit PIN, KI-Assistent für LED-Datenblätter, Team-Chat</li></ul><p>Kostenlos im App Store.</p>",
+      "<p>Помощник выездных бригад по монтажу и обслуживанию LED-экранов: сервисные отчёты прямо на объекте — чек-листы, рабочее время, фото и подписи — и аккуратный PDF с логотипом для офиса, даже без связи в зале.</p>" +
+        "<ul><li>Живой предпросмотр PDF при заполнении; черновики хранятся офлайн и синхронизируются позже</li>" +
+        "<li>Любой отчёт находится по номеру проекта, технику, клиенту или модели LED</li>" +
+        "<li>Ссылки на подпись с PIN, ИИ-помощник по даташитам LED, чат команды</li></ul><p>Бесплатно в App Store.</p>"
+    ),
+    linkUrl: "https://apps.apple.com/de/app/lsc-led-doc/id6783413456",
+    imageUrl: "/assets/app-lsc-led-doc.jpg",
+  },
+  appStoreLabel: L("Get on the App Store", "Im App Store laden", "Скачать в App Store"),
+  openSource: {
+    title: L("Open source — free tools for your own PC", "Open Source — kostenlose Tools für den eigenen PC", "Open source — бесплатные программы для своего ПК"),
+    subtitle: L(
+      "Apache-2.0 on GitHub. Everything runs locally on your computer — no cloud, no account, no subscription.",
+      "Apache-2.0 auf GitHub. Alles läuft lokal auf Ihrem Rechner — ohne Cloud, ohne Konto, ohne Abo.",
+      "Лицензия Apache-2.0 на GitHub. Всё работает локально на вашем компьютере — без облака, аккаунта и подписки."
+    ),
+    linkLabel: L("View on GitHub", "Auf GitHub ansehen", "Открыть на GitHub"),
+    items: [
+      {
+        id: "oss-diktat",
+        title: L("LinArt Diktat", "LinArt Diktat", "LinArt Diktat"),
+        description: L(
+          "<p>Push-to-talk dictation and instant translation for Windows — works in every app, nothing leaves your PC.</p>",
+          "<p>Diktieren per Tastendruck und Sofort-Übersetzung für Windows — funktioniert in jeder App, nichts verlässt Ihren PC.</p>",
+          "<p>Диктовка по нажатию клавиши и мгновенный перевод для Windows — работает в любой программе, ничего не уходит с вашего ПК.</p>"
+        ),
+        linkUrl: "https://github.com/Vikinges/linart-diktat",
+      },
+      {
+        id: "oss-wissen",
+        title: L("LinArt Wissen", "LinArt Wissen", "LinArt Wissen"),
+        description: L(
+          "<p>Ask questions about your own documents — fully local search (bge-m3 + BM25 + a local LLM) with sources.</p>",
+          "<p>Fragen an die eigenen Dokumente — vollständig lokale Suche (bge-m3 + BM25 + lokales LLM) mit Quellenangaben.</p>",
+          "<p>Задавайте вопросы своим документам — полностью локальный поиск (bge-m3 + BM25 + локальная LLM) с источниками.</p>"
+        ),
+        linkUrl: "https://github.com/Vikinges/linart-wissen",
+      },
+      {
+        id: "oss-belege",
+        title: L("LinArt Belege", "LinArt Belege", "LinArt Belege"),
+        description: L(
+          "<p>Receipts and invoices → German EÜR bookkeeping, read by a local vision model. No cloud, no subscription.</p>",
+          "<p>Belege und Rechnungen → EÜR-Buchhaltung, gelesen von einem lokalen Vision-Modell. Ohne Cloud, ohne Abo.</p>",
+          "<p>Чеки и счета → немецкая бухгалтерия EÜR, распознаёт локальная vision-модель. Без облака и подписки.</p>"
+        ),
+        linkUrl: "https://github.com/Vikinges/linart-belege",
+      },
+      {
+        id: "oss-3d-studio",
+        title: L("LinArt 3D Studio", "LinArt 3D Studio", "LinArt 3D Studio"),
+        description: L(
+          "<p>Text or image → 3D model on your own GPU (Hunyuan3D 2.1, AMD ROCm), plus a 3D-print readiness check. Local web UI.</p>",
+          "<p>Text oder Bild → 3D-Modell auf der eigenen GPU (Hunyuan3D 2.1, AMD ROCm), dazu ein 3D-Druck-Check. Lokale Weboberfläche.</p>",
+          "<p>Текст или картинка → 3D-модель на своей видеокарте (Hunyuan3D 2.1, AMD ROCm) плюс проверка готовности к 3D-печати. Локальный веб-интерфейс.</p>"
+        ),
+        linkUrl: "https://github.com/Vikinges/linart-3d-studio",
+      },
+    ],
+  },
+  rentalKit: L(
+    `<p><strong>Hardware for your rental:</strong> <a href="${SHOP}/en/products/mini-rental-kit">Mini Rental Kit</a> — Mini Display Hub v2, smart lock with keypad, 3 Zigbee plugs, LockerHub and ZigHub, plus 6 months of LinArt Cloud for one property — €389.</p>`,
+    `<p><strong>Die Hardware dazu:</strong> <a href="${SHOP}/de/products/mini-rental-kit">Mini Rental Kit</a> — Mini Display Hub v2, Smart Lock mit Tastenfeld, 3 Zigbee-Steckdosen, LockerHub und ZigHub, dazu 6 Monate LinArt Cloud für ein Objekt — 389 €.</p>`,
+    `<p><strong>Железо для аренды:</strong> <a href="${SHOP}/ru/products/mini-rental-kit">Mini Rental Kit</a> — Mini Display Hub v2, умный замок с клавиатурой, 3 Zigbee-розетки, LockerHub и ZigHub, плюс 6 месяцев LinArt Cloud для одного объекта — 389 €.</p>`
+  ),
+}
+
+/** Mini Display Hub v2 — the product we sell right now, first after the hero. */
+export const buildHardwareBlock = (): ProjectBlock => {
+  const c = SALES_COPY.hardware
+  return {
+    id: "hardware",
+    type: "project",
+    data: {
+      title: c.title,
+      description: c.description,
+      image: { url: c.imageUrl, alt: c.imageAlt, width: 440, height: 440 },
+      linkLabel: c.linkLabel,
+      linkUrl: c.linkUrl,
+      linkUrlByLang: c.linkUrlByLang,
+      align: "left",
+      badge: { label: c.badge, tone: "live" },
+      secondaryLink: { label: c.secondaryLabel, url: `${SHOP}/en`, urlByLang: c.secondaryUrlByLang },
+      logo: "smart-hub",
+    },
+  }
+}
+
+type PortfolioItem = PortfolioBlock["data"]["items"][number]
+
+/** The iOS apps that were missing on the home page (App Store, developer Vladimir Linartas, checked 2026-12-12). */
+export const buildNewAppItems = (): PortfolioItem[] =>
+  [
+    { id: "app-linet", logo: "linet", c: SALES_COPY.appLinet },
+    { id: "app-lsc-led-doc", logo: "lsc-led-doc", c: SALES_COPY.appLscDoc },
+  ].map(({ id, logo, c }) => ({
+    id,
+    kind: "image",
+    title: c.title,
+    description: c.description,
+    embedUrl: "",
+    imageUrl: c.imageUrl,
+    imageWidth: 1200,
+    imageHeight: 620,
+    linkLabel: SALES_COPY.appStoreLabel,
+    linkUrl: c.linkUrl,
+    logo,
+  }))
+
+/** Open-source desktop tools on github.com/Vikinges (Apache-2.0). */
+export const buildOpenSourceBlock = (): PortfolioBlock => ({
+  id: "open-source",
+  type: "portfolio",
+  data: {
+    title: SALES_COPY.openSource.title,
+    subtitle: SALES_COPY.openSource.subtitle,
+    items: SALES_COPY.openSource.items.map((item) => ({
+      id: item.id,
+      kind: "image" as const,
+      title: item.title,
+      description: item.description,
+      embedUrl: "",
+      imageUrl: "",
+      linkLabel: SALES_COPY.openSource.linkLabel,
+      linkUrl: item.linkUrl,
+      logo: item.id,
+    })),
+  },
+})
+
+/** Home page order by what sells: device, rentals, IoT cloud, ColdART, AI & apps, private cloud, free tools, about. */
+const SALES_ORDER = [
+  "hero",
+  "hardware",
+  "crm-iot",
+  "iot-server",
+  "coldart",
+  "portfolio",
+  "cloud-services",
+  "duet",
+  "open-source",
+  "entertainment",
+  "about",
+  "callout",
+  "contact",
+]
+
+export function sortBySales(blocks: PageBlock[]): PageBlock[] {
+  const rank = (b: PageBlock) => {
+    const i = SALES_ORDER.indexOf(b.id)
+    // Blocks we don't know (added in the editor) stay just before "about", in their own order.
+    return i >= 0 ? i : SALES_ORDER.indexOf("about") - 0.5
+  }
+  return blocks
+    .map((block, index) => ({ block, index }))
+    .sort((a, b) => rank(a.block) - rank(b.block) || a.index - b.index)
+    .map((x) => x.block)
+}
+
+const sameAs = (value: LocalizedString | LocalizedHtml | undefined, expected: LocalizedString) =>
+  !!value && (["en", "de", "ru"] as const).every((lang) => (value[lang] || "").trim() === expected[lang].trim())
+
+/**
+ * v1.33: the device we sell goes to the top (new "hardware" block), the rental kit joins the CRM-IoT card,
+ * the hero names the hardware, the duplicate "Smart Hub Store" card goes, and the blocks are sorted by
+ * sales priority. Texts the owner changed in the editor are left alone.
+ */
+export function applySalesFirstV133(blocks: PageBlock[]): { blocks: PageBlock[]; changed: boolean } {
+  let next = blocks.map((b) => JSON.parse(JSON.stringify(b)) as PageBlock)
+  const before = JSON.stringify(next.map((b) => b.id))
+  let changed = false
+
+  if (!next.some((b) => b.id === "hardware")) {
+    next.push(buildHardwareBlock())
+    changed = true
+  }
+  if (!next.some((b) => b.id === "open-source" || (b.type === "portfolio" && b.data.items.some((i) => /github\.com\/Vikinges\/linart-diktat/.test(i.linkUrl || ""))))) {
+    next.push(buildOpenSourceBlock())
+    changed = true
+  }
+
+  for (const block of next) {
+    if (block.type === "hero") {
+      if (sameAs(block.data.subtitle, SHOWCASE_COPY.hero.subtitle)) {
+        block.data.subtitle = SALES_COPY.hero.subtitle
+        changed = true
+      }
+      if (sameAs(block.data.description, SHOWCASE_COPY.hero.description)) {
+        block.data.description = SALES_COPY.hero.description
+        changed = true
+      }
+      if (sameAs(block.data.primaryCta?.label, SHOWCASE_COPY.hero.primaryCta)) {
+        block.data.primaryCta = { ...block.data.primaryCta, label: SALES_COPY.hero.primaryCta }
+        changed = true
+      }
+    }
+    if (block.type === "project") {
+      // The product is called LockerHub (shop.linart.club), not "LockHub".
+      for (const lang of ["en", "de", "ru"] as const) {
+        const fixed = (block.data.description?.[lang] || "").replace(/\bLockHub\b/g, "LockerHub")
+        if (block.data.description && fixed !== block.data.description[lang]) {
+          block.data.description[lang] = fixed
+          changed = true
+        }
+        for (const step of block.data.steps || []) {
+          const text = (step.text?.[lang] || "").replace(/\bLockHub\b/g, "LockerHub")
+          if (step.text && text !== step.text[lang]) {
+            step.text[lang] = text
+            changed = true
+          }
+        }
+      }
+      if (block.id === "crm-iot" && !/mini-rental-kit/.test(block.data.description?.en || "")) {
+        for (const lang of ["en", "de", "ru"] as const) {
+          block.data.description[lang] = (block.data.description[lang] || "") + SALES_COPY.rentalKit[lang]
+        }
+        changed = true
+      }
+    }
+    if (block.type === "portfolio" && block.id === "portfolio") {
+      const items = block.data.items.filter(
+        (item) => !(item.id === "sensorhub" || /^https:\/\/shop\.linart\.club\/?(en|de|ru)?\/?$/.test((item.linkUrl || "").trim()))
+      )
+      // Missing iOS apps go right after the Smart Home app (or at the end).
+      for (const app of buildNewAppItems()) {
+        const appId = /id\d+/.exec(app.linkUrl)?.[0] || app.id
+        if (items.some((i) => i.id === app.id || (i.linkUrl || "").includes(appId))) continue
+        const after = items.findIndex((i) => i.id === "app-smart-home-iot" || (i.linkUrl || "").includes("id6782025663"))
+        const lastApp = items.reduce((acc, i, idx) => (i.id === "app-linet" ? idx : acc), after)
+        items.splice(lastApp >= 0 ? lastApp + 1 : items.length, 0, app)
+      }
+      if (items.length !== block.data.items.length || items.some((item, idx) => item !== block.data.items[idx])) {
+        block.data.items = items
+        changed = true
+      }
+      // "View Projects / Live maps, embedded demos …" — the maps and demos are long gone.
+      if (LEGACY_VIEW_PROJECTS.has((block.data.title?.en || "").trim()) || /^Live maps/i.test(block.data.subtitle?.en || "")) {
+        block.data.title = SALES_COPY.portfolio.title
+        block.data.subtitle = SALES_COPY.portfolio.subtitle
+        changed = true
+      }
+    }
+  }
+
+  next = sortBySales(next)
+  if (JSON.stringify(next.map((b) => b.id)) !== before) changed = true
+  return { blocks: next, changed }
+}
+
 /** v1.27: readable hero subtitle (was grey on grey) and a poster frame for the background video. */
 async function runStyleMigration(applied: string[]) {
   if (applied.includes(STYLE_V127)) return
@@ -1184,6 +1535,7 @@ export async function runHomeMigrations(pillarsHtml: LocalizedHtml) {
     { name: DUET_V130, apply: applyDuetV130 },
     { name: BRAND_LOGOS_V131, apply: applyBrandLogosV131 },
     { name: COMPANY_PHONE_V132, apply: applyContactPhoneV132 },
+    { name: SALES_FIRST_V133, apply: applySalesFirstV133 },
   ]
 
   const appliedBefore = await readApplied()

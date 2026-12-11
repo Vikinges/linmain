@@ -445,6 +445,7 @@ export function PageRenderer({ blocks, language, styles }: PageRendererProps) {
               : ""
             const secondaryUrl =
               block.data.secondaryLink?.urlByLang?.[language]?.trim() || block.data.secondaryLink?.url?.trim() || ""
+            const primaryUrl = block.data.linkUrlByLang?.[language]?.trim() || block.data.linkUrl?.trim() || ""
             const isShowcase = block.data.layout === "showcase"
             const steps = (block.data.steps || [])
               .map((step) => ({
@@ -513,9 +514,9 @@ export function PageRenderer({ blocks, language, styles }: PageRendererProps) {
               />
             )
 
-            const buttonsNode = (block.data.linkUrl || secondaryUrl) && (
+            const buttonsNode = (primaryUrl || secondaryUrl) && (
               <div className="flex flex-wrap gap-3 pt-2">
-                {block.data.linkUrl && (
+                {primaryUrl && (
                   <Button
                     asChild
                     size="lg"
@@ -527,8 +528,8 @@ export function PageRenderer({ blocks, language, styles }: PageRendererProps) {
                     }
                   >
                     <a
-                      href={block.data.linkUrl}
-                      {...(isExternal(block.data.linkUrl) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      href={primaryUrl}
+                      {...(isExternal(primaryUrl) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
                       {linkLabel}
                       <ArrowRight className="ml-2 h-5 w-5" />

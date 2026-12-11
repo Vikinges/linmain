@@ -1,6 +1,6 @@
 import Image from "next/image"
 import type { CSSProperties, ReactNode } from "react"
-import { CalendarDays, Cloud, Cpu, Ghost, Ship, Store } from "lucide-react"
+import { BookOpen, Box, CalendarDays, Cloud, Cpu, Ghost, Mic, Receipt, Ship, Store } from "lucide-react"
 
 /**
  * Product marks for the home cards. Real logos where the product has one (ColdART, Duet, the iOS app icons,
@@ -22,6 +22,12 @@ export const BRAND_KEYS = [
   "llm-lab",
   "kids-monster",
   "kids-boat",
+  "linet",
+  "lsc-led-doc",
+  "oss-diktat",
+  "oss-wissen",
+  "oss-belege",
+  "oss-3d-studio",
 ] as const
 
 export type BrandKey = (typeof BRAND_KEYS)[number]
@@ -41,6 +47,12 @@ export const BRAND_LABELS: Record<BrandKey, string> = {
   "llm-lab": "Local LLM lab",
   "kids-monster": "Kids Lab · Monster Apocalypse",
   "kids-boat": "Kids Lab · Boat Shutter",
+  linet: "LiNet Gefahr-Mesh app",
+  "lsc-led-doc": "LSC LED Doc app",
+  "oss-diktat": "Open source · LinArt Diktat",
+  "oss-wissen": "Open source · LinArt Wissen",
+  "oss-belege": "Open source · LinArt Belege",
+  "oss-3d-studio": "Open source · LinArt 3D Studio",
 }
 
 export const isBrandKey = (value: string): value is BrandKey => (BRAND_KEYS as readonly string[]).includes(value)
@@ -176,6 +188,12 @@ const TILES: Record<BrandKey, Tile> = {
   "llm-lab": { background: "linear-gradient(135deg, #8b5cf6, #c026d3)", border: "rgba(233,213,255,.35)", glow: "rgba(168,85,247,.45)", render: glyph(Cpu) },
   "kids-monster": { background: "linear-gradient(135deg, #84cc16, #15803d)", border: "rgba(217,249,157,.35)", glow: "rgba(132,204,22,.4)", render: glyph(Ghost) },
   "kids-boat": { background: "linear-gradient(135deg, #22d3ee, #2563eb)", border: "rgba(165,243,252,.35)", glow: "rgba(34,211,238,.4)", render: glyph(Ship) },
+  linet: { background: "#0b0f17", border: "rgba(251,191,36,.3)", glow: "rgba(245,158,11,.35)", render: picture("/assets/brands/linet.png", "LiNet Gefahr-Mesh") },
+  "lsc-led-doc": { background: "#0b1220", border: "rgba(96,165,250,.35)", glow: "rgba(59,130,246,.4)", render: picture("/assets/brands/lsc-led-doc.png", "LSC LED Doc") },
+  "oss-diktat": { background: "linear-gradient(135deg, #f43f5e, #be123c)", border: "rgba(254,205,211,.35)", glow: "rgba(244,63,94,.4)", render: glyph(Mic) },
+  "oss-wissen": { background: "linear-gradient(135deg, #14b8a6, #0f766e)", border: "rgba(153,246,228,.35)", glow: "rgba(20,184,166,.4)", render: glyph(BookOpen) },
+  "oss-belege": { background: "linear-gradient(135deg, #eab308, #a16207)", border: "rgba(254,240,138,.35)", glow: "rgba(234,179,8,.4)", render: glyph(Receipt) },
+  "oss-3d-studio": { background: "linear-gradient(135deg, #6366f1, #7c3aed)", border: "rgba(199,210,254,.35)", glow: "rgba(99,102,241,.45)", render: glyph(Box) },
 }
 
 /** A product's mark on its tile. `logo` is a brand key or an image URL; unknown values render nothing. */
