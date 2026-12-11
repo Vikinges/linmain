@@ -31,6 +31,7 @@ const DUET_V130 = "v1.30-duet-file-manager"
 const BRAND_LOGOS_V131 = "v1.31-brand-logos"
 const COMPANY_PHONE_V132 = "v1.32-company-landline"
 const SALES_FIRST_V133 = "v1.33-sales-first"
+const APP_CARD_HEIGHT_V134 = "v1.34-app-card-height"
 const BG_POSTER = "/assets/bg-poster.jpg"
 export const PRIVATE_CLOUD_IMAGE = "/assets/private-cloud.jpeg"
 
@@ -1331,8 +1332,6 @@ export const buildNewAppItems = (): PortfolioItem[] =>
     description: c.description,
     embedUrl: "",
     imageUrl: c.imageUrl,
-    imageWidth: 1200,
-    imageHeight: 620,
     linkLabel: SALES_COPY.appStoreLabel,
     linkUrl: c.linkUrl,
     logo,
@@ -1478,6 +1477,26 @@ export function applySalesFirstV133(blocks: PageBlock[]): { blocks: PageBlock[];
   return { blocks: next, changed }
 }
 
+/**
+ * v1.34: the LiNet / LSC LED Doc cards were published with imageHeight 620 — in a portfolio card that is the
+ * image box height in px, so the banners were cropped. Back to the default 300 px box like the other app cards.
+ */
+export function applyAppCardHeightV134(blocks: PageBlock[]): { blocks: PageBlock[]; changed: boolean } {
+  let changed = false
+  const next = blocks.map((b) => JSON.parse(JSON.stringify(b)) as PageBlock)
+  for (const block of next) {
+    if (block.type !== "portfolio") continue
+    for (const item of block.data.items) {
+      if ((item.id === "app-linet" || item.id === "app-lsc-led-doc") && item.imageHeight === 620) {
+        delete item.imageHeight
+        delete item.imageWidth
+        changed = true
+      }
+    }
+  }
+  return { blocks: next, changed }
+}
+
 /** v1.27: readable hero subtitle (was grey on grey) and a poster frame for the background video. */
 async function runStyleMigration(applied: string[]) {
   if (applied.includes(STYLE_V127)) return
@@ -1536,6 +1555,7 @@ export async function runHomeMigrations(pillarsHtml: LocalizedHtml) {
     { name: BRAND_LOGOS_V131, apply: applyBrandLogosV131 },
     { name: COMPANY_PHONE_V132, apply: applyContactPhoneV132 },
     { name: SALES_FIRST_V133, apply: applySalesFirstV133 },
+    { name: APP_CARD_HEIGHT_V134, apply: applyAppCardHeightV134 },
   ]
 
   const appliedBefore = await readApplied()
