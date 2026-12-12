@@ -322,6 +322,10 @@ Each subdomain running as an independent service must have its own Impressum and
 
 ## Change Log
 
+### 2026-12-12 (v1.35) — ProAV Control app
+
+- New portfolio card **ProAV Control by LinArt (iOS / iPad)** (App Store id6812634571, paid one-time purchase; the copy names no price on purpose — the owner is changing it): NovaStar control + CA-410 calibration assistant. Placed after LSC LED Doc by migration `v1.35-proav-control` (seed too). Banner `public/assets/app-proav-control.jpg` (App Store screenshots, demo data), icon `public/assets/brands/proav.png`.
+
 ### 2026-12-11 (v1.33) — sales first: hardware on top, blocks sorted by priority
 
 - New project block **hardware** right after the hero: Mini Display Hub v2 (real photo `public/assets/mini-display-hub-v2.jpg`, local IP blurred), €99 instead of €150, v1 €89, honest feature list (SCD30 NDIR CO₂, noise level only — nothing recorded, Apple Home / Home Assistant, offline, sound alarm). Main button → shop product page per language.

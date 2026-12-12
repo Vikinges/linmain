@@ -32,6 +32,7 @@ const BRAND_LOGOS_V131 = "v1.31-brand-logos"
 const COMPANY_PHONE_V132 = "v1.32-company-landline"
 const SALES_FIRST_V133 = "v1.33-sales-first"
 const APP_CARD_HEIGHT_V134 = "v1.34-app-card-height"
+const PROAV_V135 = "v1.35-proav-control"
 const BG_POSTER = "/assets/bg-poster.jpg"
 export const PRIVATE_CLOUD_IMAGE = "/assets/private-cloud.jpeg"
 
@@ -1238,6 +1239,30 @@ export const SALES_COPY = {
     linkUrl: "https://apps.apple.com/de/app/lsc-led-doc/id6783413456",
     imageUrl: "/assets/app-lsc-led-doc.jpg",
   },
+  appProAv: {
+    title: L("ProAV Control by LinArt (iOS / iPad)", "ProAV Control by LinArt (iOS / iPad)", "ProAV Control by LinArt (iOS / iPad)"),
+    description: L(
+      "<p>Turns an iPhone or iPad into a control surface and calibration assistant for LED video walls — over the local network, no cloud, no subscription.</p>" +
+        "<ul><li>One app for NovaStar processors (H Series, COEX, MCTRL, TU): brightness, blackout, presets, monitoring</li>" +
+        "<li>Konica Minolta CA-410 colorimeter: measurements and white-balance advice</li>" +
+        "<li>Screen matching across panels, white calculator from a photo of the calibration software, colour match</li>" +
+        "<li>Scenarios and schedules, optional LinArt media server, service log; PDF reports in EN / DE / RU</li></ul>" +
+        "<p>One-time purchase on the App Store, no subscription. Demo mode included.</p>",
+      "<p>Macht iPhone oder iPad zur Steuerzentrale und zum Kalibrier-Assistenten für LED-Videowände — im lokalen Netz, ohne Cloud, ohne Abo.</p>" +
+        "<ul><li>Eine App für NovaStar-Prozessoren (H-Serie, COEX, MCTRL, TU): Helligkeit, Blackout, Presets, Überwachung</li>" +
+        "<li>Konica-Minolta-CA-410-Colorimeter: Messungen und Empfehlungen zum Weißabgleich</li>" +
+        "<li>Screen-Abgleich über mehrere Panels, Weiß-Rechner aus einem Foto der Kalibriersoftware, Farbabgleich</li>" +
+        "<li>Szenarien und Zeitpläne, optionaler LinArt-Mediaserver, Service-Log; PDF-Berichte auf EN / DE / RU</li></ul>" +
+        "<p>Einmalkauf im App Store, kein Abo. Mit Demo-Modus.</p>",
+      "<p>Превращает iPhone или iPad в пульт управления и помощника по калибровке LED-экранов — по локальной сети, без облака и подписки.</p>" +
+        "<ul><li>Одно приложение для процессоров NovaStar (H Series, COEX, MCTRL, TU): яркость, blackout, пресеты, мониторинг</li>" +
+        "<li>Колориметр Konica Minolta CA-410: замеры и советы по балансу белого</li>" +
+        "<li>Выравнивание экранов из нескольких панелей, калькулятор белого по фото из программы калибровки, подбор цвета</li>" +
+        "<li>Сценарии и расписание, LinArt медиасервер (по желанию), сервисный журнал; PDF-отчёты на EN / DE / RU</li></ul>" +
+        "<p>Разовая покупка в App Store, без подписки. Есть демо-режим.</p>"
+    ),
+    linkUrl: "https://apps.apple.com/de/app/id6812634571",
+  },
   appStoreLabel: L("Get on the App Store", "Im App Store laden", "Скачать в App Store"),
   openSource: {
     title: L("Open source — free tools for your own PC", "Open Source — kostenlose Tools für den eigenen PC", "Open source — бесплатные программы для своего ПК"),
@@ -1477,6 +1502,30 @@ export function applySalesFirstV133(blocks: PageBlock[]): { blocks: PageBlock[];
   return { blocks: next, changed }
 }
 
+/** v1.35: ProAV Control by LinArt (App Store id6812634571, paid; no price in the copy — it changes) — after LSC LED Doc, the other LED-service app. */
+export const buildProAvItem = (): PortfolioItem => ({
+  id: "app-proav",
+  kind: "image",
+  title: SALES_COPY.appProAv.title,
+  description: SALES_COPY.appProAv.description,
+  embedUrl: "",
+  imageUrl: "/assets/app-proav-control.jpg",
+  linkLabel: SALES_COPY.appStoreLabel,
+  linkUrl: SALES_COPY.appProAv.linkUrl,
+  logo: "proav",
+})
+
+export function applyProAvV135(blocks: PageBlock[]): { blocks: PageBlock[]; changed: boolean } {
+  const next = blocks.map((b) => JSON.parse(JSON.stringify(b)) as PageBlock)
+  const portfolio = next.find((b): b is PortfolioBlock => b.type === "portfolio" && b.id === "portfolio")
+  if (!portfolio) return { blocks: next, changed: false }
+  const items = portfolio.data.items
+  if (items.some((i) => i.id === "app-proav" || (i.linkUrl || "").includes("id6812634571"))) return { blocks: next, changed: false }
+  const anchor = ["app-lsc-led-doc", "app-linet", "app-smart-home-iot"].map((id) => items.findIndex((i) => i.id === id)).find((i) => i >= 0)
+  items.splice(anchor !== undefined ? anchor + 1 : items.length, 0, buildProAvItem())
+  return { blocks: next, changed: true }
+}
+
 /**
  * v1.34: the LiNet / LSC LED Doc cards were published with imageHeight 620 — in a portfolio card that is the
  * image box height in px, so the banners were cropped. Back to the default 300 px box like the other app cards.
@@ -1556,6 +1605,7 @@ export async function runHomeMigrations(pillarsHtml: LocalizedHtml) {
     { name: COMPANY_PHONE_V132, apply: applyContactPhoneV132 },
     { name: SALES_FIRST_V133, apply: applySalesFirstV133 },
     { name: APP_CARD_HEIGHT_V134, apply: applyAppCardHeightV134 },
+    { name: PROAV_V135, apply: applyProAvV135 },
   ]
 
   const appliedBefore = await readApplied()

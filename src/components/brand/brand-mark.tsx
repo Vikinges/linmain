@@ -28,6 +28,7 @@ export const BRAND_KEYS = [
   "oss-wissen",
   "oss-belege",
   "oss-3d-studio",
+  "proav",
 ] as const
 
 export type BrandKey = (typeof BRAND_KEYS)[number]
@@ -53,6 +54,7 @@ export const BRAND_LABELS: Record<BrandKey, string> = {
   "oss-wissen": "Open source · LinArt Wissen",
   "oss-belege": "Open source · LinArt Belege",
   "oss-3d-studio": "Open source · LinArt 3D Studio",
+  proav: "ProAV Control app",
 }
 
 export const isBrandKey = (value: string): value is BrandKey => (BRAND_KEYS as readonly string[]).includes(value)
@@ -194,6 +196,7 @@ const TILES: Record<BrandKey, Tile> = {
   "oss-wissen": { background: "linear-gradient(135deg, #14b8a6, #0f766e)", border: "rgba(153,246,228,.35)", glow: "rgba(20,184,166,.4)", render: glyph(BookOpen) },
   "oss-belege": { background: "linear-gradient(135deg, #eab308, #a16207)", border: "rgba(254,240,138,.35)", glow: "rgba(234,179,8,.4)", render: glyph(Receipt) },
   "oss-3d-studio": { background: "linear-gradient(135deg, #6366f1, #7c3aed)", border: "rgba(199,210,254,.35)", glow: "rgba(99,102,241,.45)", render: glyph(Box) },
+  proav: { background: "#0b0f17", border: "rgba(186,230,253,.35)", glow: "rgba(14,165,233,.45)", render: picture("/assets/brands/proav.png", "ProAV Control") },
 }
 
 /** A product's mark on its tile. `logo` is a brand key or an image URL; unknown values render nothing. */

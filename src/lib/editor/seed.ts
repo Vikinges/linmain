@@ -5,6 +5,7 @@ import type { Language } from "@/lib/i18n-config"
 import { emptyLocalizedString, type LocalizedHtml, type PageBlock } from "@/lib/editor/types"
 import {
   SHOWCASE_COPY,
+  applyProAvV135,
   applySalesFirstV133,
   buildAiOperatorItem,
   buildAppItems,
@@ -354,7 +355,7 @@ export async function ensureDefaultPages() {
   }
 
   // v1.33: hardware block first, rental kit, sales order (same as the live migration).
-  const blocks: PageBlock[] = withBrandLogos(applySalesFirstV133([
+  const blocks: PageBlock[] = withBrandLogos(applyProAvV135(applySalesFirstV133([
     // 1. Hero
     {
       id: "hero",
@@ -501,7 +502,7 @@ export async function ensureDefaultPages() {
         address: SHOWCASE_COPY.contact.address,
       },
     },
-  ]).blocks)
+  ]).blocks).blocks)
 
   if (count > 0) {
     // Pages already exist — only create the home page if it's missing.
