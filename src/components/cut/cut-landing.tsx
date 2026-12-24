@@ -191,11 +191,11 @@ const formatDate = (iso: string, language: Language) => {
 }
 
 /** A muted loop that is loaded and runs only while it is on the screen; with "reduce motion" the poster stays, with controls. */
-function Film({ id, label }: { id: string; label: string }) {
+function Film({ id, label, sound = false }: { id: string; label: string; sound?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null)
   useEffect(() => {
     const video = ref.current
-    if (!video) return
+    if (!video || sound) return
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       video.controls = true
       return
@@ -203,9 +203,9 @@ function Film({ id, label }: { id: string; label: string }) {
     const seen = new IntersectionObserver(([entry]) => (entry.isIntersecting ? void video.play().catch(() => undefined) : video.pause()), { threshold: 0.35 })
     seen.observe(video)
     return () => seen.disconnect()
-  }, [])
+  }, [sound])
   return (
-    <video ref={ref} muted loop playsInline preload="none" poster={`/assets/cut/${id}_en.jpg`} width={1920} height={1080} aria-label={label} className="h-auto w-full">
+    <video ref={ref} muted={!sound} loop={!sound} controls={sound} playsInline preload="none" poster={`/assets/cut/${id}_en.jpg`} width={1920} height={1080} aria-label={label} className="h-auto w-full">
       <source src={`/assets/cut/${id}_en.mp4`} type="video/mp4" />
     </video>
   )
@@ -271,17 +271,30 @@ export function CutLanding({ language, release, films }: { language: Language; r
       {shown.length > 0 && (
         <section className="space-y-10">
           <H2>{t.filmsTitle}</H2>
-          {shown.map((film, index) => (
+          {shown.slice(0, 3).map((film, index) => (
             <div key={film.id} className="grid items-center gap-6 md:grid-cols-[1fr_2fr]">
               <div className={index % 2 ? "space-y-2 md:order-2" : "space-y-2"}>
                 <h3 className="text-xl font-semibold text-white">{film.title[language]}</h3>
                 <p className="leading-relaxed text-gray-300">{film.text[language]}</p>
               </div>
               <div className={frame}>
-                <Film id={film.id} label={film.title[language]} />
+                <Film id={film.id} label={film.title[language]} sound={film.sound} />
               </div>
             </div>
           ))}
+          {shown.length > 3 && (
+            <div className="grid gap-x-6 gap-y-10 md:grid-cols-2">
+              {shown.slice(3).map((film) => (
+                <div key={film.id} className="space-y-3">
+                  <div className={frame}>
+                    <Film id={film.id} label={film.title[language]} sound={film.sound} />
+                  </div>
+                  <h3 className="text-lg font-semibold text-white">{film.title[language]}</h3>
+                  <p className="leading-relaxed text-gray-300">{film.text[language]}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       )}
 
