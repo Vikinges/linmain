@@ -31,6 +31,8 @@ services:
       - ./public/uploads:/app/public/uploads
       # LinArt Duet releases (update.json + setup exe), served at /duet/<file>; upload new versions here
       - ./duet:/app/duet:ro
+      # LinArt Cut releases (update.json, zip, list of files), served at /cut/<file>; written by tools/release_cut.py of the program
+      - ./cut:/app/cut:ro
     networks:
       - linart_net
 

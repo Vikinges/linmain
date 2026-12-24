@@ -33,6 +33,7 @@ const COMPANY_PHONE_V132 = "v1.32-company-landline"
 const SALES_FIRST_V133 = "v1.33-sales-first"
 const APP_CARD_HEIGHT_V134 = "v1.34-app-card-height"
 const PROAV_V135 = "v1.35-proav-control"
+const CUT_V136 = "v1.36-linart-cut"
 const BG_POSTER = "/assets/bg-poster.jpg"
 export const PRIVATE_CLOUD_IMAGE = "/assets/private-cloud.jpeg"
 
@@ -326,6 +327,39 @@ export const SHOWCASE_COPY = {
     linkUrl: "https://apps.apple.com/de/app/nfc-qr-business-card-3d-maker/id6785651800",
     imageUrl: "/assets/appstore-nfc-qr-card.png",
   },
+  cut: {
+    title: L(
+      "LinArt Cut — free video editor for Windows",
+      "LinArt Cut — kostenloser Videoeditor für Windows",
+      "LinArt Cut — бесплатный видеоредактор для Windows"
+    ),
+    description: L(
+      "<p>Cutting, titles and subtitles, colour, sound, stabilisation, 360° footage and dubbing into other languages. A question mark explains the program: drag it onto a clip or a button.</p>" +
+        "<p><strong>It works on your own computer.</strong> Your videos are not uploaded. No account, no watermark. Windows 10 / 11, English, Deutsch, Русский.</p>",
+      "<p>Schnitt, Titel und Untertitel, Farbe, Ton, Stabilisierung, 360°-Aufnahmen und Vertonung in andere Sprachen. Ein Fragezeichen erklärt das Programm: Ziehen Sie es auf einen Clip oder einen Knopf.</p>" +
+        "<p><strong>Er arbeitet auf Ihrem eigenen Computer.</strong> Ihre Videos werden nicht hochgeladen. Ohne Konto, ohne Wasserzeichen. Windows 10 / 11, English, Deutsch, Русский.</p>",
+      "<p>Монтаж, титры и субтитры, цвет, звук, стабилизация, съёмка 360° и переозвучка на другие языки. Программу объясняет вопросительный знак: перетащите его на клип или кнопку.</p>" +
+        "<p><strong>Работает на вашем компьютере.</strong> Ваши видео никуда не загружаются. Без регистрации и водяных знаков. Windows 10 / 11, English, Deutsch, Русский.</p>"
+    ),
+    linkLabel: L("Discover LinArt Cut", "LinArt Cut entdecken", "Подробнее о LinArt Cut"),
+    linkUrl: "/cut",
+    imageUrl: "/assets/cut/still_edit_en.jpg",
+    frame: "LinArt Cut · Windows 10 / 11",
+    steps: [
+      {
+        title: L("Unpack one file", "Eine Datei entpacken", "Распакуйте один файл"),
+        text: L("Into a folder of your own, no admin rights.", "In einen eigenen Ordner, ohne Adminrechte.", "В свою папку, без прав администратора."),
+      },
+      {
+        title: L("Drag your videos in", "Videos hineinziehen", "Перетащите видео"),
+        text: L("Your original files are not changed.", "Ihre Originaldateien bleiben unverändert.", "Исходные файлы не меняются."),
+      },
+      {
+        title: L("Save the film", "Film speichern", "Сохраните фильм"),
+        text: L("For YouTube, or upright for the phone.", "Für YouTube oder im Hochformat für das Handy.", "Для YouTube или вертикально для телефона."),
+      },
+    ],
+  },
   duet: {
     title: L(
       "LinArt Duet — free file manager for Windows",
@@ -544,6 +578,25 @@ export const buildDuetBlock = (): ProjectBlock => ({
   },
 })
 
+/** LinArt Cut, the free video editor for Windows; downloads and updates come from /cut (src/lib/cut.ts). */
+export const buildCutBlock = (): ProjectBlock => ({
+  id: "cut",
+  type: "project",
+  data: {
+    title: SHOWCASE_COPY.cut.title,
+    description: SHOWCASE_COPY.cut.description,
+    image: { url: SHOWCASE_COPY.cut.imageUrl, alt: L("The LinArt Cut editor", "Der Editor LinArt Cut", "Редактор LinArt Cut"), width: 1920, height: 1080 },
+    linkLabel: SHOWCASE_COPY.cut.linkLabel,
+    linkUrl: SHOWCASE_COPY.cut.linkUrl,
+    align: "left",
+    badge: { label: SHOWCASE_COPY.badges.free, tone: "free" },
+    layout: "showcase",
+    showcaseUrl: SHOWCASE_COPY.cut.frame,
+    steps: SHOWCASE_COPY.cut.steps.map((s) => ({ title: s.title, text: s.text })),
+    logo: "cut",
+  },
+})
+
 export const buildLinartIdItem = (): PortfolioBlock["data"]["items"][number] => ({
   id: "linart-id",
   kind: "image",
@@ -618,6 +671,7 @@ const BRAND_BY_BLOCK_ID: Record<string, string> = {
   "cloud-services": "private-cloud",
   coldart: "coldart",
   duet: "duet",
+  cut: "cut",
   "linart-id": "linart-id",
   "app-ai-operator": "ai-consultant",
   "app-nfc-qr-card": "nfc-qr",
@@ -642,6 +696,7 @@ const BRAND_BY_LINK: Array<[RegExp, string]> = [
   [/^https:\/\/monst\.crm-iot\.com/, "kids-monster"],
   [/^https:\/\/boat\.crm-iot\.com/, "kids-boat"],
   [/^\/duet$/, "duet"],
+  [/^\/cut$/, "cut"],
 ]
 const brandFor = (id: string, linkUrl: string | undefined) =>
   BRAND_BY_BLOCK_ID[id] ?? BRAND_BY_LINK.find(([pattern]) => pattern.test((linkUrl || "").trim()))?.[1]
@@ -1393,6 +1448,7 @@ const SALES_ORDER = [
   "portfolio",
   "cloud-services",
   "duet",
+  "cut",
   "open-source",
   "entertainment",
   "about",
@@ -1526,6 +1582,16 @@ export function applyProAvV135(blocks: PageBlock[]): { blocks: PageBlock[]; chan
   return { blocks: next, changed: true }
 }
 
+/** v1.36: the LinArt Cut block, right after LinArt Duet (or before "open-source" / "about" when Duet is gone). */
+export function applyCutV136(blocks: PageBlock[]): { blocks: PageBlock[]; changed: boolean } {
+  const next = blocks.map((b) => JSON.parse(JSON.stringify(b)) as PageBlock)
+  if (next.some((b) => b.id === "cut" || (b.type === "project" && b.data.linkUrl === "/cut"))) return { blocks: next, changed: false }
+  const duet = next.findIndex((b) => b.id === "duet")
+  const before = ["open-source", "about", "contact"].map((id) => next.findIndex((b) => b.id === id)).find((i) => i >= 0)
+  next.splice(duet >= 0 ? duet + 1 : before ?? next.length, 0, buildCutBlock())
+  return { blocks: next, changed: true }
+}
+
 /**
  * v1.34: the LiNet / LSC LED Doc cards were published with imageHeight 620 — in a portfolio card that is the
  * image box height in px, so the banners were cropped. Back to the default 300 px box like the other app cards.
@@ -1606,6 +1672,7 @@ export async function runHomeMigrations(pillarsHtml: LocalizedHtml) {
     { name: SALES_FIRST_V133, apply: applySalesFirstV133 },
     { name: APP_CARD_HEIGHT_V134, apply: applyAppCardHeightV134 },
     { name: PROAV_V135, apply: applyProAvV135 },
+    { name: CUT_V136, apply: applyCutV136 },
   ]
 
   const appliedBefore = await readApplied()

@@ -216,6 +216,7 @@ The home page blocks are defined in `src/lib/editor/seed.ts` and rendered in ord
 4. **cloud-services** — ProjectBlock — Immich + Nextcloud (nex.crm-iot.com) + ColdArt/GitLab/RustDesk; main CTA = mailto invite, secondary = /login. Badge: Live
 5. **coldart** — ProjectBlock — ColdART remote access & zero trust (zerotrust.crm-iot.com; free remote-support sessions + commercial control plane)
 5b. **duet** — ProjectBlock, layout **showcase** — LinArt Duet, the free Windows file manager; badge tone **free** (emerald, "Completely free"); CTA → `/duet` (download page, see "LinArt Duet downloads")
+5c. **cut** — ProjectBlock, layout **showcase** — LinArt Cut, the free video editor for Windows; badge tone **free**; CTA → `/cut` (see "LinArt Cut downloads")
 6. **portfolio** — PortfolioBlock — cards: AI Consultant (first), Smart Hub Store, QR Generator, **NFC QR Business Card 3D Maker (iOS)**, **Smart Home IoT Dashboard (iOS)**, LinArt ID, Commercial Hub, Local LLM lab
 7. **entertainment** — PortfolioBlock — title "Kids Lab": Monster Apocalypse (monst.crm-iot.com) and Boat Shutter (boat.crm-iot.com), browser games built by the kids, free
 8. **about** — RichTextBlock — the personal story that used to be the hero + the three "pillars"
@@ -260,6 +261,20 @@ scp "C:/Code/filemanger/release/<v>/update.json" root@85.215.32.66:/opt/linart/d
 curl -s https://linart.club/duet/download -o /dev/null -w '%{redirect_url}\n'   # → the new setup
 ```
 Upload the exe before `update.json`, otherwise apps see a version whose file is not there yet. No site rebuild needed.
+
+## LinArt Cut downloads (`/cut`)
+
+LinArt Cut is our free video editor for Windows (up to version 2.4 called LinArt Voice). The installed programs ask **`https://linart.club/cut/update.json`** once a day; the feed format is a contract with them and is described in `docs/v20/update.md` of the program.
+
+- Files live on the VPS in **`/opt/linart/cut`** (compose volume `./cut:/app/cut:ro`, not in the image, not in git): `update.json`, `LinArtCut-<version>.zip` (about 0.8 GB) and `LinArtCut-<version>.files.json.gz`. Two versions need about 1.6 GB, plus 0.8 GB while a new one is being uploaded.
+- `src/app/cut/[file]/route.ts` serves them. `update.json` is `no-cache`; the zip has Range, because an installed program reads only the parts that are new. Nothing in front of the app may compress or change these files (`no-transform`): their checksums are signed. `/cut/download` = 302 to the current zip.
+- `src/lib/cut.ts` checks the ECDSA P-256 signature and the file size. **`RELEASE_PUBLIC_KEY` is empty until the key is made together with the owner**; it is a key of its own, not the one of LinArt Duet. No key, no feed or a wrong signature → the page says "Coming soon". `CUT_PUBLIC_KEY` (env) is for local tests with a throw-away key only.
+- `/duet/linart-voice.json` → 302 to `/cut/update.json`: programs up to 2.4 ask there. They read the plain fields next to the signed ones and only open the page.
+- Page: `src/components/cut/` (EN / DE / RU). Films are listed in `cut-films.ts` and shown only when `public/assets/cut/<id>_en.mp4` exists; a topic with a film hides the still picture of the same topic. Pictures and films are made by `tools/site_films/film.py` of the program: English window, drawn footage only, no people.
+- The support button is a plain link to PayPal: no script, no tracking.
+- Say only what the program does. Requirements and the internet texts are the same as in its "About us" (`linartvoice/docs/about_*.md`); change them together.
+
+**Publishing a new version:** `python tools/release_cut.py` in the program's repository (pack → check → upload; a dry run unless `--really-upload`, blocked while the licence points are open). It uploads zip and list first and `update.json` last. No site rebuild needed.
 
 ## Tester requests (CRM-IoT open beta)
 
@@ -321,6 +336,13 @@ Each subdomain running as an independent service must have its own Impressum and
 - **YouTube embeds**: Must be mentioned in Datenschutz; use `youtube-nocookie.com` domain
 
 ## Change Log
+
+### 2026-12-24 (v1.36) — LinArt Cut, free video editor (branch `feat/linart-cut`, not deployed)
+
+- New page **`/cut`** (EN / DE / RU): lock-up, download or "Coming soon", films, features, requirements, what goes over the internet, install steps with the SmartScreen hint, support button, licences.
+- Update / download folder `/cut/<file>` from the `/opt/linart/cut` volume with a signed feed; old address `/duet/linart-voice.json` redirects to it (see "LinArt Cut downloads").
+- Home: showcase block **cut** after Duet (migration `v1.36-linart-cut`, seed too), brand key `cut`, sitemap.
+- Before the first release: `mkdir /opt/linart/cut` on the VPS, the volume line in `docker-compose.yml`, the public release key in `src/lib/cut.ts`, and the open licence points in the program's `docs/v20/update.md`.
 
 ### 2026-12-12 (v1.35) — ProAV Control app
 

@@ -1,5 +1,6 @@
 import Image from "next/image"
 import type { CSSProperties, ReactNode } from "react"
+import { CutPencil } from "@/components/cut/cut-lockup"
 import { BookOpen, Box, CalendarDays, Cloud, Cpu, Ghost, Mic, Receipt, Ship, Store } from "lucide-react"
 
 /**
@@ -10,6 +11,7 @@ import { BookOpen, Box, CalendarDays, Cloud, Cpu, Ghost, Mic, Receipt, Ship, Sto
 export const BRAND_KEYS = [
   "coldart",
   "duet",
+  "cut",
   "iot-cloud",
   "crm-iot",
   "private-cloud",
@@ -36,6 +38,7 @@ export type BrandKey = (typeof BRAND_KEYS)[number]
 export const BRAND_LABELS: Record<BrandKey, string> = {
   coldart: "ColdART (animated)",
   duet: "LinArt Duet",
+  cut: "LinArt Cut",
   "iot-cloud": "Linart IoT Cloud / Smart Home app",
   "crm-iot": "CRM-IoT host app",
   "private-cloud": "Private Cloud",
@@ -172,6 +175,17 @@ const TILES: Record<BrandKey, Tile> = {
     border: "rgba(255,255,255,.35)",
     glow: "rgba(190,18,60,.35)",
     render: picture("/assets/duet/icon.png", "LinArt Duet", 0.78),
+  },
+  cut: {
+    background: "linear-gradient(160deg, #2a2a2a, #141414)",
+    border: "rgba(216,178,106,.45)",
+    glow: "rgba(216,178,106,.35)",
+    // the pencil of the program's mark, tight view box around it
+    render: (size) => (
+      <svg viewBox="80 76 310 356" style={{ width: size * 0.62, height: size * 0.72 }} aria-hidden>
+        <CutPencil />
+      </svg>
+    ),
   },
   "iot-cloud": { background: "#c9a227", border: "rgba(255,255,255,.18)", glow: "rgba(201,162,39,.4)", render: picture("/assets/brands/iot-cloud.png", "Linart IoT Cloud") },
   "nfc-qr": { background: "#0a0a0a", border: "rgba(255,255,255,.16)", glow: "rgba(220,38,38,.3)", render: picture("/assets/brands/nfc-qr-card.png", "NFC QR Business Card") },

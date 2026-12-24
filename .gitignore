@@ -44,3 +44,6 @@ next-env.d.ts
 
 # LinArt Duet release files (served from the /opt/linart/duet volume, never committed)
 /duet/
+
+# LinArt Cut release files (served from the /opt/linart/cut volume, never committed)
+/cut/

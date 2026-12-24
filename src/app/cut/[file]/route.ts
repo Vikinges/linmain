@@ -1,0 +1,48 @@
+import { stat } from "fs/promises"
+import { extname, join } from "path"
+import { CUT_DIR, CUT_FILE_NAME, readCutRelease } from "@/lib/cut"
+import { fileResponse } from "@/lib/file-response"
+
+/**
+ * linart.club/cut/<file> — the LinArt Cut update folder (CUT_DIR volume, see src/lib/cut.ts).
+ *   update.json   asked by every installed program once a day: never cached
+ *   *.zip         the program; people load it whole, the program reads the parts it needs with Range
+ *   *.gz          the list of files of a version, sent as it is (its checksum is in the signed feed)
+ *   download      302 to the current version, for links that should not change
+ */
+const CONTENT_TYPES: Record<string, string> = {
+  ".json": "application/json; charset=utf-8",
+  ".zip": "application/zip",
+  ".gz": "application/gzip",
+  ".exe": "application/vnd.microsoft.portable-executable",
+}
+
+async function serve(request: Request, { params }: { params: Promise<{ file: string }> }) {
+  const { file } = await params
+
+  if (file === "download") {
+    const release = await readCutRelease()
+    return new Response(null, { status: 302, headers: { Location: release ? `/cut/${release.file}` : "/cut", "Cache-Control": "no-store" } })
+  }
+
+  if (!CUT_FILE_NAME.test(file)) return new Response("Not found", { status: 404 })
+  const filePath = join(CUT_DIR, file)
+  let size: number
+  try {
+    const info = await stat(filePath)
+    if (!info.isFile()) return new Response("Not found", { status: 404 })
+    size = info.size
+  } catch {
+    return new Response("Not found", { status: 404 })
+  }
+
+  const ext = extname(file).toLowerCase()
+  const headers = new Headers({ "Content-Type": CONTENT_TYPES[ext] || "application/octet-stream" })
+  // no-transform: a proxy must not pack or change the bytes, their checksums are signed
+  headers.set("Cache-Control", file === "update.json" ? "no-cache, no-transform" : "public, max-age=86400, no-transform")
+  if (ext === ".zip" || ext === ".exe") headers.set("Content-Disposition", `attachment; filename="${file}"`)
+  return fileResponse(request, filePath, size, headers)
+}
+
+export const GET = serve
+export const HEAD = serve
