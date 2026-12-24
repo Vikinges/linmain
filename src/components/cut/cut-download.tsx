@@ -144,6 +144,8 @@ export function CutDownload({ release, language, meta, steps }: Props) {
   return (
     <div className="flex flex-col items-center gap-3">
       <div className="flex flex-wrap items-center justify-center gap-3">
+        {/* a file, not a page: next/link would try to open it inside the site */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a ref={button} href="/cut/download" onClick={open} data-testid="cut-download" className="inline-flex items-center gap-3 rounded-xl bg-[#d8b26a] px-7 py-4 text-lg font-semibold text-[#1a1409] transition hover:bg-[#e7c88a]">
           <Download className="h-5 w-5" aria-hidden />
           {t.button}
