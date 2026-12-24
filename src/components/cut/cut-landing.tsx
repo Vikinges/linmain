@@ -5,11 +5,10 @@ import { useEffect, useRef } from "react"
 import { Captions, Download, Heart, Languages, Mail, Music, Palette, RefreshCw, Rotate3d, Scissors, ShieldCheck, Smartphone, Sparkles, Type, Waves } from "lucide-react"
 import { CutLockup } from "@/components/cut/cut-lockup"
 import { CUT_FILMS } from "@/components/cut/cut-films"
+import { CutDownload, CutSupportButton, cutSupportLabel } from "@/components/cut/cut-download"
+import { REPO_URL, SUPPORT_URL } from "@/lib/cut-links"
 import type { CutRelease } from "@/lib/cut"
 import type { Language } from "@/lib/i18n-config"
-
-/** PayPal's own support page, a plain link: no script, no tracking, nothing about the visitor is attached. */
-const SUPPORT_URL = "https://www.paypal.com/donate/?hosted_button_id=ZP6RJAUQEQR9G"
 
 const ICONS = [Scissors, Music, Captions, Type, Palette, Waves, Rotate3d, Smartphone, Languages, Sparkles] as const
 
@@ -22,9 +21,8 @@ const STILLS = [
 
 const T = {
   en: {
-    badge: "Free · Windows 10 / 11",
+    badge: "Free · open source · Windows 10 / 11",
     subtitle: "A video editor for Windows: cutting, titles and subtitles, colour, sound, stabilisation, 360° footage and dubbing into other languages. It works on your own computer. No account, no watermark.",
-    download: "Download for Windows",
     soon: "Coming soon",
     soonText: "The first public version is being prepared.",
     meta: (v: string, size: string, date: string) => `Version ${v} · ${size} · ${date}`,
@@ -68,14 +66,15 @@ const T = {
     supportCta: "Support with PayPal",
     contactCta: "Report a fault",
     licencesTitle: "Licences",
+    openSource: "LinArt Cut is open source: GPL-3.0 with additional terms. You may use, change and pass it on. Whoever passes on LinArt Cut or an own version keeps the source open, marks changes and leaves this line visible: “Based on LinArt Cut by LinArt Labs, Vladimir Linartas, linart.club”. Films you make with it are yours and need no such line.",
+    sourceCode: "Source code",
     licences: "LinArt Cut contains open-source components, among them FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper, Demucs and Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG and phonemizer (GPL-3.0). The full list is in the program under Help → About us. The French voice was made from the SIWIS recordings (University of Edinburgh, CC BY 4.0).",
     whatsNew: "What’s new in",
     checksum: "SHA-256 of the download, to compare before the first start",
   },
   de: {
-    badge: "Kostenlos · Windows 10 / 11",
+    badge: "Kostenlos · quelloffen · Windows 10 / 11",
     subtitle: "Ein Videoeditor für Windows: Schnitt, Titel und Untertitel, Farbe, Ton, Stabilisierung, 360°-Aufnahmen und Vertonung in andere Sprachen. Er arbeitet auf Ihrem eigenen Computer. Ohne Konto, ohne Wasserzeichen.",
-    download: "Für Windows herunterladen",
     soon: "In Kürze",
     soonText: "Die erste öffentliche Version wird vorbereitet.",
     meta: (v: string, size: string, date: string) => `Version ${v} · ${size} · ${date}`,
@@ -119,14 +118,15 @@ const T = {
     supportCta: "Mit PayPal unterstützen",
     contactCta: "Fehler melden",
     licencesTitle: "Lizenzen",
+    openSource: "LinArt Cut ist quelloffen: GPL-3.0 mit zusätzlichen Bedingungen. Sie dürfen es nutzen, ändern und weitergeben. Wer LinArt Cut oder eine eigene Version weitergibt, legt den Quellcode offen, kennzeichnet Änderungen und lässt diese Zeile sichtbar: „Based on LinArt Cut by LinArt Labs, Vladimir Linartas, linart.club“. Ihre Filme gehören Ihnen und brauchen diese Zeile nicht.",
+    sourceCode: "Quellcode",
     licences: "LinArt Cut enthält Open-Source-Komponenten, darunter FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper, Demucs und Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG und phonemizer (GPL-3.0). Die ganze Liste steht im Programm unter Hilfe → Über uns. Die französische Stimme entstand aus den SIWIS-Aufnahmen (University of Edinburgh, CC BY 4.0).",
     whatsNew: "Neu in",
     checksum: "SHA-256 des Downloads, zum Vergleichen vor dem ersten Start",
   },
   ru: {
-    badge: "Бесплатно · Windows 10 / 11",
+    badge: "Бесплатно · открытый код · Windows 10 / 11",
     subtitle: "Видеоредактор для Windows: монтаж, титры и субтитры, цвет, звук, стабилизация, съёмка 360° и переозвучка на другие языки. Работает на вашем компьютере. Без регистрации и водяных знаков.",
-    download: "Скачать для Windows",
     soon: "Скоро",
     soonText: "Первая публичная версия готовится.",
     meta: (v: string, size: string, date: string) => `Версия ${v} · ${size} · ${date}`,
@@ -170,6 +170,8 @@ const T = {
     supportCta: "Поддержать через PayPal",
     contactCta: "Сообщить об ошибке",
     licencesTitle: "Лицензии",
+    openSource: "Код LinArt Cut открыт: GPL-3.0 с дополнительными условиями. Программу можно использовать, менять и передавать. Кто передаёт LinArt Cut или свою версию, открывает исходный код, отмечает изменения и оставляет на виду строку «Based on LinArt Cut by LinArt Labs, Vladimir Linartas, linart.club». Ваши фильмы принадлежат вам, в них эта строка не нужна.",
+    sourceCode: "Исходный код",
     licences: "В LinArt Cut есть открытые компоненты, среди них FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper, Demucs и Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG и phonemizer (GPL-3.0). Полный список в программе: Справка → О нас. Французский голос создан на записях SIWIS (University of Edinburgh, CC BY 4.0).",
     whatsNew: "Что нового в",
     checksum: "SHA-256 файла, чтобы сверить перед первым запуском",
@@ -211,23 +213,17 @@ function Film({ id, label }: { id: string; label: string }) {
 
 function DownloadButton({ release, language }: { release: CutRelease | null; language: Language }) {
   const t = T[language] ?? T.en
-  if (!release)
-    return (
-      <div className="flex flex-col items-center gap-2" data-testid="cut-soon">
+  if (release) return <CutDownload release={release} language={language} meta={t.meta(release.version, formatSize(release.size, language), formatDate(release.published, language))} steps={t.steps} />
+  return (
+    <div className="flex flex-col items-center gap-3" data-testid="cut-soon">
+      <div className="flex flex-wrap items-center justify-center gap-3">
         <span className="inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-7 py-4 text-lg font-semibold text-gray-300">
-          <Download className="h-5 w-5" />
+          <Download className="h-5 w-5" aria-hidden />
           {t.soon}
         </span>
-        <span className="text-sm text-gray-400">{t.soonText}</span>
+        <CutSupportButton label={cutSupportLabel(language)} />
       </div>
-    )
-  return (
-    <div className="flex flex-col items-center gap-3">
-      <a href={`/cut/${release.file}`} data-testid="cut-download" className="inline-flex items-center gap-3 rounded-xl bg-[#d8b26a] px-7 py-4 text-lg font-semibold text-[#1a1409] transition hover:bg-[#e7c88a]">
-        <Download className="h-5 w-5" />
-        {t.download}
-      </a>
-      <span className="text-sm text-gray-400">{t.meta(release.version, formatSize(release.size, language), formatDate(release.published, language))}</span>
+      <span className="text-sm text-gray-400">{t.soonText}</span>
     </div>
   )
 }
@@ -379,6 +375,17 @@ export function CutLanding({ language, release, films }: { language: Language; r
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-white">{t.licencesTitle}</h2>
+        <p className="max-w-4xl text-sm leading-relaxed text-gray-300">
+          {t.openSource}
+          {REPO_URL && (
+            <>
+              {" "}
+              <a href={REPO_URL} className="font-semibold text-[#e7c88a] underline underline-offset-4 hover:text-white">
+                {t.sourceCode}
+              </a>
+            </>
+          )}
+        </p>
         <p className="max-w-4xl text-sm leading-relaxed text-gray-400">{t.licences}</p>
       </section>
     </div>
