@@ -322,6 +322,10 @@ Each subdomain running as an independent service must have its own Impressum and
 
 ## Change Log
 
+### 2026-12-25 (v1.37) — privacy page of LinArt Receipts
+
+- New static page `/receipts/privacy` (EN/DE/RU, no database): privacy policy of the Android app `club.linart.receipts`. Google Play links to it, so the URL must stay.
+
 ### 2026-12-25 (v1.36) — 14-day returns
 
 - The device card said "30-day returns"; the shop's Widerrufsbelehrung says 14 days. Migration `v1.36-returns-14-days` fixes the live text in EN/DE/RU.
