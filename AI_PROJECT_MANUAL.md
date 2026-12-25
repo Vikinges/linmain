@@ -322,6 +322,10 @@ Each subdomain running as an independent service must have its own Impressum and
 
 ## Change Log
 
+### 2026-12-25 (v1.36) — 14-day returns
+
+- The device card said "30-day returns"; the shop's Widerrufsbelehrung says 14 days. Migration `v1.36-returns-14-days` fixes the live text in EN/DE/RU.
+
 ### 2026-12-12 (v1.35) — ProAV Control app
 
 - New portfolio card **ProAV Control by LinArt (iOS / iPad)** (App Store id6812634571, paid one-time purchase; the copy names no price on purpose — the owner is changing it): NovaStar control + CA-410 calibration assistant. Placed after LSC LED Doc by migration `v1.35-proav-control` (seed too). Banner `public/assets/app-proav-control.jpg` (App Store screenshots, demo data), icon `public/assets/brands/proav.png`.

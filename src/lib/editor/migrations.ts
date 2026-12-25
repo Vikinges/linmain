@@ -33,6 +33,7 @@ const COMPANY_PHONE_V132 = "v1.32-company-landline"
 const SALES_FIRST_V133 = "v1.33-sales-first"
 const APP_CARD_HEIGHT_V134 = "v1.34-app-card-height"
 const PROAV_V135 = "v1.35-proav-control"
+const RETURNS_V136 = "v1.36-returns-14-days"
 const BG_POSTER = "/assets/bg-poster.jpg"
 export const PRIVATE_CLOUD_IMAGE = "/assets/private-cloud.jpeg"
 
@@ -1164,19 +1165,19 @@ export const SALES_COPY = {
         "<li><strong>Noise in dB(A)</strong> with a quiet-hours alarm — only the level is measured, nothing is recorded</li>" +
         "<li><strong>Apple Home &amp; Home Assistant</strong> — or fully offline with its own web interface</li>" +
         "<li><strong>Sound alarm</strong> for stuffy air or noise, your name 3D-printed on the case</li></ul>" +
-        "<p><strong>€99</strong> instead of €150 · v1 without the noise meter: €89 · ships from Bavaria in 1–2 working days, 30-day returns.</p>",
+        "<p><strong>€99</strong> instead of €150 · v1 without the noise meter: €89 · ships from Bavaria in 1–2 working days, 14-day returns.</p>",
       "<p>Ein kleines Gerät mit Touchscreen für Schreibtisch oder Wand, von Hand gebaut in Bayern. Es zeigt, wann gelüftet werden sollte, und warnt, wenn es zu laut wird — mit oder ohne Internet.</p>" +
         "<ul><li><strong>Echtes CO₂</strong> — Sensirion-SCD30-NDIR-Sensor, dazu Temperatur und Luftfeuchte</li>" +
         "<li><strong>Lärm in dB(A)</strong> mit Alarm für die Ruhezeit — gemessen wird nur der Pegel, nichts wird aufgenommen</li>" +
         "<li><strong>Apple Home &amp; Home Assistant</strong> — oder komplett offline mit eigener Weboberfläche</li>" +
         "<li><strong>Tonsignal</strong> bei schlechter Luft oder Lärm, Ihr Name im 3D-Druck auf dem Gehäuse</li></ul>" +
-        "<p><strong>99 €</strong> statt 150 € · v1 ohne Lärmmessung: 89 € · Versand aus Bayern in 1–2 Werktagen, 30 Tage Rückgabe.</p>",
+        "<p><strong>99 €</strong> statt 150 € · v1 ohne Lärmmessung: 89 € · Versand aus Bayern in 1–2 Werktagen, 14 Tage Rückgabe.</p>",
       "<p>Небольшое устройство с сенсорным экраном для стола или стены, собрано вручную в Баварии. Показывает, когда пора проветрить, и предупреждает, когда становится слишком шумно — с интернетом и без.</p>" +
         "<ul><li><strong>Настоящий CO₂</strong> — NDIR-датчик Sensirion SCD30, плюс температура и влажность</li>" +
         "<li><strong>Шум в дБ(A)</strong> с сигналом в часы тишины — измеряется только уровень, ничего не записывается</li>" +
         "<li><strong>Apple Home и Home Assistant</strong> — или полностью офлайн со своим веб-интерфейсом</li>" +
         "<li><strong>Звуковой сигнал</strong> при душном воздухе или шуме, ваше имя 3D-печатью на корпусе</li></ul>" +
-        "<p><strong>99 €</strong> вместо 150 € · v1 без шумомера: 89 € · отправка из Баварии за 1–2 рабочих дня, 30 дней на возврат.</p>"
+        "<p><strong>99 €</strong> вместо 150 € · v1 без шумомера: 89 € · отправка из Баварии за 1–2 рабочих дня, 14 дней на возврат.</p>"
     ),
     imageUrl: "/assets/mini-display-hub-v2.jpg",
     imageAlt: L(
@@ -1526,6 +1527,27 @@ export function applyProAvV135(blocks: PageBlock[]): { blocks: PageBlock[]; chan
   return { blocks: next, changed: true }
 }
 
+/** v1.36: the shop gives 14 days to return (its Widerrufsbelehrung), the device card promised 30. */
+export function applyReturnsV136(blocks: PageBlock[]): { blocks: PageBlock[]; changed: boolean } {
+  let changed = false
+  const next = blocks.map((b) => JSON.parse(JSON.stringify(b)) as PageBlock)
+  for (const block of next) {
+    if (block.type !== "project" || !block.data.description) continue
+    for (const lang of ["en", "de", "ru"] as const) {
+      const old = block.data.description[lang] || ""
+      const fixed = old
+        .replace(/30-day returns/g, "14-day returns")
+        .replace(/30 Tage Rückgabe/g, "14 Tage Rückgabe")
+        .replace(/30 дней на возврат/g, "14 дней на возврат")
+      if (fixed !== old) {
+        block.data.description[lang] = fixed
+        changed = true
+      }
+    }
+  }
+  return { blocks: next, changed }
+}
+
 /**
  * v1.34: the LiNet / LSC LED Doc cards were published with imageHeight 620 — in a portfolio card that is the
  * image box height in px, so the banners were cropped. Back to the default 300 px box like the other app cards.
@@ -1606,6 +1628,7 @@ export async function runHomeMigrations(pillarsHtml: LocalizedHtml) {
     { name: SALES_FIRST_V133, apply: applySalesFirstV133 },
     { name: APP_CARD_HEIGHT_V134, apply: applyAppCardHeightV134 },
     { name: PROAV_V135, apply: applyProAvV135 },
+    { name: RETURNS_V136, apply: applyReturnsV136 },
   ]
 
   const appliedBefore = await readApplied()
