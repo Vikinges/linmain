@@ -21,7 +21,8 @@ const SECTIONS = [
     items: [
       ["What stays on your phone", "the photos and PDFs you add, the text recognised from them, and what you edit (store, date, items, notes, budgets)."],
       ["Recognition", "runs on the phone with the Google ML Kit library built into the app. Its usage reporting to Google has been removed."],
-      ["Camera and files", "photos are taken with your phone’s camera app; the app sees only the pictures and files you choose."],
+      ["Camera and files", "the camera is used only while the scan screen is open, to photograph a receipt; from your gallery and files the app sees only what you choose. Pictures stay in the app."],
+      ["Voice questions", "optional. When you tap the microphone, Android’s on-device speech recognition turns your question into text on the phone; the app does not store or send the recording. Without the microphone permission you can type the question."],
       ["Sharing", "data leaves the app only when you share, export or print it yourself."],
       ["Deletion", "delete a receipt in the app, or uninstall the app to remove everything. Android backup is switched off for this app."],
     ],
@@ -38,7 +39,8 @@ const SECTIONS = [
     items: [
       ["Was auf Ihrem Telefon bleibt", "die hinzugefügten Fotos und PDFs, der daraus erkannte Text und Ihre Eingaben (Geschäft, Datum, Positionen, Notizen, Budgets)."],
       ["Texterkennung", "läuft auf dem Telefon mit der eingebauten Bibliothek Google ML Kit. Deren Nutzungsberichte an Google wurden entfernt."],
-      ["Kamera und Dateien", "Fotos nimmt die Kamera-App Ihres Telefons auf; die App sieht nur die Bilder und Dateien, die Sie auswählen."],
+      ["Kamera und Dateien", "die Kamera wird nur bei geöffnetem Scan-Bildschirm benutzt, um einen Beleg zu fotografieren; aus Galerie und Dateien sieht die App nur, was Sie auswählen. Die Bilder bleiben in der App."],
+      ["Sprachfragen", "freiwillig. Wenn Sie auf das Mikrofon tippen, wandelt die Spracherkennung von Android Ihre Frage direkt auf dem Gerät in Text um; die App speichert und sendet keine Aufnahme. Ohne Mikrofonberechtigung können Sie die Frage tippen."],
       ["Weitergabe", "Daten verlassen die App nur, wenn Sie sie selbst teilen, exportieren oder drucken."],
       ["Löschen", "Löschen Sie einen Beleg in der App oder deinstallieren Sie die App, um alles zu entfernen. Die Android-Sicherung ist für diese App ausgeschaltet."],
     ],
@@ -55,7 +57,8 @@ const SECTIONS = [
     items: [
       ["Что остаётся на телефоне", "добавленные фото и PDF, распознанный из них текст и ваши правки (магазин, дата, позиции, заметки, бюджеты)."],
       ["Распознавание", "выполняется на телефоне встроенной библиотекой Google ML Kit. Отправка статистики использования в Google удалена."],
-      ["Камера и файлы", "снимки делает приложение камеры вашего телефона; приложение видит только выбранные вами фото и файлы."],
+      ["Камера и файлы", "камера работает, только пока открыт экран съёмки, чтобы сфотографировать чек; из галереи и файлов приложение видит только то, что вы выбрали. Снимки остаются в приложении."],
+      ["Вопросы голосом", "по желанию. Когда вы нажимаете на микрофон, распознавание речи Android превращает вопрос в текст прямо на телефоне; приложение не сохраняет и не отправляет запись. Без разрешения на микрофон вопрос можно напечатать."],
       ["Передача", "данные покидают приложение, только когда вы сами делитесь ими, экспортируете или печатаете."],
       ["Удаление", "удалите чек в приложении или удалите само приложение, чтобы стереть всё. Резервное копирование Android для него выключено."],
     ],
