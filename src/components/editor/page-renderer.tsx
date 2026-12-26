@@ -21,7 +21,23 @@ import {
   Monitor,
   Activity,
 } from "lucide-react"
+import { ANDROID_LABEL, androidAppFor } from "@/lib/android-apps"
 import { BrandMark, BrandPanel, ColdartShowcase, LinartIdLockup } from "@/components/brand/brand-mark"
+
+/** Google Play next to the App Store button; a quiet note while the Android version is not published yet. */
+function AndroidLink({ urls, language, size }: { urls: string[]; language: Language; size?: "lg" }) {
+  const app = androidAppFor(...urls)
+  if (!app) return null
+  if (!app.live) return <span className="inline-flex items-center px-1 text-sm text-gray-400">{ANDROID_LABEL.soon[language]}</span>
+  return (
+    <Button asChild size={size} variant="outline" className="border-gray-600/70 text-gray-200 hover:bg-gray-800/60">
+      <a href={app.url} target="_blank" rel="noopener noreferrer">
+        {ANDROID_LABEL.live[language]}
+        <ArrowRight className="ml-2 h-4 w-4" />
+      </a>
+    </Button>
+  )
+}
 
 // Caption under the LinArt ID lockup ("единый вход" in the design), with the address the service really lives at.
 const LINART_ID_CAPTION: Record<Language, string> = {
@@ -405,7 +421,7 @@ export function PageRenderer({ blocks, language, styles }: PageRendererProps) {
                                   dangerouslySetInnerHTML={{ __html: itemDescription }}
                                 />
                                 {item.linkUrl && (
-                                  <div className="pt-2 mt-auto">
+                                  <div className="flex flex-wrap gap-3 pt-2 mt-auto">
                                     <Button
                                       asChild
                                       variant="outline"
@@ -416,6 +432,7 @@ export function PageRenderer({ blocks, language, styles }: PageRendererProps) {
                                         <ArrowRight className="ml-2 h-4 w-4" />
                                       </a>
                                     </Button>
+                                    <AndroidLink urls={[item.linkUrl]} language={language} />
                                   </div>
                                 )}
                               </div>
@@ -552,6 +569,7 @@ export function PageRenderer({ blocks, language, styles }: PageRendererProps) {
                     </a>
                   </Button>
                 )}
+                <AndroidLink urls={[primaryUrl, secondaryUrl]} language={language} size="lg" />
               </div>
             )
 

@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/tester`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/duet`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/receipts/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
+    ...["iot", "lsc-led-doc", "qr3d", "proav", "operator"].map((app) => ({ url: `${SITE_URL}/apps/${app}/privacy`, lastModified: now, changeFrequency: "yearly" as const, priority: 0.2 })),
     { url: `${SITE_URL}/p/impressum`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: `${SITE_URL}/p/datenschutz`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
   ]
