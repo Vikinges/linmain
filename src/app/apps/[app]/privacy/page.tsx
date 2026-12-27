@@ -3,7 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 
 // Privacy policies of the LinArt Labs Android apps. Google Play links to these URLs — keep them alive:
-// /apps/iot/privacy, /apps/lsc-led-doc/privacy, /apps/qr3d/privacy, /apps/proav/privacy, /apps/operator/privacy
+// /apps/iot/privacy, /apps/lsc-led-doc/privacy, /apps/qr3d/privacy, /apps/proav/privacy, /apps/operator/privacy, /apps/linet/privacy
 type Section = { lead: string; items: [string, string][]; deletion: string }
 type Policy = { name: string; pkg: string; en: Section; de: Section }
 
@@ -137,6 +137,38 @@ const APPS: Record<string, Policy> = {
         ["Schicht", "während einer von Ihnen gestarteten Schicht prüft die App, ob Besucher warten. Sie endet zur gewählten Zeit oder wenn Sie sie beenden."],
       ],
       deletion: "In der App: Einstellungen → Konto löschen. Oder schreiben Sie von der Adresse Ihres Kontos an vladimir@linart.club. Wir löschen das Operator-Konto innerhalb von 30 Tagen; Chats bleiben als Geschäftsunterlagen beim Unternehmen.",
+    },
+  },
+  linet: {
+    name: "Linet: Gefahr-Mesh",
+    pkg: "club.linart.linet",
+    en: {
+      lead: "The app warns drivers about road hazards and lets them report hazards, over the internet and over a LoRa radio (a Linet device). It works with our own servers in the EU (api.crm-iot.com, tiles.crm-iot.com, id.crm-iot.com) over encrypted connections. You can use it without an account. No advertising, no tracking, no sale of data. The app is not meant for children under 16.",
+      items: [
+        ["Map and hazards", "to show the map and the hazards around you, the app requests map tiles and the hazards of an area of about 130 × 120 km whose centre is rounded to 0.1°, without your account. Like any web server, ours sees your IP address; access logs are deleted after at most 90 days."],
+        ["Drive mode", "when you tap “Start drive” or start navigation, the app uses your location and the Bluetooth connection to your Linet device until you end the drive, also while the screen is off or another app is open. Your position is compared with hazards on your phone. The phone does not record your route. The drive ends when you tap “End drive” or after 60 minutes without driving."],
+        ["Routes and search", "with the offline data of your region, routes are calculated on your phone. Without it, the app sends start, destination, profile and vehicle limits to our server, without your account. An online search sends the search text with your position rounded to about 1 km. The last 20 destinations are kept on your phone only, until you delete them."],
+        ["Reports and votes", "a hazard report contains its type, time and place. It is passed on to other drivers by our server and, through your Linet device, by radio to devices nearby. If you are signed in, the report counts towards your rank and reputation."],
+        ["Places, reviews and photos", "what you publish in Travel is visible to other users with your nickname. Location and camera data are removed from photos. Faces are searched for on your phone and blurred before upload; detection can miss faces, so you check each photo."],
+        ["Account (optional)", "if you sign in with a LINART ID, we store your account ID and nickname with your reports and reviews. Your e-mail address is held by the LINART ID service."],
+        ["Linet device", "number, name and public key of your device are linked to your account while you are signed in and the device is connected. A device records a track only if you start the recording; the track reaches the phone only when you download it, and the app does not upload it."],
+        ["Bluetooth", "used only to find and talk to your Linet device. The app does not use it to determine your location."],
+      ],
+      deletion: "In the app: Profile → Delete account. This removes your profile, nickname, reputation and device links. Hazard reports stay as anonymous road history without a link to you. To delete the LINART ID itself as well, or if you cannot use the app, write to vladimir@linart.club from the address of your account; we delete it within 30 days. Server access logs are deleted after at most 90 days.",
+    },
+    de: {
+      lead: "Die App warnt Fahrer vor Gefahren auf der Straße und lässt sie Gefahren melden, über das Internet und über ein LoRa-Funkgerät (Linet-Gerät). Sie arbeitet verschlüsselt mit unseren eigenen Servern in der EU (api.crm-iot.com, tiles.crm-iot.com, id.crm-iot.com). Sie können sie ohne Konto nutzen. Keine Werbung, kein Tracking, kein Verkauf von Daten. Die App ist nicht für Kinder unter 16 Jahren gedacht.",
+      items: [
+        ["Karte und Gefahren", "um die Karte und die Gefahren in Ihrer Umgebung zu zeigen, ruft die App Kartenkacheln und die Gefahren eines Gebiets von etwa 130 × 120 km ab, dessen Mittelpunkt auf 0,1° gerundet ist, ohne Ihr Konto. Wie jeder Webserver sieht unserer Ihre IP-Adresse; Zugriffsprotokolle werden nach höchstens 90 Tagen gelöscht."],
+        ["Fahrtmodus", "wenn Sie auf „Fahrt starten“ tippen oder eine Navigation starten, nutzt die App Ihren Standort und die Bluetooth-Verbindung zu Ihrem Linet-Gerät, bis Sie die Fahrt beenden, auch bei ausgeschaltetem Bildschirm oder wenn eine andere App geöffnet ist. Ihre Position wird auf dem Telefon mit den Gefahren verglichen. Das Telefon zeichnet Ihre Route nicht auf. Die Fahrt endet, wenn Sie auf „Fahrt beenden“ tippen, oder nach 60 Minuten ohne Fahrt."],
+        ["Routen und Suche", "mit den Offline-Daten Ihrer Region werden Routen auf dem Telefon berechnet. Ohne sie sendet die App Start, Ziel, Profil und Fahrzeuggrenzen an unseren Server, ohne Ihr Konto. Eine Online-Suche sendet den Suchtext mit Ihrer auf etwa 1 km gerundeten Position. Die letzten 20 Ziele bleiben nur auf Ihrem Telefon, bis Sie sie löschen."],
+        ["Meldungen und Stimmen", "eine Gefahrenmeldung enthält Art, Zeit und Ort. Sie wird von unserem Server und, über Ihr Linet-Gerät, per Funk an Geräte in der Nähe an andere Fahrer weitergegeben. Wenn Sie angemeldet sind, zählt die Meldung für Ihren Rang und Ihre Reputation."],
+        ["Orte, Bewertungen und Fotos", "was Sie unter Reisen veröffentlichen, sehen andere Nutzer mit Ihrem Nicknamen. Standort- und Kameradaten werden aus Fotos entfernt. Gesichter werden auf dem Telefon gesucht und vor dem Hochladen unkenntlich gemacht; die Erkennung kann Gesichter übersehen, deshalb prüfen Sie jedes Foto."],
+        ["Konto (freiwillig)", "wenn Sie sich mit einer LINART ID anmelden, speichern wir Ihre Konto-ID und Ihren Nicknamen bei Ihren Meldungen und Bewertungen. Ihre E-Mail-Adresse liegt beim Dienst LINART ID."],
+        ["Linet-Gerät", "Nummer, Name und öffentlicher Schlüssel Ihres Geräts werden mit Ihrem Konto verknüpft, solange Sie angemeldet sind und das Gerät verbunden ist. Ein Gerät zeichnet eine Strecke nur auf, wenn Sie die Aufzeichnung starten; sie gelangt nur auf das Telefon, wenn Sie sie herunterladen, und die App lädt sie nicht hoch."],
+        ["Bluetooth", "nur, um Ihr Linet-Gerät zu finden und mit ihm zu sprechen. Die App bestimmt damit nicht Ihren Standort."],
+      ],
+      deletion: "In der App: Profil → Konto löschen. Damit werden Profil, Nickname, Reputation und Geräteverknüpfungen entfernt. Gefahrenmeldungen bleiben als anonyme Straßenhistorie ohne Bezug zu Ihnen. Um auch die LINART ID selbst zu löschen oder wenn Sie die App nicht nutzen können, schreiben Sie von der Adresse Ihres Kontos an vladimir@linart.club; wir löschen sie innerhalb von 30 Tagen. Zugriffsprotokolle des Servers werden nach höchstens 90 Tagen gelöscht.",
     },
   },
 }
