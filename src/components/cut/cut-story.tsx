@@ -11,6 +11,7 @@ import { CutDownloadButton } from "@/components/cut/cut-download-button"
 import { CutFilm } from "@/components/cut/cut-film"
 import { CutGallery } from "@/components/cut/cut-gallery"
 import { CutLockup } from "@/components/cut/cut-lockup"
+import { firstVersion } from "@/lib/cut-first-version"
 import { LICENCE } from "@/lib/cut-licence"
 import { CHANNEL_URL, filmLink, REPO_URL, SUPPORT_URL } from "@/lib/cut-links"
 import { CUT_AGENT_LOOP, CUT_DETAILS, CUT_LINKS, CUT_OPENING, CUT_OTHER_WORK, cutStory } from "@/lib/cut-story"
@@ -146,6 +147,7 @@ type Props = {
 /** Why LinArt Cut is free, told by the one who made it. */
 export function CutStory({ language, release, title, lead, whyHtml, opening = false }: Props) {
   const t = cutStory(language)
+  const first = firstVersion(language)
   const Title = opening ? "h1" : "h2"
   const Sub = opening ? "h2" : "h3"
   const Item = opening ? "h3" : "h4"
@@ -385,12 +387,29 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
         {!LICENCE.showsSource && <p className="-mt-3 text-sm text-gray-400">{t.naming}</p>}
       </div>
 
+      {first && (
+        <section className="grid gap-x-16 gap-y-6 border-l-2 border-[#d8b26a] pl-5 md:pl-8 lg:grid-cols-[1fr_1.35fr]">
+          <div className="space-y-5">
+            <Sub className="text-balance text-2xl font-bold tracking-tight text-white md:text-3xl">{first.title}</Sub>
+            <p className="text-pretty leading-relaxed text-gray-200">{first.ask}</p>
+            <a href="mailto:vladimir@linart.club?subject=LinArt%20Cut" className={quiet}>
+              <Bug className="h-4 w-4 text-[#d8b26a]" aria-hidden />
+              {first.report}
+            </a>
+          </div>
+          <div className="space-y-4 text-pretty leading-relaxed text-gray-200">
+            <p>{first.state}</p>
+            <p>{first.legal}</p>
+          </div>
+        </section>
+      )}
+
       <section className="space-y-6">
         <Sub className="text-2xl font-bold tracking-tight text-white">{t.worksTitle}</Sub>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {CUT_OTHER_WORK.map((work) => (
             <li key={work.href}>
-              <Link href={work.href} className="flex h-full items-start gap-3 rounded-lg border border-white/15 bg-white/[0.03] p-4 transition hover:border-[#d8b26a]/60 hover:bg-white/[0.07]">
+              <Link href={work.href} {...(work.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener" })} className="flex h-full items-start gap-3 rounded-lg border border-white/15 bg-white/[0.03] p-4 transition hover:border-[#d8b26a]/60 hover:bg-white/[0.07]">
                 <BrandMark logo={work.logo} size={36} />
                 <span className="min-w-0 text-sm leading-snug text-gray-300">
                   <span className="mb-0.5 block text-base font-semibold text-white">{work.name[language]}</span>

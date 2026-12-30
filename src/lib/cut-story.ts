@@ -90,9 +90,12 @@ export const CUT_DETAILS: Array<{ src: string; width: number; height: number; vi
 /** A language model on the same computer works in the editor through the connector: a recording from the film "agent". */
 export const CUT_AGENT_LOOP = { src: "/assets/cut/story/agent_loop.jpg", video: "/assets/cut/story/agent_loop.mp4", width: 1504, height: 760 }
 
-/** Targets of the [words](key) in `why`. Own products only; home page sections open in the same tab. */
+/** The own IoT cloud of LinArt Labs. */
+const CLOUD_URL = "https://host.crm-iot.com/"
+
+/** Targets of the [words](key) in `why`. Own products only; home page sections open in the same tab, other addresses in a new one. */
 export const CUT_LINKS: Record<string, (language: Language) => string> = {
-  cloud: () => "/#cloud-services",
+  cloud: () => CLOUD_URL,
   devices: () => "/#projects", // the "hardware" block is the first product, so the renderer gives it this anchor
   sensors: (language) => `https://shop.linart.club/${language}/products/mini-display-hub-v2`,
   shop: (language) => `https://shop.linart.club/${language}`,
@@ -100,13 +103,13 @@ export const CUT_LINKS: Record<string, (language: Language) => string> = {
 }
 
 /**
- * The other work of LinArt Labs, as links to its places on the home page. Names and descriptions are shortened from the texts there
+ * The other work of LinArt Labs, as links to its places on the home page (the IoT cloud: to its own server). Names and descriptions are shortened from the texts there
  * (SHOWCASE_COPY / SALES_COPY in editor/migrations.ts, portfolio.cloud in translations): change them together, promise nothing new.
  */
 export const CUT_OTHER_WORK: Array<{ logo: string; href: string; name: Text; text: Text }> = [
   {
     logo: "iot-cloud",
-    href: "/#iot-server",
+    href: CLOUD_URL,
     name: { en: "Linart IoT Cloud", de: "Linart IoT Cloud", ru: "Linart IoT Cloud" },
     text: { en: "Your devices, your data, our server in Bavaria.", de: "Ihre Geräte, Ihre Daten, unser Server in Bayern.", ru: "Ваши устройства, ваши данные, наш сервер в Баварии." },
   },
