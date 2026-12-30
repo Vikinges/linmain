@@ -337,11 +337,11 @@ export const SHOWCASE_COPY = {
     ),
     description: L(
       "<p>Cutting, titles and subtitles, colour, sound, stabilisation, 360° footage and dubbing into other languages. A question mark explains the program: drag it onto a clip or a button.</p>" +
-        "<p><strong>It works on your own computer.</strong> Your videos are not uploaded. No account, no watermark. Windows 10 / 11, English, Deutsch, Русский.</p>",
+        "<p><strong>It works on your own computer.</strong> It does not itself upload your videos, photos or voice recordings anywhere. No account, no watermark. Windows 10 / 11, English, Deutsch, Русский.</p>",
       "<p>Schnitt, Titel und Untertitel, Farbe, Ton, Stabilisierung, 360°-Aufnahmen und Vertonung in andere Sprachen. Ein Fragezeichen erklärt das Programm: Ziehen Sie es auf einen Clip oder einen Knopf.</p>" +
-        "<p><strong>Er arbeitet auf Ihrem eigenen Computer.</strong> Ihre Videos werden nicht hochgeladen. Ohne Konto, ohne Wasserzeichen. Windows 10 / 11, English, Deutsch, Русский.</p>",
+        "<p><strong>Er arbeitet auf Ihrem eigenen Computer.</strong> Ihre Videos, Fotos und Stimmaufnahmen lädt er selbst nirgendwohin hoch. Ohne Konto, ohne Wasserzeichen. Windows 10 / 11, English, Deutsch, Русский.</p>",
       "<p>Монтаж, титры и субтитры, цвет, звук, стабилизация, съёмка 360° и переозвучка на другие языки. Программу объясняет вопросительный знак: перетащите его на клип или кнопку.</p>" +
-        "<p><strong>Работает на вашем компьютере.</strong> Ваши видео никуда не загружаются. Без регистрации и водяных знаков. Windows 10 / 11, English, Deutsch, Русский.</p>"
+        "<p><strong>Работает на вашем компьютере.</strong> Сама программа никуда не загружает ваши видео, фото и записи голоса. Без регистрации и водяных знаков. Windows 10 / 11, English, Deutsch, Русский.</p>"
     ),
     linkLabel: L("Discover LinArt Cut", "LinArt Cut entdecken", "Подробнее о LinArt Cut"),
     linkUrl: "/cut",
