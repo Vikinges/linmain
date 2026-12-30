@@ -12,7 +12,8 @@ type Words = {
   title: string
   /** Goes into "all tools, and saving films up to … are open from the start". */
   limit: string
-  feature: readonly [title: string, text: string] | null
+  /** `note`: where real 8K comes from. A 16:9 view out of a 360° recording never has 8K: about 2300 real pixels in width at 90° (Osmo 360, measured December 2026). */
+  feature: readonly [title: string, text: string, note: string] | null
   needs: readonly [title: string, text: string] | null
   /** Title of /cut for search engines. */
   searchTitle: string
@@ -22,22 +23,22 @@ const UP_TO_8K: Record<Language, Words> = {
   en: {
     title: "I built a big video editor with 8K\u00a0export. Use it for free.",
     limit: "8K",
-    feature: ["8K", "saves films up to 7680\u00a0×\u00a04320"],
-    needs: ["Saving in 8K", "At least 32 GB of memory, preferably with a modern graphics card. How long it takes depends on the computer."],
+    feature: ["8K", "saves films up to 7680\u00a0×\u00a04320", "Real 8K detail comes from 8K video, high-resolution photos and titles. A view cut out of a 360° recording does not hold that much; for it, 4K is plenty."],
+    needs: ["Saving in 8K", "At least 32 GB of memory, preferably with a modern graphics card. How long it takes depends on the computer. A normal 16:9 view out of a 360° recording does not become real 8K: with an Osmo 360 it holds about 2300 real pixels in width, so 4K is plenty."],
     searchTitle: "LinArt Cut — free video editor for Windows with 8K export",
   },
   de: {
     title: "Ich habe einen großen Videoeditor mit 8K\u2011Export gebaut. Nutzen Sie ihn kostenlos.",
     limit: "8K",
-    feature: ["8K", "speichert Filme bis 7680\u00a0×\u00a04320"],
-    needs: ["Speichern in 8K", "Ab 32 GB Arbeitsspeicher, am besten mit einer modernen Grafikkarte. Wie lange es dauert, hängt vom Computer ab."],
+    feature: ["8K", "speichert Filme bis 7680\u00a0×\u00a04320", "Echte 8K-Details kommen aus 8K-Videos, hochauflösenden Fotos und Titeln. Ein Ausschnitt aus einer 360°-Aufnahme enthält nicht so viele; für ihn reicht 4K."],
+    needs: ["Speichern in 8K", "Ab 32 GB Arbeitsspeicher, am besten mit einer modernen Grafikkarte. Wie lange es dauert, hängt vom Computer ab. Ein normaler 16:9-Ausschnitt aus einer 360°-Aufnahme wird nicht zu echtem 8K: Bei einer Osmo 360 enthält er rund 2300 echte Pixel in der Breite, dafür reicht 4K."],
     searchTitle: "LinArt Cut — kostenloser Videoeditor für Windows mit 8K-Export",
   },
   ru: {
     title: "Я сделал большой видеоредактор с\u00a0экспортом в\u00a08K. Пользуйтесь бесплатно.",
     limit: "8K",
-    feature: ["8K", "сохранение до 7680\u00a0×\u00a04320"],
-    needs: ["Сохранение в 8K", "От 32 ГБ памяти, лучше с современной видеокартой. Сколько это займёт, зависит от компьютера."],
+    feature: ["8K", "сохранение до 7680\u00a0×\u00a04320", "Настоящая детализация 8K бывает у видео 8K, больших фотографий и титров. В кадре, вырезанном из записи 360°, столько деталей нет: для него хватает 4K."],
+    needs: ["Сохранение в 8K", "От 32 ГБ памяти, лучше с современной видеокартой. Сколько это займёт, зависит от компьютера. Обычный кадр 16:9 из записи 360° настоящим 8K не станет: у Osmo 360 в нём около 2300 настоящих пикселей по ширине, для него хватает 4K."],
     searchTitle: "LinArt Cut — бесплатный видеоредактор для Windows с экспортом в 8K",
   },
 }
