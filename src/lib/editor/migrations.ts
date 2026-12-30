@@ -2,6 +2,7 @@ import { prisma } from "@/lib/db"
 import type {
   ContactBlock,
   CtaBlock,
+  CutStoryBlock,
   HeroBlock,
   LocalizedHtml,
   LocalizedString,
@@ -34,6 +35,7 @@ const SALES_FIRST_V133 = "v1.33-sales-first"
 const APP_CARD_HEIGHT_V134 = "v1.34-app-card-height"
 const PROAV_V135 = "v1.35-proav-control"
 const CUT_V136 = "v1.36-linart-cut"
+const CUT_STORY_V141 = "v1.41-cut-story"
 const BG_POSTER = "/assets/bg-poster.jpg"
 export const PRIVATE_CLOUD_IMAGE = "/assets/private-cloud.jpeg"
 
@@ -1592,6 +1594,22 @@ export function applyCutV136(blocks: PageBlock[]): { blocks: PageBlock[]; change
   return { blocks: next, changed: true }
 }
 
+/** Why LinArt Cut is free. The words live in src/lib/cut-story.ts; the block holds only what the owner writes over them. */
+export const buildCutStoryBlock = (): CutStoryBlock => ({
+  id: "cut-story",
+  type: "cutStory",
+  data: { title: L("", "", ""), lead: L("", "", ""), why: L("", "", "") },
+})
+
+/** v1.41: the story of LinArt Cut right before "open-source" (without that block: before about / contact). */
+export function applyCutStoryV141(blocks: PageBlock[]): { blocks: PageBlock[]; changed: boolean } {
+  const next = blocks.map((b) => JSON.parse(JSON.stringify(b)) as PageBlock)
+  if (next.some((b) => b.type === "cutStory")) return { blocks: next, changed: false }
+  const before = ["open-source", "about", "contact"].map((id) => next.findIndex((b) => b.id === id)).find((i) => i >= 0)
+  next.splice(before ?? next.length, 0, buildCutStoryBlock())
+  return { blocks: next, changed: true }
+}
+
 /**
  * v1.34: the LiNet / LSC LED Doc cards were published with imageHeight 620 — in a portfolio card that is the
  * image box height in px, so the banners were cropped. Back to the default 300 px box like the other app cards.
@@ -1673,6 +1691,7 @@ export async function runHomeMigrations(pillarsHtml: LocalizedHtml) {
     { name: APP_CARD_HEIGHT_V134, apply: applyAppCardHeightV134 },
     { name: PROAV_V135, apply: applyProAvV135 },
     { name: CUT_V136, apply: applyCutV136 },
+    { name: CUT_STORY_V141, apply: applyCutStoryV141 },
   ]
 
   const appliedBefore = await readApplied()

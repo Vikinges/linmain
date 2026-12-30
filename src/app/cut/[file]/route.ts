@@ -1,6 +1,6 @@
 import { stat } from "fs/promises"
 import { extname, join } from "path"
-import { CUT_DIR, CUT_FILE_NAME, readCutRelease } from "@/lib/cut"
+import { CUT_DIR, CUT_FILE_NAME, cutDownloadUrl, readCutRelease } from "@/lib/cut"
 import { fileResponse } from "@/lib/file-response"
 
 /**
@@ -8,6 +8,7 @@ import { fileResponse } from "@/lib/file-response"
  *   update.json   asked by every installed program once a day: never cached
  *   *.zip         the program; people load it whole, the program reads the parts it needs with Range
  *   *.gz          the list of files of a version, sent as it is (its checksum is in the signed feed)
+ *                 with CUT_DOWNLOAD_BASE set: 302 to the server that has it; browsers and the updater keep their Range
  *   download      302 to the current version, for links that should not change
  */
 const CONTENT_TYPES: Record<string, string> = {
@@ -19,6 +20,7 @@ const CONTENT_TYPES: Record<string, string> = {
 
 async function serve(request: Request, { params }: { params: Promise<{ file: string }> }) {
   const { file } = await params
+  let unreachable = false
 
   if (file === "download") {
     const release = await readCutRelease()
@@ -26,6 +28,15 @@ async function serve(request: Request, { params }: { params: Promise<{ file: str
   }
 
   if (!CUT_FILE_NAME.test(file)) return new Response("Not found", { status: 404 })
+
+  // A file that is still here is served from here as the last resort, when no other server answers.
+  if (file.endsWith(".zip")) {
+    const release = await readCutRelease()
+    const elsewhere = release?.file === file ? await cutDownloadUrl(release) : ""
+    if (elsewhere) return new Response(null, { status: 302, headers: { Location: elsewhere, "Cache-Control": "no-store" } })
+    unreachable = elsewhere === null
+  }
+
   const filePath = join(CUT_DIR, file)
   let size: number
   try {
@@ -33,6 +44,7 @@ async function serve(request: Request, { params }: { params: Promise<{ file: str
     if (!info.isFile()) return new Response("Not found", { status: 404 })
     size = info.size
   } catch {
+    if (unreachable) return new Response("The download server does not answer right now. Please try again in a few minutes.", { status: 503, headers: { "Retry-After": "300", "Cache-Control": "no-store" } })
     return new Response("Not found", { status: 404 })
   }
 

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 import { PublicPage } from "@/components/editor/public-page"
 import { getPublishedPage } from "@/lib/editor/pages"
+import { readCutRelease } from "@/lib/cut"
 import { readSiteConfig } from "@/lib/editor/site-config"
 import type { PageBlock } from "@/lib/editor/types"
 
@@ -16,5 +17,7 @@ export default async function PublicSlugPage({ params }: { params: Promise<{ slu
   const { theme, content, styles } = await readSiteConfig()
   const blocks = (page.publishedRevision.blocks as PageBlock[]) || []
 
-  return <PublicPage blocks={blocks} globalContent={content} theme={theme} styles={styles} />
+  const cutRelease = blocks.some((block) => block.type === "cutStory") ? await readCutRelease() : null
+
+  return <PublicPage blocks={blocks} globalContent={content} theme={theme} styles={styles} cutRelease={cutRelease} />
 }

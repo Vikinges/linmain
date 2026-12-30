@@ -34,6 +34,8 @@ import type { PageBlock } from "@/lib/editor/types"
 import { getLocalizedValue } from "@/lib/editor/locales"
 import { getTranslations } from "@/lib/translations"
 import { defaultStyles, type TextStyles } from "@/lib/content-config"
+import { CutStory } from "@/components/cut/cut-story"
+import type { CutRelease } from "@/lib/cut"
 import { ChatBox } from "@/components/chat/chat-box"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -118,9 +120,11 @@ type PageRendererProps = {
   blocks: PageBlock[]
   language: Language
   styles?: TextStyles
+  /** The published LinArt Cut, for the "cutStory" block. Without it the block says "coming soon". */
+  cutRelease?: CutRelease | null
 }
 
-export function PageRenderer({ blocks, language, styles }: PageRendererProps) {
+export function PageRenderer({ blocks, language, styles, cutRelease = null }: PageRendererProps) {
   const palette = styles || defaultStyles
   const translations = getTranslations(language)
   const firstProductBlock = blocks.find(
@@ -927,6 +931,18 @@ export function PageRenderer({ blocks, language, styles }: PageRendererProps) {
               </section>
             )
           }
+          case "cutStory":
+            return (
+              <section key={block.id} id={anchorFor(block)} className="scroll-mt-28 px-4">
+                <CutStory
+                  language={language}
+                  release={cutRelease}
+                  title={block.data.title[language]?.trim()}
+                  lead={block.data.lead[language]?.trim()}
+                  whyHtml={block.data.why[language]?.replace(/<[^>]*>/g, "").trim() ? block.data.why[language] : ""}
+                />
+              </section>
+            )
           case "divider":
             return (
               <div key={block.id} className="px-4">

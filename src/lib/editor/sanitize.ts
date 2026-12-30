@@ -78,6 +78,9 @@ export const sanitizeBlocks = (blocks: unknown): PageBlock[] => {
         case "project":
           safeBlock.data.description = sanitizeLocalizedHtml(safeBlock.data.description)
           return safeBlock
+        case "cutStory":
+          safeBlock.data.why = sanitizeLocalizedHtml(safeBlock.data.why)
+          return safeBlock
         case "faq":
           safeBlock.data.items = safeBlock.data.items.map((item) => ({
             ...item,

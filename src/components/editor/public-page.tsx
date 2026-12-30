@@ -11,6 +11,7 @@ import { applyTheme, type ThemeConfig, defaultTheme } from "@/lib/theme-config"
 import { defaultLanguage, languages, loadLanguage, saveLanguage, type Language } from "@/lib/i18n-config"
 import { getTranslations } from "@/lib/translations"
 import { applyContentStyles, type HomepageContent, type TextStyles } from "@/lib/content-config"
+import type { CutRelease } from "@/lib/cut"
 import type { PageBlock } from "@/lib/editor/types"
 import { PageRenderer } from "@/components/editor/page-renderer"
 import { APP_VERSION } from "@/lib/app-version"
@@ -20,6 +21,8 @@ type PublicPageProps = {
   globalContent: HomepageContent
   theme: ThemeConfig
   styles: TextStyles
+  /** The published LinArt Cut, for the "cutStory" block. */
+  cutRelease?: CutRelease | null
   /** Extra content rendered after the blocks (e.g. the tester request form), in the current UI language. */
   renderExtra?: (language: Language) => ReactNode
 }
@@ -61,7 +64,7 @@ const readClientLanguage = (): Language => {
 
 const readServerLanguage = (): Language => defaultLanguage
 
-export function PublicPage({ blocks, globalContent, theme, styles, renderExtra }: PublicPageProps) {
+export function PublicPage({ blocks, globalContent, theme, styles, cutRelease, renderExtra }: PublicPageProps) {
   const language = useSyncExternalStore(subscribeLanguage, readClientLanguage, readServerLanguage)
   const translations = useMemo(() => getTranslations(language), [language])
   const { data: session } = useSession()
@@ -157,7 +160,7 @@ export function PublicPage({ blocks, globalContent, theme, styles, renderExtra }
         <main className="flex-1 pt-32 pb-24">
           {/* key: a language switch rebuilds the blocks. Browser page translation (Chrome/Edge) swaps text
               nodes for its own <font> wrappers, so an in-place update left icon buttons in the old language. */}
-          <PageRenderer key={`blocks-${language}`} blocks={blocks} language={language} styles={styles} />
+          <PageRenderer key={`blocks-${language}`} blocks={blocks} language={language} styles={styles} cutRelease={cutRelease} />
           {renderExtra?.(language)}
         </main>
 

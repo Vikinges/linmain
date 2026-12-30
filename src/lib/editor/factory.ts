@@ -110,6 +110,8 @@ export const createBlock = (type: PageBlock["type"]): PageBlock => {
       return { id, type, data: { title: emptyLocalizedString(), links: [] } }
     case "chat":
       return { id, type, data: { title: emptyLocalizedString(), description: emptyLocalizedString() } }
+    case "cutStory":
+      return { id, type, data: { title: emptyLocalizedString(), lead: emptyLocalizedString(), why: emptyLocalizedHtml() } }
     default:
       return {
         id,

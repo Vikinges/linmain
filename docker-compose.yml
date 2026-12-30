@@ -25,6 +25,9 @@ services:
       # New tester request → owner e-mail + push via host.crm-iot.com (both empty = off)
       - TESTER_NOTIFY_URL=${TESTER_NOTIFY_URL:-}
       - TESTER_NOTIFY_TOKEN=${TESTER_NOTIFY_TOKEN:-}
+      # LinArt Cut: folder addresses (https) where the heavy zip is, first the own server, then an optional mirror (both empty = the zip is in ./cut)
+      - CUT_DOWNLOAD_BASE=${CUT_DOWNLOAD_BASE:-}
+      - CUT_DOWNLOAD_MIRROR=${CUT_DOWNLOAD_MIRROR:-}
     depends_on:
       - db
     volumes:

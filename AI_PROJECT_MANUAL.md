@@ -217,6 +217,7 @@ The home page blocks are defined in `src/lib/editor/seed.ts` and rendered in ord
 5. **coldart** — ProjectBlock — ColdART remote access & zero trust (zerotrust.crm-iot.com; free remote-support sessions + commercial control plane)
 5b. **duet** — ProjectBlock, layout **showcase** — LinArt Duet, the free Windows file manager; badge tone **free** (emerald, "Completely free"); CTA → `/duet` (download page, see "LinArt Duet downloads")
 5c. **cut** — ProjectBlock, layout **showcase** — LinArt Cut, the free video editor for Windows; badge tone **free**; CTA → `/cut` (see "LinArt Cut downloads")
+5d. **cut-story** — CutStoryBlock (added by migration, right before `open-source`) — why LinArt Cut is free, gallery, how to help
 6. **portfolio** — PortfolioBlock — cards: AI Consultant (first), Smart Hub Store, QR Generator, **NFC QR Business Card 3D Maker (iOS)**, **Smart Home IoT Dashboard (iOS)**, LinArt ID, Commercial Hub, Local LLM lab
 7. **entertainment** — PortfolioBlock — title "Kids Lab": Monster Apocalypse (monst.crm-iot.com) and Boat Shutter (boat.crm-iot.com), browser games built by the kids, free
 8. **about** — RichTextBlock — the personal story that used to be the hero + the three "pillars"
@@ -269,6 +270,7 @@ LinArt Cut is our free video editor for Windows (up to version 2.4 called LinArt
 - Files live on the VPS in **`/opt/linart/cut`** (compose volume `./cut:/app/cut:ro`, not in the image, not in git): `update.json`, `LinArtCut-<version>.zip` (about 0.8 GB) and `LinArtCut-<version>.files.json.gz`. Two versions need about 1.6 GB, plus 0.8 GB while a new one is being uploaded.
 - `src/app/cut/[file]/route.ts` serves them. `update.json` is `no-cache`; the zip has Range, because an installed program reads only the parts that are new. Nothing in front of the app may compress or change these files (`no-transform`): their checksums are signed. `/cut/download` = 302 to the current zip.
 - `src/lib/cut.ts` checks the ECDSA P-256 signature and the file size. **`RELEASE_PUBLIC_KEY` is empty until the key is made together with the owner**; it is a key of its own, not the one of LinArt Duet. No key, no feed or a wrong signature → the page says "Coming soon". `CUT_PUBLIC_KEY` (env) is for local tests with a throw-away key only.
+- **Zip on another server:** with `CUT_DOWNLOAD_BASE` (https folder address, e.g. the own server) `/cut/<zip>` answers 302 to `<base><file name>`. `CUT_DOWNLOAD_MIRROR` is asked when the first does not answer; a zip that is still in `./cut` is the last resort, else 503. Before redirecting the site asks the server with HEAD (remembered 60 s): status 200, exactly the signed size, `Accept-Ranges: bytes`. That server must also send `Content-Disposition: attachment`, support Range and not compress. `update.json` and `*.files.json.gz` always stay on this site. Both settings empty = as before.
 - `/duet/linart-voice.json` → 302 to `/cut/update.json`: programs up to 2.4 ask there. They read the plain fields next to the signed ones and only open the page.
 - Page: `src/components/cut/` (EN / DE / RU). Films are listed in `cut-films.ts` and shown only when `public/assets/cut/<id>_en.mp4` exists; a topic with a film hides the still picture of the same topic. Pictures and films are made by `tools/site_films/film.py` of the program: English window, drawn footage only, no people.
 - The support button is a plain link to PayPal: no script, no tracking (`SUPPORT_URL` in `src/lib/cut-links.ts`; `REPO_URL` there is empty until the public repository exists).
@@ -337,6 +339,15 @@ Each subdomain running as an independent service must have its own Impressum and
 - **YouTube embeds**: Must be mentioned in Datenschutz; use `youtube-nocookie.com` domain
 
 ## Change Log
+
+### 2026-12-30 (v1.41) — LinArt Cut: the story, gallery, download from another host (branch `feat/cut-story`, not deployed)
+
+- New block type **`cutStory`** (`src/components/cut/cut-story.tsx`, gallery `cut-gallery.tsx`, all words and pictures in `src/lib/cut-story.ts`, EN / DE / RU). Home: migration `v1.41-cut-story` puts it right before `open-source`. The same component is the opening of `/cut`. In the block editor title, lead and story can be overwritten; empty = built-in text.
+- `[words](key)` in the story are links (`CUT_LINKS`). "Our consultant" opens the chat of the site (button `.lac-btn` in the open shadow root of `[data-linart-widget]`); without the widget the link leads to ai.crm-iot.com.
+- `CUT_LICENCE` in `src/lib/cut-links.ts` switches every sentence about the licence: `"codeLater"` (shown: free program, the code is not public yet, nothing refers to reading it), `"source-available"` or `"gpl"`. "Open source" may be written only with `"gpl"`.
+- `/cut` has title, description, Open Graph and hreflang in EN / DE / RU (`?lang=`), and `SoftwareApplication` structured data: only true fields, version and download only with a release, never ratings.
+- Download button in a file of its own (`cut-download-button.tsx`), used on `/cut` and on the home page.
+- `CUT_DOWNLOAD_BASE` / `CUT_DOWNLOAD_MIRROR`: the zip may lie on another server, see "LinArt Cut downloads".
 
 ### 2026-12-24 (v1.36) — LinArt Cut, free video editor (branch `feat/linart-cut`, not deployed)
 

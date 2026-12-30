@@ -19,6 +19,7 @@ export type PageBlock =
   | SpacerBlock
   | SocialBlock
   | ChatBlock
+  | CutStoryBlock
 
 export type HeroHighlightIcon = "server" | "shield" | "cloud" | "cpu" | "lock" | "map" | "sparkles"
 
@@ -258,6 +259,17 @@ export type ChatBlock = {
   data: {
     title: LocalizedString
     description: LocalizedString
+  }
+}
+
+/** Why LinArt Cut is free (src/components/cut/cut-story.tsx). An empty field shows the built-in text of src/lib/cut-story.ts. */
+export type CutStoryBlock = {
+  id: string
+  type: "cutStory"
+  data: {
+    title: LocalizedString
+    lead: LocalizedString
+    why: LocalizedHtml
   }
 }
 

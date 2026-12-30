@@ -1,31 +1,18 @@
 "use client"
 
-import Image from "next/image"
 import { useEffect, useRef } from "react"
-import { Captions, Download, Heart, Languages, Mail, Music, Palette, RefreshCw, Rotate3d, Scissors, ShieldCheck, Smartphone, Sparkles, Type, Waves } from "lucide-react"
-import { CutLockup } from "@/components/cut/cut-lockup"
+import { Captions, Languages, Music, Palette, RefreshCw, Rotate3d, Scissors, ShieldCheck, Smartphone, Sparkles, Type, Waves } from "lucide-react"
 import { CUT_FILMS } from "@/components/cut/cut-films"
-import { CutDownload, CutSupportButton, cutSupportLabel } from "@/components/cut/cut-download"
-import { REPO_URL, SUPPORT_URL } from "@/lib/cut-links"
+import { cutSteps } from "@/components/cut/cut-download-button"
+import { CutStory } from "@/components/cut/cut-story"
+import { CUT_LICENCE, REPO_URL } from "@/lib/cut-links"
 import type { CutRelease } from "@/lib/cut"
 import type { Language } from "@/lib/i18n-config"
 
 const ICONS = [Scissors, Music, Captions, Type, Palette, Waves, Rotate3d, Smartphone, Languages, Sparkles] as const
 
-const STILLS = [
-  { film: "", src: "/assets/cut/still_edit_en.jpg", caption: { en: "The editor: picture on top, timeline below", de: "Der Editor: oben das Bild, unten die Zeitleiste", ru: "Редактор: сверху картинка, внизу таймлайн" } },
-  { film: "look360", src: "/assets/cut/still_look360_en.jpg", caption: { en: "A 360° recording as a small planet", de: "Eine 360°-Aufnahme als kleiner Planet", ru: "Запись 360° как маленькая планета" } },
-  { film: "assistant", src: "/assets/cut/still_assistant_en.jpg", caption: { en: "A wish in plain words, with undo", de: "Ein Wunsch in einfachen Worten, mit Rückgängig", ru: "Просьба обычными словами, с отменой" } },
-  { film: "sound", src: "/assets/cut/still_sound_en.jpg", caption: { en: "Sound: volume, noise, music under speech", de: "Ton: Lautstärke, Rauschen, Musik unter der Sprache", ru: "Звук: громкость, шум, музыка под речью" } },
-] as const
-
 const T = {
   en: {
-    badge: "Free · open source · Windows 10 / 11",
-    subtitle: "A video editor for Windows: cutting, titles and subtitles, colour, sound, stabilisation, 360° footage and dubbing into other languages. It works on your own computer. No account, no watermark.",
-    soon: "Coming soon",
-    soonText: "The first public version is being prepared.",
-    meta: (v: string, size: string, date: string) => `Version ${v} · ${size} · ${date}`,
     filmsTitle: "See it at work",
     featuresTitle: "What it does",
     features: [
@@ -56,16 +43,8 @@ const T = {
       ["Updates", "Once a day the program asks this site whether there is a new version. It sends nothing about you, and you can switch it off."],
     ],
     installTitle: "Install",
-    steps: [
-      ["Download and unpack", "One zip file. Unpack it into a folder of your own, for example in Documents. No administrator rights."],
-      ["Start LinArtVoice.exe", "Windows may say “Windows protected your PC”, because the program is new and not signed for Windows yet. Click “More info”, then “Run anyway”."],
-      ["It updates itself, on your click", "Only what is new is loaded. The program checks the signature of LinArt Labs first, saves your project and keeps the old version until the new one has started."],
-    ],
-    supportTitle: "Support the project",
-    supportText: "LinArt Cut is free, and you can use it without paying. If it is useful to you, tell others about it or report a fault. You can also support the work with a voluntary contribution, any amount. No function depends on it.",
-    supportCta: "Support with PayPal",
-    contactCta: "Report a fault",
     licencesTitle: "Licences",
+    licenceSoon: "We will publish the licence terms together with the first version. Films you make with LinArt Cut are yours.",
     openSource: "LinArt Cut is open source: GPL-3.0 with additional terms. You may use, change and pass it on. Whoever passes on LinArt Cut or an own version keeps the source open, marks changes and leaves this line visible: “Based on LinArt Cut by LinArt Labs, Vladimir Linartas, linart.club”. Films you make with it are yours and need no such line.",
     sourceCode: "Source code",
     licences: "LinArt Cut contains open-source components, among them FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper, Demucs and Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG and phonemizer (GPL-3.0). The full list is in the program under Help → About us. The French voice was made from the SIWIS recordings (University of Edinburgh, CC BY 4.0).",
@@ -73,11 +52,6 @@ const T = {
     checksum: "SHA-256 of the download, to compare before the first start",
   },
   de: {
-    badge: "Kostenlos · quelloffen · Windows 10 / 11",
-    subtitle: "Ein Videoeditor für Windows: Schnitt, Titel und Untertitel, Farbe, Ton, Stabilisierung, 360°-Aufnahmen und Vertonung in andere Sprachen. Er arbeitet auf Ihrem eigenen Computer. Ohne Konto, ohne Wasserzeichen.",
-    soon: "In Kürze",
-    soonText: "Die erste öffentliche Version wird vorbereitet.",
-    meta: (v: string, size: string, date: string) => `Version ${v} · ${size} · ${date}`,
     filmsTitle: "So sieht es aus",
     featuresTitle: "Was er kann",
     features: [
@@ -108,16 +82,8 @@ const T = {
       ["Updates", "Einmal täglich fragt das Programm diese Website, ob es eine neue Version gibt. Es sendet nichts über Sie, und Sie können es ausschalten."],
     ],
     installTitle: "Installieren",
-    steps: [
-      ["Herunterladen und entpacken", "Eine Zip-Datei. Entpacken Sie sie in einen eigenen Ordner, zum Beispiel in Dokumente. Ohne Administratorrechte."],
-      ["LinArtVoice.exe starten", "Windows meldet eventuell „Der Computer wurde durch Windows geschützt“, weil das Programm neu und für Windows noch nicht signiert ist. Klicken Sie auf „Weitere Informationen“, dann auf „Trotzdem ausführen“."],
-      ["Aktualisiert sich auf Ihren Klick", "Geladen wird nur, was neu ist. Das Programm prüft zuerst die Signatur von LinArt Labs, speichert Ihr Projekt und behält die alte Version, bis die neue gestartet ist."],
-    ],
-    supportTitle: "Projekt unterstützen",
-    supportText: "LinArt Cut ist kostenlos, und Sie können es nutzen, ohne zu bezahlen. Wenn es Ihnen nützt, erzählen Sie anderen davon oder melden Sie einen Fehler. Sie können die Arbeit auch mit einem freiwilligen Beitrag unterstützen, beliebiger Betrag. Keine Funktion hängt davon ab.",
-    supportCta: "Mit PayPal unterstützen",
-    contactCta: "Fehler melden",
     licencesTitle: "Lizenzen",
+    licenceSoon: "Die Lizenzbedingungen veröffentlichen wir zusammen mit der ersten Version. Filme, die Sie mit LinArt Cut machen, gehören Ihnen.",
     openSource: "LinArt Cut ist quelloffen: GPL-3.0 mit zusätzlichen Bedingungen. Sie dürfen es nutzen, ändern und weitergeben. Wer LinArt Cut oder eine eigene Version weitergibt, legt den Quellcode offen, kennzeichnet Änderungen und lässt diese Zeile sichtbar: „Based on LinArt Cut by LinArt Labs, Vladimir Linartas, linart.club“. Ihre Filme gehören Ihnen und brauchen diese Zeile nicht.",
     sourceCode: "Quellcode",
     licences: "LinArt Cut enthält Open-Source-Komponenten, darunter FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper, Demucs und Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG und phonemizer (GPL-3.0). Die ganze Liste steht im Programm unter Hilfe → Über uns. Die französische Stimme entstand aus den SIWIS-Aufnahmen (University of Edinburgh, CC BY 4.0).",
@@ -125,11 +91,6 @@ const T = {
     checksum: "SHA-256 des Downloads, zum Vergleichen vor dem ersten Start",
   },
   ru: {
-    badge: "Бесплатно · открытый код · Windows 10 / 11",
-    subtitle: "Видеоредактор для Windows: монтаж, титры и субтитры, цвет, звук, стабилизация, съёмка 360° и переозвучка на другие языки. Работает на вашем компьютере. Без регистрации и водяных знаков.",
-    soon: "Скоро",
-    soonText: "Первая публичная версия готовится.",
-    meta: (v: string, size: string, date: string) => `Версия ${v} · ${size} · ${date}`,
     filmsTitle: "Как это выглядит",
     featuresTitle: "Что умеет",
     features: [
@@ -160,16 +121,8 @@ const T = {
       ["Обновления", "Раз в день программа спрашивает этот сайт, есть ли новая версия. О вас она ничего не сообщает, проверку можно выключить."],
     ],
     installTitle: "Установка",
-    steps: [
-      ["Скачайте и распакуйте", "Один zip-файл. Распакуйте его в свою папку, например в «Документы». Права администратора не нужны."],
-      ["Запустите LinArtVoice.exe", "Windows может написать «Система Windows защитила ваш компьютер»: программа новая и ещё не подписана для Windows. Нажмите «Подробнее», затем «Выполнить в любом случае»."],
-      ["Обновляется по вашей кнопке", "Загружается только новое. Программа сначала проверяет подпись LinArt Labs, сохраняет ваш проект и держит старую версию, пока не запустится новая."],
-    ],
-    supportTitle: "Поддержать проект",
-    supportText: "LinArt Cut бесплатный, и пользоваться им можно без оплаты. Если он вам пригодился, расскажите о нём другим или сообщите об ошибке. Можно поддержать работу и деньгами, по желанию, любая сумма. Ни одна функция от этого не зависит.",
-    supportCta: "Поддержать через PayPal",
-    contactCta: "Сообщить об ошибке",
     licencesTitle: "Лицензии",
+    licenceSoon: "Условия лицензии опубликуем вместе с первой версией. Фильмы, которые вы делаете в LinArt Cut, принадлежат вам.",
     openSource: "Код LinArt Cut открыт: GPL-3.0 с дополнительными условиями. Программу можно использовать, менять и передавать. Кто передаёт LinArt Cut или свою версию, открывает исходный код, отмечает изменения и оставляет на виду строку «Based on LinArt Cut by LinArt Labs, Vladimir Linartas, linart.club». Ваши фильмы принадлежат вам, в них эта строка не нужна.",
     sourceCode: "Исходный код",
     licences: "В LinArt Cut есть открытые компоненты, среди них FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper, Demucs и Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG и phonemizer (GPL-3.0). Полный список в программе: Справка → О нас. Французский голос создан на записях SIWIS (University of Edinburgh, CC BY 4.0).",
@@ -177,18 +130,6 @@ const T = {
     checksum: "SHA-256 файла, чтобы сверить перед первым запуском",
   },
 } as const
-
-const LOCALES: Record<Language, string> = { en: "en-GB", de: "de-DE", ru: "ru-RU" }
-
-const formatSize = (bytes: number, language: Language) => {
-  const gb = bytes / 1e9
-  const unit = language === "ru" ? ["ГБ", "МБ"] : ["GB", "MB"]
-  return gb >= 1 ? `${new Intl.NumberFormat(LOCALES[language], { maximumFractionDigits: 1 }).format(gb)} ${unit[0]}` : `${Math.round(bytes / 1e6)} ${unit[1]}`
-}
-const formatDate = (iso: string, language: Language) => {
-  const date = new Date(iso)
-  return Number.isNaN(date.getTime()) ? "" : new Intl.DateTimeFormat(LOCALES[language], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(date)
-}
 
 /** A muted loop that is loaded and runs only while it is on the screen; with "reduce motion" the poster stays, with controls. */
 function Film({ id, label, sound = false }: { id: string; label: string; sound?: boolean }) {
@@ -208,23 +149,6 @@ function Film({ id, label, sound = false }: { id: string; label: string; sound?:
     <video ref={ref} muted={!sound} loop={!sound} controls={sound} playsInline preload="none" poster={`/assets/cut/${id}_en.jpg`} width={1920} height={1080} aria-label={label} className="h-auto w-full">
       <source src={`/assets/cut/${id}_en.mp4`} type="video/mp4" />
     </video>
-  )
-}
-
-function DownloadButton({ release, language }: { release: CutRelease | null; language: Language }) {
-  const t = T[language] ?? T.en
-  if (release) return <CutDownload release={release} language={language} meta={t.meta(release.version, formatSize(release.size, language), formatDate(release.published, language))} steps={t.steps} />
-  return (
-    <div className="flex flex-col items-center gap-3" data-testid="cut-soon">
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        <span className="inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-7 py-4 text-lg font-semibold text-gray-300">
-          <Download className="h-5 w-5" aria-hidden />
-          {t.soon}
-        </span>
-        <CutSupportButton label={cutSupportLabel(language)} />
-      </div>
-      <span className="text-sm text-gray-400">{t.soonText}</span>
-    </div>
   )
 }
 
@@ -249,24 +173,10 @@ export function CutLanding({ language, release, films }: { language: Language; r
   const t = T[language] ?? T.en
   const notes = release ? release.notes[language] || release.notes.en || "" : ""
   const shown = CUT_FILMS.filter((film) => films.includes(film.id))
-  // a topic with a film needs no still picture of the same thing
-  const stills = STILLS.slice(1).filter((still) => !films.includes(still.film))
 
   return (
     <div className="mx-auto max-w-6xl space-y-24 px-4">
-      <header className="space-y-8 text-center">
-        <h1 className="mx-auto max-w-xl">
-          <span className="sr-only">LinArt Cut</span>
-          <CutLockup className="h-auto w-full" />
-        </h1>
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#d8b26a]/40 bg-[#d8b26a]/10 px-4 py-1.5 text-sm font-medium text-[#e7c88a]">{t.badge}</span>
-        <p className="mx-auto max-w-3xl text-lg leading-relaxed text-gray-300 md:text-xl">{t.subtitle}</p>
-        <DownloadButton release={release} language={language} />
-      </header>
-
-      <div className={frame}>
-        <Image src={STILLS[0].src} alt={STILLS[0].caption[language]} width={1920} height={1080} sizes="(min-width: 1152px) 1120px, 100vw" className="h-auto w-full" priority />
-      </div>
+      <CutStory language={language} release={release} opening />
 
       {shown.length > 0 && (
         <section className="space-y-10">
@@ -316,17 +226,6 @@ export function CutLanding({ language, release, films }: { language: Language; r
         </div>
       </section>
 
-      {stills.length > 0 && <section className={stills.length === 1 ? "mx-auto max-w-3xl" : stills.length === 2 ? "grid gap-6 md:grid-cols-2" : "grid gap-6 md:grid-cols-3"}>
-        {stills.map((still) => (
-          <figure key={still.src} className="space-y-3">
-            <div className={frame}>
-              <Image src={still.src} alt={still.caption[language]} width={1920} height={1080} sizes="(min-width: 768px) 33vw, 100vw" className="h-auto w-full" />
-            </div>
-            <figcaption className="text-sm text-gray-400">{still.caption[language]}</figcaption>
-          </figure>
-        ))}
-      </section>}
-
       <section className="space-y-4">
         <H2>{t.needsTitle}</H2>
         <Pairs rows={t.needs} />
@@ -343,7 +242,7 @@ export function CutLanding({ language, release, films }: { language: Language; r
       <section className="space-y-8">
         <H2>{t.installTitle}</H2>
         <ol className="grid gap-6 md:grid-cols-3">
-          {t.steps.map(([title, text], index) => (
+          {cutSteps(language).map(([title, text], index) => (
             <li key={title} className="space-y-2 border-t-2 border-[#d8b26a] pt-4">
               <p className="font-semibold text-white">
                 {index + 1}. {title}
@@ -369,28 +268,11 @@ export function CutLanding({ language, release, films }: { language: Language; r
         )}
       </section>
 
-      <section className="space-y-5 rounded-xl border border-white/10 bg-gray-900/60 p-8 md:p-10">
-        <div className="flex items-center gap-3">
-          <Heart className="h-7 w-7 shrink-0 text-[#d8b26a]" aria-hidden />
-          <H2>{t.supportTitle}</H2>
-        </div>
-        <p className="max-w-3xl text-lg leading-relaxed text-gray-300">{t.supportText}</p>
-        <div className="flex flex-wrap items-center gap-4">
-          <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="inline-flex items-center gap-2 rounded-xl bg-[#d8b26a] px-6 py-3 font-semibold text-[#1a1409] transition hover:bg-[#e7c88a]">
-            {t.supportCta}
-          </a>
-          <a href="mailto:vladimir@linart.club?subject=LinArt%20Cut" className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-6 py-3 font-semibold text-gray-100 transition hover:bg-white/10">
-            <Mail className="h-5 w-5" aria-hidden />
-            {t.contactCta}
-          </a>
-        </div>
-      </section>
-
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-white">{t.licencesTitle}</h2>
         <p className="max-w-4xl text-sm leading-relaxed text-gray-300">
-          {t.openSource}
-          {REPO_URL && (
+          {CUT_LICENCE === "gpl" ? t.openSource : t.licenceSoon}
+          {REPO_URL && CUT_LICENCE !== "codeLater" && (
             <>
               {" "}
               <a href={REPO_URL} className="font-semibold text-[#e7c88a] underline underline-offset-4 hover:text-white">

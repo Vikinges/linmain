@@ -66,13 +66,13 @@ const T = {
 } as const
 
 type Phase = "closed" | "waiting" | "running"
-type Props = { release: CutRelease; language: Language; meta: string; steps: readonly (readonly [string, string])[] }
+type Props = { release: CutRelease; language: Language; meta: string; steps: readonly (readonly [string, string])[]; align?: "center" | "start" }
 
 /**
  * The download button of /cut. The first click opens the offer to support the project, and the download starts by itself after a short countdown;
  * "Download now" is there from the first moment. Without JavaScript the button is the plain link /cut/download, which never shows the offer.
  */
-export function CutDownload({ release, language, meta, steps }: Props) {
+export function CutDownload({ release, language, meta, steps, align = "center" }: Props) {
   const t = T[language] ?? T.en
   const [phase, setPhase] = useState<Phase>("closed")
   const [left, setLeft] = useState(SECONDS)
@@ -142,8 +142,8 @@ export function CutDownload({ release, language, meta, steps }: Props) {
   }, [visible])
 
   return (
-    <div className="flex flex-col items-center gap-3">
-      <div className="flex flex-wrap items-center justify-center gap-3">
+    <div className={`flex flex-col gap-3 ${align === "start" ? "items-start" : "items-center"}`}>
+      <div className={`flex flex-wrap items-center gap-3 ${align === "start" ? "" : "justify-center"}`}>
         {/* a file, not a page: next/link would try to open it inside the site */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a ref={button} href="/cut/download" onClick={open} data-testid="cut-download" className="inline-flex items-center gap-3 rounded-xl bg-[#d8b26a] px-7 py-4 text-lg font-semibold text-[#1a1409] transition hover:bg-[#e7c88a]">

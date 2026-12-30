@@ -9,6 +9,7 @@ import { join } from "path"
  *   LinArtCut-<version>.files.json.gz the list of its files with checksums
  * All three are made by tools/release_cut.py of the program; format: docs/v20/update.md there. File names and format are a
  * contract with the installed programs.
+ * The zip may live elsewhere (CUT_DOWNLOAD_BASE below); the two small files always stay here.
  */
 export const CUT_DIR = process.env.CUT_DIR || join(process.cwd(), "cut")
 
@@ -18,6 +19,17 @@ export const CUT_DIR = process.env.CUT_DIR || join(process.cwd(), "cut")
  * CUT_PUBLIC_KEY is for local tests with a throw-away key.
  */
 const RELEASE_PUBLIC_KEY = process.env.CUT_PUBLIC_KEY || ""
+
+const httpsBase = (value: string | undefined) => (value && /^https:\/\/[^\s?#]+$/.test(value.trim()) ? value.trim().replace(/\/*$/, "/") : "")
+
+/**
+ * Where the heavy zip is fetched from, in this order; each is a folder address, the file name of the signed feed is added to it.
+ *   CUT_DOWNLOAD_BASE    the owner's own server, e.g. https://downloads.example/linart-cut/
+ *   CUT_DOWNLOAD_MIRROR  optional reserve for when that server is off
+ * Both empty = the zip is served from CUT_DIR, as before. Name, size and SHA-256 always come from the signed feed on this
+ * site, so another host cannot slip in another file: the program checks every byte, people can compare the checksum.
+ */
+const DOWNLOAD_BASES = [process.env.CUT_DOWNLOAD_BASE, process.env.CUT_DOWNLOAD_MIRROR].map(httpsBase).filter(Boolean)
 
 /** Names the /cut/<file> route may serve: no sub-folders, no half uploaded files (*.up). */
 export const CUT_FILE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,120}\.(?:json|zip|gz|exe)$/
@@ -60,7 +72,9 @@ async function loadRelease(): Promise<CutRelease | null> {
       console.error("cut: update.json does not describe a local file")
       return null
     }
-    if ((await stat(join(CUT_DIR, m.url))).size !== m.size) {
+    // When the zip lives elsewhere, its size is checked there when somebody downloads (cutDownloadUrl): a server that is off for a
+    // moment must not turn the page back to "coming soon".
+    if (!DOWNLOAD_BASES.length && (await stat(join(CUT_DIR, m.url))).size !== m.size) {
       console.error("cut: the program file has another size than announced")
       return null
     }
@@ -69,4 +83,33 @@ async function loadRelease(): Promise<CutRelease | null> {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") console.error("cut: cannot read update.json", error)
     return null
   }
+}
+
+const reachable = new Map<string, { at: number; ok: boolean }>()
+
+/** Does this address have the announced file, whole and readable in parts? Remembered for a minute. */
+async function hasFile(url: string, size: number): Promise<boolean> {
+  const known = reachable.get(url)
+  if (known && Date.now() - known.at < CACHE_MS) return known.ok
+  let ok = false
+  try {
+    const answer = await fetch(url, { method: "HEAD", redirect: "follow", cache: "no-store", headers: { "Accept-Encoding": "identity" }, signal: AbortSignal.timeout(4000) })
+    ok = answer.ok && Number(answer.headers.get("content-length")) === size && answer.headers.get("accept-ranges") === "bytes"
+    if (!ok) console.error(`cut: ${new URL(url).host} does not have the announced file (status ${answer.status})`)
+  } catch {
+    console.error(`cut: ${new URL(url).host} does not answer`)
+  }
+  if (reachable.size > 8) reachable.clear() // addresses of old versions
+  reachable.set(url, { at: Date.now(), ok })
+  return ok
+}
+
+/**
+ * The address outside this site that has the current zip right now, the first of DOWNLOAD_BASES that answers.
+ * "" = none is set, serve the file from CUT_DIR. null = set, but none answers.
+ */
+export async function cutDownloadUrl(release: CutRelease): Promise<string | null> {
+  if (!DOWNLOAD_BASES.length) return ""
+  for (const base of DOWNLOAD_BASES) if (await hasFile(base + release.file, release.size)) return base + release.file
+  return null
 }

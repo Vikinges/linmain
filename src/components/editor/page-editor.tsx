@@ -74,6 +74,7 @@ const BLOCK_OPTIONS: Array<{ value: PageBlock["type"]; label: string }> = [
   { value: "contact", label: "Contact" },
   { value: "social", label: "Social Links" },
   { value: "chat", label: "Chat" },
+  { value: "cutStory", label: "LinArt Cut: story" },
   { value: "divider", label: "Divider" },
   { value: "spacer", label: "Spacer" },
 ]
@@ -813,6 +814,15 @@ export function PageEditor({ pageId }: PageEditorProps) {
             ...block.data,
             title: await translateLocalized(block.data.title, "text"),
             description: await translateLocalized(block.data.description, "text"),
+          },
+        }
+      case "cutStory":
+        return {
+          ...block,
+          data: {
+            title: await translateLocalized(block.data.title, "text"),
+            lead: await translateLocalized(block.data.lead, "text"),
+            why: await translateLocalized(block.data.why, "html"),
           },
         }
       default:
@@ -2366,6 +2376,17 @@ function BlockFields({
             language={language}
             onChange={(value) => updateData({ ...block.data, description: value })}
           />
+        </div>
+      )
+    case "cutStory":
+      return (
+        <div className="space-y-4">
+          <p className="text-sm text-gray-400">
+            Leave a field empty to show the built-in text. Pictures, gallery, buttons and the page /cut come from the code (src/lib/cut-story.ts).
+          </p>
+          <LocalizedInput label="Title" value={block.data.title} language={language} onChange={(value) => updateData({ ...block.data, title: value })} />
+          <LocalizedTextarea label="Lead" value={block.data.lead} language={language} onChange={(value) => updateData({ ...block.data, lead: value })} />
+          <LocalizedRichText label="Why I give it to everyone" value={block.data.why} language={language} onChange={(value) => updateData({ ...block.data, why: value })} />
         </div>
       )
     case "divider":
