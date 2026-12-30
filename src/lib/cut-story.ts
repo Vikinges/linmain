@@ -43,9 +43,9 @@ export const CUT_GALLERY: CutPicture[] = [
     ru: "Всё чёрно-белое одной фразой, а титр по-прежнему настраивается справа",
   }),
   full("/assets/cut/story/film_say.jpg", {
-    en: "“Cut that out,” said during filming: the program found the place and marked it red",
-    de: "„Schneid das raus“, beim Dreh gesagt: Das Programm hat die Stelle gefunden und rot markiert",
-    ru: "«Вырежи», сказанное при съёмке: программа нашла это место и пометила красным",
+    en: "“Cut that out,” said during filming: the program looks for such places, you decide what goes",
+    de: "„Schneid das raus“, beim Dreh gesagt: Das Programm sucht solche Stellen, Sie entscheiden, was wegkommt",
+    ru: "«Вырежи», сказанное при съёмке: программа ищет такие места, а вы решаете, что вырезать",
   }),
   full("/assets/cut/story/film_sound.jpg", {
     en: "Music with “Quieter under speech”: it steps back when someone talks",
@@ -137,6 +137,8 @@ type Story = LicenceWords[Language] & {
   title: string
   lead: string
   many: {
+    /** Who does this work: the connected model. Its counterpart is `giftsBy`. */
+    by: string
     title: string
     text: string
     steps: readonly string[]
@@ -174,7 +176,10 @@ type Story = LicenceWords[Language] & {
   thanks: string
   worksTitle: string
   facts: readonly Pair[]
+  /** Who does this work: the program itself, with the mouse. Never put work of an agent below it. */
+  giftsBy: string
   giftsTitle: string
+  giftsLead: string
   gifts: readonly Pair[]
   moreGifts: readonly Pair[]
   /** 8K export, on top of the small list; null = not in the program yet (cut-8k.ts). */
@@ -195,8 +200,9 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language] | "title"
   en: {
     lead: "It started with subtitles. Then came translation, 360° and stabilisation, and it outgrew being a personal tool. Now it is for everyone, from an ordinary laptop to a workstation.",
     many: {
+      by: "Done by a model you connect",
       title: "Filmed a lot, but no time to edit?",
-      text: "You know how it is: hours of video sit on the disk, and there is neither the time nor the patience to sit down and edit. Connect your own language model and tell it the main idea: what the film is about, what mood, how long. It can do the rough work right in the editor: cut the pauses out of speech, put the clips in order, cut shots to the music, add subtitles. What’s left for you is to watch and correct.",
+      text: "You know how it is: hours of video sit on the disk, and there is neither the time nor the patience to sit down and edit. Connect your own language model and tell it the main idea: what the film is about, what mood, how long. It can make a first draft right in the editor: cut the pauses out of speech, put the clips in order, cut shots to the music, add subtitles. The connected model does this, not the program alone: LinArt Cut gives it the tools. How good the draft is depends on the model, and usually it needs correcting. That part stays with you.",
       steps: ["Connect a model", "Tell it the main idea", "Watch and correct"],
       connects: "Works with models on your own computer through LM Studio, and with Claude Desktop.",
       tokensTitle: "With long recordings it takes fewer tokens",
@@ -240,19 +246,21 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language] | "title"
       ["No watermark", "your film shows only what you put in"],
       ["On your computer", "the program itself does not send your videos anywhere"],
     ],
+    giftsBy: "Done by the program itself",
     giftsTitle: "What you get",
+    giftsLead: "You click, the program does its part. No agent is needed for this. Only the translation and free wording for the assistant need a language model in the free program LM Studio.",
     gifts: [
       ["Your hands shook. The video doesn’t have to.", "Stabilisation reduces the shake: by the camera’s gyro data where the file has it, otherwise by the picture itself."],
-      ["Film first. Decide later where to look.", "For recordings of supported 360° cameras. You can even roll a beach up into a planet."],
+      ["Film first. Decide later where to look.", "You turn the view with the mouse, in recordings of supported 360° cameras. You can even roll a beach up into a planet."],
       ["Put in a song. The program finds the beat.", "It suggests where to cut to the music. You decide which cuts stay."],
       ["You talk, the subtitles write themselves.", "The program writes down the speech on your computer, and you correct the text right on the timeline."],
       ["Your video can speak another language.", "It translates the speech and speaks it in another language, in the colour of your own voice if you want."],
-      ["Say “make it warmer”. It understands.", "The assistant takes plain words. Don’t like it? One undo takes it back."],
+      ["Write “make it warmer”. It understands.", "The assistant carries out single wishes like this one; it does not make a whole film. Don’t like it? One undo takes it back."],
     ],
     moreGifts: [
       ["Cutting", "split, trim, move; your original files are not changed"],
       ["Titles and transitions", "visible while the film plays"],
-      ["Colour", "looks and camera LUTs, for one clip or all"],
+      ["Colour", "looks for a clip, a LUT for everything from one camera at once"],
       ["Sound", "less noise, and music that steps back under speech"],
       ["Shorts", "upright films for the phone"],
       ["A question mark that answers", "drag it onto a clip or a button"],
@@ -276,8 +284,9 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language] | "title"
   de: {
     lead: "Angefangen hat es mit Untertiteln. Dann kamen Übersetzung, 360° und Stabilisierung dazu, und aus dem persönlichen Werkzeug wurde mehr. Jetzt ist es für alle da, vom gewöhnlichen Laptop bis zur Workstation.",
     many: {
+      by: "Das macht ein Modell, das Sie verbinden",
       title: "Viel gefilmt, aber keine Zeit zum Schneiden?",
-      text: "Das kennt man: Stundenlang Video liegt auf der Platte, und zum Schneiden fehlen Zeit und Geduld. Verbinden Sie Ihr eigenes Sprachmodell und sagen Sie ihm den Grundgedanken: worum es geht, welche Stimmung, welche Länge. Die grobe Arbeit kann es direkt im Editor erledigen: Pausen aus der Sprache schneiden, Clips ordnen, Bilder zur Musik schneiden, Untertitel hinzufügen. Ihnen bleibt das Ansehen und Korrigieren.",
+      text: "Das kennt man: Stundenlang Video liegt auf der Platte, und zum Schneiden fehlen Zeit und Geduld. Verbinden Sie Ihr eigenes Sprachmodell und sagen Sie ihm den Grundgedanken: worum es geht, welche Stimmung, welche Länge. Einen ersten Entwurf kann es direkt im Editor machen: Pausen aus der Sprache schneiden, Clips ordnen, Bilder zur Musik schneiden, Untertitel hinzufügen. Das macht das verbundene Modell, nicht das Programm allein: LinArt Cut gibt ihm die Werkzeuge. Wie gut der Entwurf wird, hängt vom Modell ab, und meist muss man ihn nachbessern. Das bleibt bei Ihnen.",
       steps: ["Modell verbinden", "Den Grundgedanken sagen", "Ansehen und korrigieren"],
       connects: "Läuft mit Modellen auf Ihrem Computer über LM Studio und mit Claude Desktop.",
       tokensTitle: "Bei langen Aufnahmen braucht es weniger Tokens",
@@ -321,19 +330,21 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language] | "title"
       ["Kein Wasserzeichen", "im Film ist nur, was Sie hineinlegen"],
       ["Auf Ihrem Computer", "das Programm selbst schickt Ihre Videos nirgendwohin"],
     ],
+    giftsBy: "Das macht das Programm selbst",
     giftsTitle: "Was Sie bekommen",
+    giftsLead: "Sie klicken, das Programm erledigt seinen Teil. Ein Agent ist dafür nicht nötig. Nur die Übersetzung und freie Formulierungen für den Assistenten brauchen ein Sprachmodell im kostenlosen Programm LM Studio.",
     gifts: [
       ["Die Hände haben gewackelt. Das Video muss es nicht.", "Die Stabilisierung mindert das Wackeln: nach den Gyrodaten der Kamera, wenn die Datei sie enthält, sonst nach dem Bild selbst."],
-      ["Erst filmen. Wohin man schaut, entscheiden Sie später.", "Für Aufnahmen unterstützter 360°-Kameras. Sogar ein Strand lässt sich zu einem Planeten rollen."],
+      ["Erst filmen. Wohin man schaut, entscheiden Sie später.", "Sie drehen den Blick mit der Maus, in Aufnahmen unterstützter 360°-Kameras. Sogar ein Strand lässt sich zu einem Planeten rollen."],
       ["Legen Sie ein Lied ein. Den Takt findet das Programm.", "Es schlägt Schnitte zur Musik vor. Welche bleiben, entscheiden Sie."],
       ["Sie sprechen, die Untertitel schreiben sich.", "Das Programm schreibt die Sprache auf Ihrem Computer mit, Sie korrigieren den Text direkt auf der Zeitleiste."],
       ["Ihr Video spricht eine andere Sprache.", "Übersetzt, was gesagt wird, und spricht es in einer anderen Sprache, auf Wunsch mit Ihrer Klangfarbe."],
-      ["Sagen Sie „mach es wärmer“. Er versteht das.", "Der Assistent nimmt einfache Worte. Gefällt es nicht, nimmt einmal Rückgängig alles zurück."],
+      ["Schreiben Sie „mach es wärmer“. Er versteht das.", "Der Assistent erfüllt einzelne Wünsche wie diesen, einen ganzen Film macht er nicht. Gefällt es nicht, nimmt einmal Rückgängig alles zurück."],
     ],
     moreGifts: [
       ["Schneiden", "teilen, kürzen, verschieben; Ihre Originaldateien bleiben unverändert"],
       ["Titel und Übergänge", "sichtbar, während der Film läuft"],
-      ["Farbe", "Looks und Kamera-LUTs, für einen Clip oder alle"],
+      ["Farbe", "Looks für einen Clip, ein LUT für alles von einer Kamera auf einmal"],
       ["Ton", "weniger Rauschen, und die Musik tritt unter Sprache zurück"],
       ["Shorts", "Filme im Hochformat für das Handy"],
       ["Ein Fragezeichen, das antwortet", "ziehen Sie es auf einen Clip oder Knopf"],
@@ -357,8 +368,9 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language] | "title"
   ru: {
     lead: "Начиналось с субтитров. Потом добавились перевод, 360° и стабилизация, и он вырос из личного инструмента. Теперь он для всех: от обычного ноутбука до рабочей станции.",
     many: {
+      by: "Это делает модель, которую вы подключите",
       title: "Отсняли много, а монтировать некогда?",
-      text: "Знакомо: часы видео лежат на диске, а сесть за монтаж не хватает ни времени, ни терпения. Подключите свою языковую модель и скажите главную мысль: о чём фильм, какое настроение, какая длина. Черновую работу она может сделать прямо в редакторе: уберёт паузы в речи, расставит клипы, нарежет кадры под музыку, добавит субтитры. Вам останется посмотреть и поправить.",
+      text: "Знакомо: часы видео лежат на диске, а сесть за монтаж не хватает ни времени, ни терпения. Подключите свою языковую модель и скажите главную мысль: о чём фильм, какое настроение, какая длина. Черновик она может сделать прямо в редакторе: уберёт паузы в речи, расставит клипы, нарежет кадры под музыку, добавит субтитры. Это делает подключённая модель, а не сама программа: LinArt Cut даёт ей инструменты. Насколько хорош черновик, зависит от модели, и обычно его приходится править. Это уже за вами.",
       steps: ["Подключить модель", "Сказать главную мысль", "Посмотреть и поправить"],
       connects: "Подключаются модели на вашем компьютере через LM Studio и Claude Desktop.",
       tokensTitle: "На длинных записях токенов уходит меньше",
@@ -402,19 +414,21 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language] | "title"
       ["Без водяного знака", "в фильме только то, что положили вы"],
       ["На вашем компьютере", "сама программа никуда не отправляет ваши видео"],
     ],
+    giftsBy: "Это делает сама программа",
     giftsTitle: "Что вы получаете",
+    giftsLead: "Вы щёлкаете мышью, своё делает программа. Агент для этого не нужен. Только для перевода и свободных фраз ассистенту нужна языковая модель в бесплатной программе LM Studio.",
     gifts: [
       ["Руки дрожали, а видео нет.", "Стабилизация уменьшает тряску: по данным гироскопа камеры, если они есть в файле, иначе по самой картинке."],
-      ["Сначала снимайте. Куда смотреть, решите потом.", "Для записей поддерживаемых камер 360°. Можно даже свернуть берег моря в планету."],
+      ["Сначала снимайте. Куда смотреть, решите потом.", "Взгляд вы поворачиваете мышью, в записях поддерживаемых камер 360°. Можно даже свернуть берег моря в планету."],
       ["Поставьте песню. Ритм программа найдёт сама.", "Она предложит, где резать под музыку. Что оставить, решаете вы."],
       ["Вы говорите, субтитры пишутся.", "Программа записывает речь на вашем компьютере, а вы поправляете текст прямо на таймлайне."],
       ["Ваше видео заговорит на другом языке.", "Программа переводит речь и произносит её на другом языке, при желании тембром вашего голоса."],
-      ["Скажите «сделай теплее». Он поймёт.", "Ассистент понимает обычные слова. Не понравилось, одна отмена всё вернёт."],
+      ["Напишите «сделай теплее». Он поймёт.", "Ассистент выполняет отдельные просьбы вроде этой, целый фильм он не соберёт. Не понравилось, одна отмена всё вернёт."],
     ],
     moreGifts: [
       ["Монтаж", "резать, подрезать, переставлять; исходные файлы не меняются"],
       ["Титры и переходы", "видны, пока идёт фильм"],
-      ["Цвет", "готовые стили и LUT камер, на один клип или на все"],
+      ["Цвет", "готовые стили для клипа, LUT сразу для всей камеры"],
       ["Звук", "меньше шума, а музыка стихает под речью"],
       ["Shorts", "вертикальные ролики для телефона"],
       ["Вопросительный знак, который отвечает", "перетащите его на клип или кнопку"],

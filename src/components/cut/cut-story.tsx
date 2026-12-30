@@ -24,6 +24,8 @@ const PAGE_URL = "https://linart.club/cut"
 
 const frame = "overflow-hidden rounded-xl border border-white/10 bg-[#141414]"
 const quiet = "inline-flex items-center gap-2 rounded-lg border border-white/20 px-4 py-2.5 text-sm font-semibold text-gray-100 transition hover:border-[#d8b26a] hover:bg-[#d8b26a]/10"
+/** Says above a section whether the program itself or a connected model does the work. */
+const doneBy = "inline-block rounded-full border border-[#d8b26a]/60 px-3 py-1 text-sm font-semibold text-[#e7c88a]"
 const heading = "text-balance text-3xl font-bold tracking-tight text-white md:text-4xl"
 
 /** The line of the logo: a pencil stroke that ends in Alpine peaks. It draws itself once and is the upper edge of what stands below. */
@@ -209,7 +211,10 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
       <section className="space-y-8">
         <div className="grid gap-6 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
           <div className="space-y-6">
-            <Sub className={heading}>{t.many.title}</Sub>
+            <div className="space-y-3">
+              <p className={doneBy}>{t.many.by}</p>
+              <Sub className={heading}>{t.many.title}</Sub>
+            </div>
             <ol className="space-y-3">
               {t.many.steps.map((step, index) => (
                 <li key={step} className="flex items-center gap-4 text-lg font-semibold text-white">
@@ -250,7 +255,13 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
       </section>
 
       <section className="space-y-8">
-        <Sub className={heading}>{t.giftsTitle}</Sub>
+        <div className="grid gap-x-16 gap-y-4 lg:grid-cols-[1fr_1.35fr] lg:items-end">
+          <div className="space-y-3">
+            <p className={doneBy}>{t.giftsBy}</p>
+            <Sub className={heading}>{t.giftsTitle}</Sub>
+          </div>
+          <p className="text-pretty text-lg leading-relaxed text-gray-300">{t.giftsLead}</p>
+        </div>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {t.gifts.map(([name, text], index) => {
             const picture = CUT_DETAILS[index]

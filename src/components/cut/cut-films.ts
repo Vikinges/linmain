@@ -38,9 +38,9 @@ export const CUT_FILMS: Array<{ id: string; title: Text; text: Text; /** has sou
     id: "say",
     title: { en: "A slip of the tongue? Say “cut that out”", de: "Versprochen? Sagen Sie „Schneid das raus“", ru: "Оговорились? Скажите «вырежи»" },
     text: {
-      en: "Say it aloud while filming and carry on. LinArt Cut finds these words in the speech and marks the place red. You decide whether it goes.",
-      de: "Sagen Sie es beim Drehen laut und machen Sie weiter. LinArt Cut findet diese Worte in der Sprache und markiert die Stelle rot. Ob sie wegkommt, entscheiden Sie.",
-      ru: "Скажите это вслух при съёмке и продолжайте. LinArt Cut найдёт эти слова в речи и пометит место красным. Вырезать или нет, решаете вы.",
+      en: "Say it aloud while filming and carry on. LinArt Cut looks for these words in the speech and marks what it finds in red. You decide what goes.",
+      de: "Sagen Sie es beim Drehen laut und machen Sie weiter. LinArt Cut sucht diese Worte in der Sprache und markiert rot, was es findet. Was wegkommt, entscheiden Sie.",
+      ru: "Скажите это вслух при съёмке и продолжайте. LinArt Cut ищет эти слова в речи и помечает найденное красным. Что вырезать, решаете вы.",
     },
   },
   {
