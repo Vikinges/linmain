@@ -1,0 +1,82 @@
+import type { LicenceMode } from "./types"
+
+/** GPL-3.0 with additional terms. */
+export const LICENCE: LicenceMode = {
+  rules: false,
+  showsSource: true,
+  namingLine: "Based on LinArt Cut by LinArt Labs, Vladimir Linartas, linart.club",
+  words: {
+    en: {
+      badge: "Free · open source · Windows 10 / 11",
+      openTitle: "What “open source” means for you",
+      openLead: "A program is written as text. Usually only the maker gets to see that text. Here everyone may read it.",
+      userTitle: "If you just want to make videos",
+      user: [
+        ["Use it for anything", "Family, channel or work: the GPL sets no limits on that."],
+        ["Your films are yours", "My name does not have to appear in them."],
+        ["You needn’t take my word for it", "Anyone who reads code can check what the program does."],
+        ["It doesn’t depend on me alone", "Code opened under the GPL stays open; that is how the licence works. Others may carry it on."],
+      ],
+      devTitle: "If you write programs",
+      dev: [
+        ["Look inside", "See how the gyro stabilisation, the 360° view or the dubbing is done."],
+        ["Change it", "A version for your own use can stay with you; you don’t have to show it to anyone."],
+        ["Pass it on", "Original or changed: under the same licence, with the source and with your changes marked."],
+        ["Connect your own AI agents", "Local ones too, running on your own machine."],
+      ],
+      naming: "One line stays visible when you pass on LinArt Cut or your own version of it:",
+      endTitle: "Take it, try it, look inside.",
+      lastFact: ["GPL-3.0", "the licence that keeps opened code open"],
+      code: ", and its code is open",
+      licence: "LinArt Cut is open source: GPL-3.0 with additional terms. You may use, change and pass it on. Whoever passes on LinArt Cut or an own version keeps the source open, marks changes and leaves this line visible: “Based on LinArt Cut by LinArt Labs, Vladimir Linartas, linart.club”. Films you make with it are yours and need no such line.",
+    },
+    de: {
+      badge: "Kostenlos · quelloffen · Windows 10 / 11",
+      openTitle: "Was „quelloffen“ für Sie bedeutet",
+      openLead: "Ein Programm wird als Text geschrieben. Meist bekommt ihn nur der Hersteller zu sehen. Hier dürfen ihn alle lesen.",
+      userTitle: "Wenn Sie einfach Videos machen",
+      user: [
+        ["Nutzen Sie es, wofür Sie wollen", "Familie, Kanal oder Arbeit: Die GPL schränkt das nicht ein."],
+        ["Ihre Filme gehören Ihnen", "Mein Name muss darin nicht vorkommen."],
+        ["Sie müssen mir nicht einfach glauben", "Wer Code lesen kann, darf nachsehen, was das Programm tut."],
+        ["Es hängt nicht nur an mir", "Was unter der GPL offen ist, bleibt offen, so funktioniert die Lizenz. Andere dürfen es weiterführen."],
+      ],
+      devTitle: "Wenn Sie programmieren",
+      dev: [
+        ["Hineinschauen", "Wie die Gyro-Stabilisierung, die 360°-Ansicht oder die Vertonung gemacht ist."],
+        ["Ändern", "Eine Version für den eigenen Gebrauch dürfen Sie für sich behalten."],
+        ["Weitergeben", "Im Original oder verändert: unter derselben Lizenz, mit Quellcode und gekennzeichneten Änderungen."],
+        ["Eigene KI-Agenten anschließen", "Auch lokale, die auf Ihrem Rechner laufen."],
+      ],
+      naming: "Eine Zeile bleibt sichtbar, wenn Sie LinArt Cut oder Ihre eigene Version weitergeben:",
+      endTitle: "Nehmen, ausprobieren, hineinschauen.",
+      lastFact: ["GPL-3.0", "die Lizenz, mit der offener Code offen bleibt"],
+      code: ", und sein Code ist offen",
+      licence: "LinArt Cut ist quelloffen: GPL-3.0 mit zusätzlichen Bedingungen. Sie dürfen es nutzen, ändern und weitergeben. Wer LinArt Cut oder eine eigene Version weitergibt, legt den Quellcode offen, kennzeichnet Änderungen und lässt diese Zeile sichtbar: „Based on LinArt Cut by LinArt Labs, Vladimir Linartas, linart.club“. Ihre Filme gehören Ihnen und brauchen diese Zeile nicht.",
+    },
+    ru: {
+      badge: "Бесплатно · открытый код · Windows 10 / 11",
+      openTitle: "Что для вас значит «открытый код»",
+      openLead: "Любая программа написана текстом. Обычно его видит только тот, кто её делает. Здесь его может прочитать каждый.",
+      userTitle: "Если вы просто делаете видео",
+      user: [
+        ["Пользуйтесь для чего угодно", "Семья, канал, работа: GPL этого не ограничивает."],
+        ["Ваши фильмы принадлежат вам", "Моё имя в них указывать не нужно."],
+        ["Верить мне на слово не обязательно", "Кто умеет читать код, может проверить, что делает программа."],
+        ["Всё держится не только на мне", "Код, открытый по GPL, остаётся открытым: так устроена лицензия. Другие могут развивать его дальше."],
+      ],
+      devTitle: "Если вы пишете программы",
+      dev: [
+        ["Загляните внутрь", "Как сделаны стабилизация по гироскопу, вид 360° или переозвучка."],
+        ["Меняйте", "Версию для себя можно никому не показывать."],
+        ["Передавайте дальше", "Как есть или со своими правками: под той же лицензией, с исходным кодом и отметкой об изменениях."],
+        ["Подключайте своих ИИ-агентов", "В том числе локальных, на вашем же компьютере."],
+      ],
+      naming: "Одна строка остаётся на виду, если вы передаёте LinArt Cut или свою версию дальше:",
+      endTitle: "Берите, пробуйте, заглядывайте внутрь.",
+      lastFact: ["GPL-3.0", "лицензия, с которой открытый код остаётся открытым"],
+      code: ", а его код открыт",
+      licence: "Код LinArt Cut открыт: GPL-3.0 с дополнительными условиями. Программу можно использовать, менять и передавать. Кто передаёт LinArt Cut или свою версию, открывает исходный код, отмечает изменения и оставляет на виду строку «Based on LinArt Cut by LinArt Labs, Vladimir Linartas, linart.club». Ваши фильмы принадлежат вам, в них эта строка не нужна.",
+    },
+  },
+}

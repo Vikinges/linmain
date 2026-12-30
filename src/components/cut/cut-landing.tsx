@@ -1,11 +1,12 @@
 "use client"
 
-import { useEffect, useRef } from "react"
 import { Captions, Languages, Music, Palette, RefreshCw, Rotate3d, Scissors, ShieldCheck, Smartphone, Sparkles, Type, Waves } from "lucide-react"
 import { CUT_FILMS } from "@/components/cut/cut-films"
 import { cutSteps } from "@/components/cut/cut-download-button"
+import { CutFilm } from "@/components/cut/cut-film"
 import { CutStory } from "@/components/cut/cut-story"
-import { CUT_LICENCE, REPO_URL } from "@/lib/cut-links"
+import { LICENCE } from "@/lib/cut-licence"
+import { REPO_URL } from "@/lib/cut-links"
 import type { CutRelease } from "@/lib/cut"
 import type { Language } from "@/lib/i18n-config"
 
@@ -44,8 +45,6 @@ const T = {
     ],
     installTitle: "Install",
     licencesTitle: "Licences",
-    licenceSoon: "We will publish the licence terms together with the first version. Films you make with LinArt Cut are yours.",
-    openSource: "LinArt Cut is open source: GPL-3.0 with additional terms. You may use, change and pass it on. Whoever passes on LinArt Cut or an own version keeps the source open, marks changes and leaves this line visible: “Based on LinArt Cut by LinArt Labs, Vladimir Linartas, linart.club”. Films you make with it are yours and need no such line.",
     sourceCode: "Source code",
     licences: "LinArt Cut contains open-source components, among them FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper, Demucs and Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG and phonemizer (GPL-3.0). The full list is in the program under Help → About us. The French voice was made from the SIWIS recordings (University of Edinburgh, CC BY 4.0).",
     whatsNew: "What’s new in",
@@ -83,8 +82,6 @@ const T = {
     ],
     installTitle: "Installieren",
     licencesTitle: "Lizenzen",
-    licenceSoon: "Die Lizenzbedingungen veröffentlichen wir zusammen mit der ersten Version. Filme, die Sie mit LinArt Cut machen, gehören Ihnen.",
-    openSource: "LinArt Cut ist quelloffen: GPL-3.0 mit zusätzlichen Bedingungen. Sie dürfen es nutzen, ändern und weitergeben. Wer LinArt Cut oder eine eigene Version weitergibt, legt den Quellcode offen, kennzeichnet Änderungen und lässt diese Zeile sichtbar: „Based on LinArt Cut by LinArt Labs, Vladimir Linartas, linart.club“. Ihre Filme gehören Ihnen und brauchen diese Zeile nicht.",
     sourceCode: "Quellcode",
     licences: "LinArt Cut enthält Open-Source-Komponenten, darunter FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper, Demucs und Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG und phonemizer (GPL-3.0). Die ganze Liste steht im Programm unter Hilfe → Über uns. Die französische Stimme entstand aus den SIWIS-Aufnahmen (University of Edinburgh, CC BY 4.0).",
     whatsNew: "Neu in",
@@ -122,35 +119,12 @@ const T = {
     ],
     installTitle: "Установка",
     licencesTitle: "Лицензии",
-    licenceSoon: "Условия лицензии опубликуем вместе с первой версией. Фильмы, которые вы делаете в LinArt Cut, принадлежат вам.",
-    openSource: "Код LinArt Cut открыт: GPL-3.0 с дополнительными условиями. Программу можно использовать, менять и передавать. Кто передаёт LinArt Cut или свою версию, открывает исходный код, отмечает изменения и оставляет на виду строку «Based on LinArt Cut by LinArt Labs, Vladimir Linartas, linart.club». Ваши фильмы принадлежат вам, в них эта строка не нужна.",
     sourceCode: "Исходный код",
     licences: "В LinArt Cut есть открытые компоненты, среди них FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper, Demucs и Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG и phonemizer (GPL-3.0). Полный список в программе: Справка → О нас. Французский голос создан на записях SIWIS (University of Edinburgh, CC BY 4.0).",
     whatsNew: "Что нового в",
     checksum: "SHA-256 файла, чтобы сверить перед первым запуском",
   },
 } as const
-
-/** A muted loop that is loaded and runs only while it is on the screen; with "reduce motion" the poster stays, with controls. */
-function Film({ id, label, sound = false }: { id: string; label: string; sound?: boolean }) {
-  const ref = useRef<HTMLVideoElement>(null)
-  useEffect(() => {
-    const video = ref.current
-    if (!video || sound) return
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video.controls = true
-      return
-    }
-    const seen = new IntersectionObserver(([entry]) => (entry.isIntersecting ? void video.play().catch(() => undefined) : video.pause()), { threshold: 0.35 })
-    seen.observe(video)
-    return () => seen.disconnect()
-  }, [sound])
-  return (
-    <video ref={ref} muted={!sound} loop={!sound} controls={sound} playsInline preload="none" poster={`/assets/cut/${id}_en.jpg`} width={1920} height={1080} aria-label={label} className="h-auto w-full">
-      <source src={`/assets/cut/${id}_en.mp4`} type="video/mp4" />
-    </video>
-  )
-}
 
 const H2 = ({ children }: { children: string }) => <h2 className="text-3xl font-bold text-white md:text-4xl">{children}</h2>
 const frame = "overflow-hidden rounded-xl border border-white/10 bg-[#141414] shadow-2xl shadow-black/50"
@@ -188,7 +162,7 @@ export function CutLanding({ language, release, films }: { language: Language; r
                 <p className="leading-relaxed text-gray-300">{film.text[language]}</p>
               </div>
               <div className={frame}>
-                <Film id={film.id} label={film.title[language]} sound={film.sound} />
+                <CutFilm src={`/assets/cut/${film.id}_en.mp4`} poster={`/assets/cut/${film.id}_en.jpg`} label={film.title[language]} sound={film.sound} />
               </div>
             </div>
           ))}
@@ -197,7 +171,7 @@ export function CutLanding({ language, release, films }: { language: Language; r
               {shown.slice(3).map((film) => (
                 <div key={film.id} className="space-y-3">
                   <div className={frame}>
-                    <Film id={film.id} label={film.title[language]} sound={film.sound} />
+                    <CutFilm src={`/assets/cut/${film.id}_en.mp4`} poster={`/assets/cut/${film.id}_en.jpg`} label={film.title[language]} sound={film.sound} />
                   </div>
                   <h3 className="text-lg font-semibold text-white">{film.title[language]}</h3>
                   <p className="leading-relaxed text-gray-300">{film.text[language]}</p>
@@ -226,7 +200,7 @@ export function CutLanding({ language, release, films }: { language: Language; r
         </div>
       </section>
 
-      <section className="space-y-4">
+      <section id="needs" className="scroll-mt-28 space-y-4">
         <H2>{t.needsTitle}</H2>
         <Pairs rows={t.needs} />
       </section>
@@ -271,8 +245,8 @@ export function CutLanding({ language, release, films }: { language: Language; r
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-white">{t.licencesTitle}</h2>
         <p className="max-w-4xl text-sm leading-relaxed text-gray-300">
-          {CUT_LICENCE === "gpl" ? t.openSource : t.licenceSoon}
-          {REPO_URL && CUT_LICENCE !== "codeLater" && (
+          {(LICENCE.words[language] ?? LICENCE.words.en).licence}
+          {REPO_URL && LICENCE.showsSource && (
             <>
               {" "}
               <a href={REPO_URL} className="font-semibold text-[#e7c88a] underline underline-offset-4 hover:text-white">

@@ -13,8 +13,8 @@ const SEEN = "linart-cut-downloaded"
 
 const T = {
   en: {
-    button: "Download for Windows",
-    support: "Support",
+    button: "Get it free",
+    support: "Support Vladimir",
     title: "LinArt Cut is free. If you like, help us to keep it that way.",
     amounts: ["5 €", "10 €", "25 €", "Any amount"],
     note: "Every button opens PayPal in a new tab. You enter the amount there: once, monthly or yearly. The download goes on here.",
@@ -30,8 +30,8 @@ const T = {
     closeDone: "Close",
   },
   de: {
-    button: "Für Windows herunterladen",
-    support: "Unterstützen",
+    button: "Kostenlos holen",
+    support: "Vladimir unterstützen",
     title: "LinArt Cut ist kostenlos. Wenn Sie möchten, helfen Sie uns, dass es so bleibt.",
     amounts: ["5 €", "10 €", "25 €", "Beliebiger Betrag"],
     note: "Jeder Knopf öffnet PayPal in einem neuen Tab. Den Betrag geben Sie dort ein: einmalig, monatlich oder jährlich. Der Download läuft hier weiter.",
@@ -47,8 +47,8 @@ const T = {
     closeDone: "Schließen",
   },
   ru: {
-    button: "Скачать для Windows",
-    support: "Поддержать",
+    button: "Забрать бесплатно",
+    support: "Поддержать Владимира",
     title: "LinArt Cut бесплатный. Если хотите, помогите нам сохранить его таким.",
     amounts: ["5 €", "10 €", "25 €", "Любая сумма"],
     note: "Каждая кнопка открывает PayPal в новой вкладке. Сумму вы вводите там: один раз, раз в месяц или раз в год. Загрузка продолжится здесь.",
