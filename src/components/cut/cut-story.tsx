@@ -5,17 +5,19 @@ import Link from "next/link"
 import { useState } from "react"
 import type { MouseEvent } from "react"
 import { motion, useReducedMotion } from "framer-motion"
-import { ArrowRight, Bug, Captions, Check, Code2, Copy, Heart, Languages, Mail, Megaphone, Palette, Play, Rotate3d, Smartphone, Type, UserRound, X } from "lucide-react"
+import { ArrowRight, Bug, Check, CircleHelp, Code2, Copy, Heart, Mail, Megaphone, Palette, Play, Scissors, Smartphone, Type, UserRound, Waves, X } from "lucide-react"
 import { BrandMark } from "@/components/brand/brand-mark"
 import { CutDownloadButton } from "@/components/cut/cut-download-button"
+import { CutFilm } from "@/components/cut/cut-film"
 import { CutGallery } from "@/components/cut/cut-gallery"
 import { CutLockup } from "@/components/cut/cut-lockup"
-import { CUT_LICENCE, REPO_URL, SUPPORT_URL } from "@/lib/cut-links"
-import { CUT_DETAILS, CUT_LINKS, CUT_NAMING_LINE, CUT_OPENING, CUT_OTHER_WORK, cutStory } from "@/lib/cut-story"
+import { LICENCE } from "@/lib/cut-licence"
+import { REPO_URL, SUPPORT_URL } from "@/lib/cut-links"
+import { CUT_AGENT_PICTURE, CUT_DETAILS, CUT_LINKS, CUT_OPENING, CUT_OTHER_WORK, CUT_TOKENS_MEASURED, cutStory } from "@/lib/cut-story"
 import type { CutRelease } from "@/lib/cut"
 import type { Language } from "@/lib/i18n-config"
 
-const MORE_ICONS = [Captions, Type, Palette, Rotate3d, Smartphone, Languages] as const
+const MORE_ICONS = [Scissors, Type, Palette, Waves, Smartphone, CircleHelp] as const
 const HELP_ICONS = [Play, Bug, Megaphone, Heart] as const
 const PAGE_URL = "https://linart.club/cut"
 
@@ -129,7 +131,6 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
   const Title = opening ? "h1" : "h2"
   const Sub = opening ? "h2" : "h3"
   const Item = opening ? "h3" : "h4"
-  const later = CUT_LICENCE === "codeLater"
   const helpActions = [
     opening ? null : (
       <Link key="page" href="/cut" className={quiet}>
@@ -154,12 +155,18 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
         <div className="grid gap-x-12 gap-y-7 lg:grid-cols-[1.35fr_1fr] lg:items-end">
           <div className="space-y-6">
             <CutLockup className="h-auto w-56 md:w-72" />
-            <Title className="text-balance text-4xl font-bold leading-[1.08] tracking-tight text-white md:text-6xl">{title || t.title}</Title>
+            <Title className="text-balance text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-5xl xl:text-6xl">{title || t.title}</Title>
           </div>
           <div className="space-y-6">
             <p className="text-sm font-medium text-[#e7c88a]">{t.badge}</p>
             <p className="text-pretty text-lg leading-relaxed text-gray-300">{lead || t.lead}</p>
             <CutDownloadButton release={release} language={language} align="start" />
+            <p className="text-pretty text-sm leading-relaxed text-gray-400">
+              {t.needs}{" "}
+              <Link href={opening ? "#needs" : "/cut#needs"} className="text-gray-200 underline decoration-[#d8b26a] underline-offset-4 hover:text-[#e7c88a]">
+                {t.needsMore}
+              </Link>
+            </p>
           </div>
         </div>
         <PeakLine />
@@ -168,64 +175,64 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
         </div>
       </div>
 
-      <div className="space-y-10">
-        <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+      <section className="space-y-8">
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
           <div className="space-y-6">
-            <Sub className={heading}>{t.whyTitle}</Sub>
-            {whyHtml ? (
-              <div className="space-y-5 text-pretty text-lg leading-relaxed text-gray-200" dangerouslySetInnerHTML={{ __html: whyHtml }} />
-            ) : (
-              <div className="space-y-5 text-pretty text-lg leading-relaxed text-gray-200">
-                {t.why.map((text) => (
-                  <p key={text}>{withLinks(text, language)}</p>
-                ))}
-              </div>
-            )}
-            <p className="border-l-2 border-[#d8b26a] pl-4">
-              <span className="block text-xl font-semibold text-white">Vladimir Linartas</span>
-              <span className="text-gray-400">{t.signRole}</span>
-            </p>
-          </div>
-          <div className="flex flex-col rounded-xl border border-white/10 bg-[#171614] p-6 md:p-8">
-            <Sub className="text-lg font-semibold text-gray-300">{t.factsTitle}</Sub>
-            <dl className="flex flex-1 flex-col divide-y divide-white/10">
-              {t.facts.map(([value, text], index) => (
-                <div key={value} className="flex flex-1 flex-col justify-center py-4">
-                  <dt className={`font-bold tracking-tight text-[#e7c88a] ${index ? "text-2xl" : "text-6xl"}`}>{value}</dt>
-                  <dd className="mt-1 text-gray-300">{text}</dd>
-                </div>
+            <Sub className={heading}>{t.many.title}</Sub>
+            <ol className="space-y-3">
+              {t.many.steps.map((step, index) => (
+                <li key={step} className="flex items-center gap-4 text-lg font-semibold text-white">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#d8b26a] text-base text-[#e7c88a]">{index + 1}</span>
+                  {step}
+                </li>
               ))}
-            </dl>
+            </ol>
+          </div>
+          <div className="space-y-4">
+            <p className="text-pretty text-lg leading-relaxed text-gray-200">{t.many.text}</p>
+            <p className="text-gray-300">{t.many.connects}</p>
           </div>
         </div>
-        <div className="grid gap-4 border-t border-white/10 pt-6">
-          <Item className="text-xl font-semibold text-white">{t.worksTitle}</Item>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {CUT_OTHER_WORK.map((work) => (
-              <li key={work.href}>
-                <Link href={work.href} className="flex h-full items-start gap-3 rounded-lg border border-white/15 bg-white/[0.03] p-4 transition hover:border-[#d8b26a]/60 hover:bg-white/[0.07]">
-                  <BrandMark logo={work.logo} size={36} />
-                  <span className="min-w-0 text-sm leading-snug text-gray-300">
-                    <span className="mb-0.5 block text-base font-semibold text-white">{work.name[language]}</span>
-                    {work.text[language]}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className={frame}>
+          <Image src={CUT_AGENT_PICTURE.src} alt={t.many.picture} width={CUT_AGENT_PICTURE.width} height={CUT_AGENT_PICTURE.height} sizes="(min-width: 768px) min(1120px, 100vw), 900px" loading="lazy" className="h-56 w-full object-cover object-right md:h-auto" />
         </div>
-      </div>
+        <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
+          <div className="space-y-2 rounded-xl border border-[#d8b26a]/40 bg-[#d8b26a]/[0.07] p-6">
+            <Item className="text-xl font-semibold text-[#e7c88a]">{t.many.tokensTitle}</Item>
+            <p className="text-pretty leading-relaxed text-gray-200">
+              {t.many.tokens} {t.many.depends} {t.many.local}
+            </p>
+            {CUT_TOKENS_MEASURED && (
+              <>
+                <p className="text-lg font-semibold text-white">{CUT_TOKENS_MEASURED.saving[language]}</p>
+                <p className="text-sm leading-relaxed text-gray-400">
+                  {t.many.howMeasured}: {CUT_TOKENS_MEASURED.how[language]}
+                </p>
+              </>
+            )}
+          </div>
+          <p className="flex items-center text-pretty text-sm leading-relaxed text-gray-300">{t.many.note}</p>
+        </div>
+      </section>
 
-      <div className="space-y-8">
+      <section className="space-y-8">
         <Sub className={heading}>{t.giftsTitle}</Sub>
-        <ul className="grid gap-5 md:grid-cols-6">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {t.gifts.map(([name, text], index) => {
             const picture = CUT_DETAILS[index]
             return (
-              <li key={name} className={`flex flex-col ${frame} ${index === 0 ? "md:col-span-6 lg:col-span-4" : index === 1 ? "md:col-span-6 lg:col-span-2" : "md:col-span-2"}`}>
-                <Image src={picture.src} alt="" width={picture.width} height={picture.height} sizes={index === 0 ? "(min-width: 1024px) 740px, 100vw" : "(min-width: 768px) 370px, 100vw"} loading="lazy" className={`w-full border-b border-white/10 object-cover ${index < 2 ? "h-52 object-right-top sm:h-60" : "aspect-video"}`} />
+              <li key={name} className={`flex flex-col ${frame}`}>
+                {picture.video ? (
+                  <div className="relative border-b border-white/10">
+                    <CutFilm src={picture.video} poster={picture.src} label={`${name} ${t.before} / ${t.after}`} width={picture.width} height={picture.height} />
+                    <span aria-hidden className="absolute left-3 top-3 rounded-md bg-black/70 px-2 py-1 text-sm font-semibold text-white">{t.before}</span>
+                    <span aria-hidden className="absolute right-3 top-3 rounded-md bg-black/70 px-2 py-1 text-sm font-semibold text-[#e7c88a]">{t.after}</span>
+                  </div>
+                ) : (
+                  <Image src={picture.src} alt="" width={picture.width} height={picture.height} sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw" loading="lazy" className="aspect-video w-full border-b border-white/10 object-cover object-right-top" />
+                )}
                 <div className="space-y-1.5 p-5">
-                  <Item className="text-lg font-semibold text-white">{name}</Item>
+                  <Item className="text-balance text-xl font-semibold leading-snug text-white">{name}</Item>
                   <p className="text-pretty leading-relaxed text-gray-300">{text}</p>
                 </div>
               </li>
@@ -248,7 +255,33 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
             })}
           </ul>
         )}
-      </div>
+      </section>
+
+      <section className="space-y-8 rounded-xl border border-white/10 bg-[#171614] p-6 md:p-10">
+        <div className="grid gap-4 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-16">
+          <Sub className={heading}>{t.catchTitle}</Sub>
+          <p className="text-pretty text-lg leading-relaxed text-gray-200">{t.catchText}</p>
+        </div>
+        <dl className="grid gap-x-8 gap-y-6 border-t border-white/10 pt-8 sm:grid-cols-2 lg:grid-cols-5">
+          {t.facts.map(([value, text], index) => (
+            <div key={value} className={index ? "" : "sm:col-span-2 lg:col-span-1"}>
+              <dt className={`flex items-end font-bold leading-tight tracking-tight text-[#e7c88a] lg:min-h-14 ${index ? "text-xl" : "text-5xl"}`}>{value}</dt>
+              <dd className="mt-1.5 text-gray-300">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="space-y-6">
+        <Sub className={heading}>{t.whyTitle}</Sub>
+        <div className="gap-14 space-y-5 text-pretty text-lg leading-relaxed text-gray-200 lg:columns-2 [&>*]:break-inside-avoid">
+          {whyHtml ? <div className="space-y-5" dangerouslySetInnerHTML={{ __html: whyHtml }} /> : t.why.map((text) => <p key={text}>{withLinks(text, language)}</p>)}
+          <p className="border-l-2 border-[#d8b26a] pl-4">
+            <span className="block text-xl font-semibold text-white">Vladimir Linartas</span>
+            <span className="text-base text-gray-400">{t.signRole}</span>
+          </p>
+        </div>
+      </section>
 
       <div className="space-y-8">
         <Sub className={heading}>{t.galleryTitle}</Sub>
@@ -262,17 +295,17 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
         </div>
         <div className="grid gap-5 lg:grid-cols-2">
           {([
-            [t.userTitle, t.user, later ? Check : UserRound],
-            [t.devTitle, t.dev, later ? X : Code2],
+            [t.userTitle, t.user, LICENCE.rules ? Check : UserRound],
+            [t.devTitle, t.dev, LICENCE.rules ? X : Code2],
           ] as const).map(([name, rows, Icon]) => (
             <div key={name} className={`flex flex-col p-6 md:p-8 ${frame}`}>
               <Item className="flex items-center gap-3 text-xl font-semibold text-white">
                 <Icon className="h-6 w-6 shrink-0 text-[#d8b26a]" aria-hidden />
                 {name}
               </Item>
-              <dl className="mt-3 flex flex-1 flex-col divide-y divide-white/10">
+              <dl className="mt-3 grid flex-1 auto-rows-fr divide-y divide-white/10">
                 {rows.map(([label, text]) => (
-                  <div key={label} className="flex flex-1 flex-col justify-center py-4 last:pb-0">
+                  <div key={label} className="flex flex-col justify-center py-4">
                     <dt className="font-semibold text-white">{label}</dt>
                     <dd className="mt-0.5 text-pretty leading-relaxed text-gray-300">{text}</dd>
                   </div>
@@ -280,23 +313,41 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
               </dl>
             </div>
           ))}
-          <div className="flex flex-col gap-4 rounded-xl border border-[#d8b26a]/40 bg-[#d8b26a]/[0.07] p-6 md:p-8 lg:col-span-2 lg:flex-row lg:items-center lg:justify-between">
-            <div className="space-y-2">
-              <p className={CUT_LICENCE === "gpl" ? "text-gray-300" : "text-pretty text-lg font-medium text-white"}>{t.naming}</p>
-              {CUT_LICENCE === "gpl" && (
-                <p lang="en" className="font-mono text-sm leading-relaxed text-[#e7c88a] md:text-base">
-                  {CUT_NAMING_LINE}
-                </p>
-              )}
-            </div>
-            {!later && (
+          {LICENCE.showsSource && (
+            <div className="flex flex-col gap-4 rounded-xl border border-[#d8b26a]/40 bg-[#d8b26a]/[0.07] p-6 md:p-8 lg:col-span-2 lg:flex-row lg:items-center lg:justify-between">
+              <div className="space-y-2">
+                <p className="text-pretty text-lg text-white">{t.naming}</p>
+                {LICENCE.namingLine && (
+                  <p lang="en" className="font-mono text-sm leading-relaxed text-[#e7c88a] md:text-base">
+                    {LICENCE.namingLine}
+                  </p>
+                )}
+              </div>
               <div className="shrink-0">
                 <SourceButton language={language} />
               </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
+        {!LICENCE.showsSource && <p className="-mt-3 text-sm text-gray-400">{t.naming}</p>}
       </div>
+
+      <section className="space-y-6">
+        <Sub className="text-2xl font-bold tracking-tight text-white">{t.worksTitle}</Sub>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {CUT_OTHER_WORK.map((work) => (
+            <li key={work.href}>
+              <Link href={work.href} className="flex h-full items-start gap-3 rounded-lg border border-white/15 bg-white/[0.03] p-4 transition hover:border-[#d8b26a]/60 hover:bg-white/[0.07]">
+                <BrandMark logo={work.logo} size={36} />
+                <span className="min-w-0 text-sm leading-snug text-gray-300">
+                  <span className="mb-0.5 block text-base font-semibold text-white">{work.name[language]}</span>
+                  {work.text[language]}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <div className="space-y-8">
         <div className="space-y-3">

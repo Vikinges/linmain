@@ -12,7 +12,7 @@ const T = {
     meta: (v: string, size: string, date: string) => `Version ${v} · ${size} · ${date}`,
     steps: [
       ["Download and unpack", "One zip file. Unpack it into a folder of your own, for example in Documents. No administrator rights."],
-      ["Start LinArtVoice.exe", "Windows may say “Windows protected your PC”, because the program is new and not signed for Windows yet. Click “More info”, then “Run anyway”."],
+      ["Start LinArtCut.exe", "Windows may say “Windows protected your PC”, because the program is new and not signed for Windows yet. Click “More info”, then “Run anyway”."],
       ["It updates itself, on your click", "Only what is new is loaded. The program checks the signature of LinArt Labs first, saves your project and keeps the old version until the new one has started."],
     ],
   },
@@ -22,7 +22,7 @@ const T = {
     meta: (v: string, size: string, date: string) => `Version ${v} · ${size} · ${date}`,
     steps: [
       ["Herunterladen und entpacken", "Eine Zip-Datei. Entpacken Sie sie in einen eigenen Ordner, zum Beispiel in Dokumente. Ohne Administratorrechte."],
-      ["LinArtVoice.exe starten", "Windows meldet eventuell „Der Computer wurde durch Windows geschützt“, weil das Programm neu und für Windows noch nicht signiert ist. Klicken Sie auf „Weitere Informationen“, dann auf „Trotzdem ausführen“."],
+      ["LinArtCut.exe starten", "Windows meldet eventuell „Der Computer wurde durch Windows geschützt“, weil das Programm neu und für Windows noch nicht signiert ist. Klicken Sie auf „Weitere Informationen“, dann auf „Trotzdem ausführen“."],
       ["Aktualisiert sich auf Ihren Klick", "Geladen wird nur, was neu ist. Das Programm prüft zuerst die Signatur von LinArt Labs, speichert Ihr Projekt und behält die alte Version, bis die neue gestartet ist."],
     ],
   },
@@ -32,7 +32,7 @@ const T = {
     meta: (v: string, size: string, date: string) => `Версия ${v} · ${size} · ${date}`,
     steps: [
       ["Скачайте и распакуйте", "Один zip-файл. Распакуйте его в свою папку, например в «Документы». Права администратора не нужны."],
-      ["Запустите LinArtVoice.exe", "Windows может написать «Система Windows защитила ваш компьютер»: программа новая и ещё не подписана для Windows. Нажмите «Подробнее», затем «Выполнить в любом случае»."],
+      ["Запустите LinArtCut.exe", "Windows может написать «Система Windows защитила ваш компьютер»: программа новая и ещё не подписана для Windows. Нажмите «Подробнее», затем «Выполнить в любом случае»."],
       ["Обновляется по вашей кнопке", "Загружается только новое. Программа сначала проверяет подпись LinArt Labs, сохраняет ваш проект и держит старую версию, пока не запустится новая."],
     ],
   },
