@@ -178,7 +178,7 @@ type Story = LicenceWords[Language] & {
   gifts: readonly Pair[]
   moreGifts: readonly Pair[]
   /** 8K export, on top of the small list; null = not in the program yet (cut-8k.ts). */
-  bigExport: Pair | null
+  bigExport: readonly [title: string, text: string, note: string] | null
   galleryTitle: string
   gallery: { label: string; previous: string; next: string; enlarge: string; close: string; show: (n: number) => string; of: (n: number, all: number) => string }
   helpTitle: string
