@@ -3,6 +3,7 @@ import { existsSync } from "fs"
 import { join } from "path"
 import { CutPageClient } from "@/components/cut/cut-page-client"
 import { CUT_FILMS } from "@/components/cut/cut-films"
+import { EXPORT_WORDS } from "@/lib/cut-8k"
 import { readCutRelease, type CutRelease } from "@/lib/cut"
 import { readSiteConfig } from "@/lib/editor/site-config"
 import type { Language } from "@/lib/i18n-config"
@@ -17,7 +18,7 @@ const META: Record<Language, { path: string; locale: string; title: string; desc
   en: {
     path: "/cut",
     locale: "en_US",
-    title: "LinArt Cut — free video editor for Windows",
+    title: EXPORT_WORDS.en.searchTitle,
     description:
       "Free video editor for Windows 10 and 11: cutting, titles, subtitles, colour, sound, stabilisation, 360° footage and dubbing. It works on your own computer. No account, no watermark. Made by LinArt Labs in Bavaria.",
     picture: "The LinArt Cut editor: picture on top, timeline below",
@@ -25,7 +26,7 @@ const META: Record<Language, { path: string; locale: string; title: string; desc
   de: {
     path: "/cut?lang=de",
     locale: "de_DE",
-    title: "LinArt Cut — kostenloser Videoeditor für Windows",
+    title: EXPORT_WORDS.de.searchTitle,
     description:
       "Kostenloser Videoeditor für Windows 10 und 11: Schnitt, Titel, Untertitel, Farbe, Ton, Stabilisierung, 360°-Aufnahmen und Vertonung. Er arbeitet auf Ihrem eigenen Computer. Ohne Konto, ohne Wasserzeichen. Von LinArt Labs aus Bayern.",
     picture: "Der Editor LinArt Cut: oben das Bild, unten die Zeitleiste",
@@ -33,7 +34,7 @@ const META: Record<Language, { path: string; locale: string; title: string; desc
   ru: {
     path: "/cut?lang=ru",
     locale: "ru_RU",
-    title: "LinArt Cut — бесплатный видеоредактор для Windows",
+    title: EXPORT_WORDS.ru.searchTitle,
     description:
       "Бесплатный видеоредактор для Windows 10 и 11: монтаж, титры, субтитры, цвет, звук, стабилизация, видео 360° и переозвучка. Работает на вашем компьютере. Без регистрации и водяных знаков. Делает LinArt Labs в Баварии.",
     picture: "Редактор LinArt Cut: сверху картинка, внизу таймлайн",
