@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import type { MouseEvent } from "react"
 import { Download, Heart, X } from "lucide-react"
+import { firstVersion } from "@/lib/cut-first-version"
 import { SUPPORT_URL } from "@/lib/cut-links"
 import type { CutRelease } from "@/lib/cut"
 import type { Language } from "@/lib/i18n-config"
@@ -74,6 +75,7 @@ type Props = { release: CutRelease; language: Language; meta: string; steps: rea
  */
 export function CutDownload({ release, language, meta, steps, align = "center" }: Props) {
   const t = T[language] ?? T.en
+  const first = firstVersion(language)
   const [phase, setPhase] = useState<Phase>("closed")
   const [left, setLeft] = useState(SECONDS)
   const started = useRef(false)
@@ -152,7 +154,10 @@ export function CutDownload({ release, language, meta, steps, align = "center" }
         </a>
         <CutSupportButton label={t.support} />
       </div>
-      <span className="text-sm text-gray-400">{meta}</span>
+      <span className="text-sm text-gray-400">
+        {first && <span className="text-[#e7c88a]">{first.mark} · </span>}
+        {meta}
+      </span>
 
       {/* read out once when it changes, not every second */}
       <p className="sr-only" role="status" aria-live="polite">

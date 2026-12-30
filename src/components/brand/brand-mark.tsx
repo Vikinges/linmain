@@ -157,9 +157,9 @@ function glyph(Icon: typeof Cloud) {
     return <Icon style={{ width: size * 0.5, height: size * 0.5 }} className="text-white" strokeWidth={1.8} />
   }
 }
-function picture(src: string, alt: string, scale = 1) {
+function picture(src: string, scale = 1) {
   return function renderPicture(size: number) {
-    return <Image src={src} alt={alt} width={size * 2} height={size * 2} style={{ width: size * scale, height: size * scale }} className="object-contain" />
+    return <Image src={src} alt="" width={size * 2} height={size * 2} style={{ width: size * scale, height: size * scale }} className="object-contain" />
   }
 }
 
@@ -174,7 +174,7 @@ const TILES: Record<BrandKey, Tile> = {
     background: "linear-gradient(135deg, #f3f4f6, #d1d5db)",
     border: "rgba(255,255,255,.35)",
     glow: "rgba(190,18,60,.35)",
-    render: picture("/assets/duet/icon.png", "LinArt Duet", 0.78),
+    render: picture("/assets/duet/icon.png", 0.78),
   },
   cut: {
     background: "linear-gradient(160deg, #2a2a2a, #141414)",
@@ -187,8 +187,8 @@ const TILES: Record<BrandKey, Tile> = {
       </svg>
     ),
   },
-  "iot-cloud": { background: "#c9a227", border: "rgba(255,255,255,.18)", glow: "rgba(201,162,39,.4)", render: picture("/assets/brands/iot-cloud.png", "Linart IoT Cloud") },
-  "nfc-qr": { background: "#0a0a0a", border: "rgba(255,255,255,.16)", glow: "rgba(220,38,38,.3)", render: picture("/assets/brands/nfc-qr-card.png", "NFC QR Business Card") },
+  "iot-cloud": { background: "#c9a227", border: "rgba(255,255,255,.18)", glow: "rgba(201,162,39,.4)", render: picture("/assets/brands/iot-cloud.png") },
+  "nfc-qr": { background: "#0a0a0a", border: "rgba(255,255,255,.16)", glow: "rgba(220,38,38,.3)", render: picture("/assets/brands/nfc-qr-card.png") },
   "crm-iot": { background: "linear-gradient(135deg, #7c5cfc, #38beff)", border: "rgba(130,220,255,.4)", glow: "rgba(124,92,252,.45)", render: glyph(CalendarDays) },
   "private-cloud": { background: "linear-gradient(135deg, #10b981, #0ea5e9)", border: "rgba(167,243,208,.35)", glow: "rgba(16,185,129,.4)", render: glyph(Cloud) },
   "linart-id": {
@@ -204,13 +204,13 @@ const TILES: Record<BrandKey, Tile> = {
   "llm-lab": { background: "linear-gradient(135deg, #8b5cf6, #c026d3)", border: "rgba(233,213,255,.35)", glow: "rgba(168,85,247,.45)", render: glyph(Cpu) },
   "kids-monster": { background: "linear-gradient(135deg, #84cc16, #15803d)", border: "rgba(217,249,157,.35)", glow: "rgba(132,204,22,.4)", render: glyph(Ghost) },
   "kids-boat": { background: "linear-gradient(135deg, #22d3ee, #2563eb)", border: "rgba(165,243,252,.35)", glow: "rgba(34,211,238,.4)", render: glyph(Ship) },
-  linet: { background: "#0b0f17", border: "rgba(251,191,36,.3)", glow: "rgba(245,158,11,.35)", render: picture("/assets/brands/linet.png", "LiNet Gefahr-Mesh") },
-  "lsc-led-doc": { background: "#0b1220", border: "rgba(96,165,250,.35)", glow: "rgba(59,130,246,.4)", render: picture("/assets/brands/lsc-led-doc.png", "LSC LED Doc") },
+  linet: { background: "#0b0f17", border: "rgba(251,191,36,.3)", glow: "rgba(245,158,11,.35)", render: picture("/assets/brands/linet.png") },
+  "lsc-led-doc": { background: "#0b1220", border: "rgba(96,165,250,.35)", glow: "rgba(59,130,246,.4)", render: picture("/assets/brands/lsc-led-doc.png") },
   "oss-diktat": { background: "linear-gradient(135deg, #f43f5e, #be123c)", border: "rgba(254,205,211,.35)", glow: "rgba(244,63,94,.4)", render: glyph(Mic) },
   "oss-wissen": { background: "linear-gradient(135deg, #14b8a6, #0f766e)", border: "rgba(153,246,228,.35)", glow: "rgba(20,184,166,.4)", render: glyph(BookOpen) },
   "oss-belege": { background: "linear-gradient(135deg, #eab308, #a16207)", border: "rgba(254,240,138,.35)", glow: "rgba(234,179,8,.4)", render: glyph(Receipt) },
   "oss-3d-studio": { background: "linear-gradient(135deg, #6366f1, #7c3aed)", border: "rgba(199,210,254,.35)", glow: "rgba(99,102,241,.45)", render: glyph(Box) },
-  proav: { background: "#0b0f17", border: "rgba(186,230,253,.35)", glow: "rgba(14,165,233,.45)", render: picture("/assets/brands/proav.png", "ProAV Control") },
+  proav: { background: "#0b0f17", border: "rgba(186,230,253,.35)", glow: "rgba(14,165,233,.45)", render: picture("/assets/brands/proav.png") },
 }
 
 /** A product's mark on its tile. `logo` is a brand key or an image URL; unknown values render nothing. */
