@@ -1,3 +1,4 @@
+import type { CutFilmId } from "@/lib/cut-links"
 import { LICENCE } from "@/lib/cut-licence"
 import type { LicenceWords } from "@/lib/cut-licence/types"
 import type { Language } from "@/lib/i18n-config"
@@ -12,46 +13,53 @@ type Pair = readonly [title: string, text: string]
 
 export type CutPicture = { src: string; width: number; height: number; alt: Text; caption: Text }
 
-/** The English window with drawn footage only (tools/site_films of the program); "ask" is a frame of guide_en.mp4. "agent" was taken while a script really worked through the agent connector; steady.mp4 is a drawn shaky recording before and after the stabilisation of the program. */
+/**
+ * The English window of the program. hero and film_*: from the finished films on the channel (drone flights in Norway), see FILMS in cut-links.ts.
+ * The others show drawn footage (tools/site_films of the program).
+ */
 const full = (src: string, caption: Text): CutPicture => ({ src, width: 1920, height: 1080, alt: caption, caption })
 
 /** The large picture at the top: the one general view. The gallery shows other things. */
-export const CUT_OPENING: CutPicture = full("/assets/cut/still_edit_en.jpg", {
-  en: "The editor: picture on top, timeline with sound and music below",
-  de: "Der Editor: oben das Bild, unten die Zeitleiste mit Ton und Musik",
-  ru: "Редактор: сверху картинка, внизу таймлайн со звуком и музыкой",
-})
+export const CUT_OPENING: CutPicture = {
+  ...full("/assets/cut/story/hero.jpg", {
+    en: "The editor: picture on top, timeline with speech and a transition below",
+    de: "Der Editor: oben das Bild, unten die Zeitleiste mit Sprache und einem Übergang",
+    ru: "Редактор: сверху картинка, внизу таймлайн с речью и переходом",
+  }),
+  width: 2240,
+  height: 1260,
+}
 
 export const CUT_GALLERY: CutPicture[] = [
-  full("/assets/cut/story/planet.jpg", {
-    en: "360°: the whole lake rolled up into a small planet",
-    de: "360°: der ganze See, zum kleinen Planeten gerollt",
-    ru: "360°: всё озеро, свёрнутое в маленькую планету",
+  full("/assets/cut/story/film_assistant.jpg", {
+    en: "A wish in plain words: warmer picture and dissolves, done, with Undo right there",
+    de: "Ein Wunsch in einfachen Worten: wärmeres Bild und Überblendungen, erledigt, Rückgängig steht daneben",
+    ru: "Просьба обычными словами: картинка теплее и растворения. Готово, и отмена тут же рядом",
   }),
-  full("/assets/cut/story/assistant.jpg", {
-    en: "“Make this clip warmer”: done, and Undo is right there",
-    de: "„Mach diesen Clip wärmer“: erledigt, Rückgängig steht gleich daneben",
-    ru: "«Сделай этот клип теплее»: готово, и отмена тут же рядом",
+  full("/assets/cut/story/film_colour.jpg", {
+    en: "Everything in black and white with one sentence, the title stays editable on the right",
+    de: "Alles in Schwarzweiß mit einem Satz, der Titel bleibt rechts einstellbar",
+    ru: "Всё чёрно-белое одной фразой, а титр по-прежнему настраивается справа",
   }),
-  full("/assets/cut/story/title.jpg", {
-    en: "A title lies on the picture, its look is set on the right",
-    de: "Der Titel liegt auf dem Bild, sein Aussehen stellen Sie rechts ein",
-    ru: "Титр лежит прямо на картинке, а его вид настраивается справа",
+  full("/assets/cut/story/film_say.jpg", {
+    en: "“Cut that out,” said during filming: the program found the place and marked it red",
+    de: "„Schneid das raus“, beim Dreh gesagt: Das Programm hat die Stelle gefunden und rot markiert",
+    ru: "«Вырежи», сказанное при съёмке: программа нашла это место и пометила красным",
+  }),
+  full("/assets/cut/story/film_sound.jpg", {
+    en: "Music with “Quieter under speech”: it steps back when someone talks",
+    de: "Musik mit „Leiser unter Sprache“: Sie tritt zurück, wenn jemand spricht",
+    ru: "Музыка с галочкой «Тише, когда говорят»: она уступает голосу",
   }),
   full("/assets/cut/story/subtitles.jpg", {
     en: "Subtitles: the text on the left, the result in the picture",
     de: "Untertitel: links der Text, im Bild das Ergebnis",
     ru: "Субтитры: слева текст, на картинке результат",
   }),
-  full("/assets/cut/story/colour.jpg", {
-    en: "Colour: ready-made looks, here black and white",
-    de: "Farbe: fertige Looks, hier Schwarzweiß",
-    ru: "Цвет: готовые стили, здесь чёрно-белый",
-  }),
-  full("/assets/cut/story/sound.jpg", {
-    en: "Sound: voice and music have sliders of their own",
-    de: "Ton: Stimme und Musik haben eigene Regler",
-    ru: "Звук: у голоса и музыки свои ползунки",
+  full("/assets/cut/story/planet.jpg", {
+    en: "360°: a whole lake rolled up into a small planet",
+    de: "360°: ein ganzer See, zum kleinen Planeten gerollt",
+    ru: "360°: целое озеро, свёрнутое в маленькую планету",
   }),
   full("/assets/cut/story/ask.jpg", {
     en: "Drag the question mark onto something and the program tells you what it is",
@@ -65,24 +73,21 @@ export const CUT_GALLERY: CutPicture[] = [
   }),
 ]
 
-/** Enlarged details for the six main features: the text is in `gifts` of the same index. `video`: a silent loop, the picture is its poster. */
-export const CUT_DETAILS: Array<{ src: string; width: number; height: number; video?: string }> = [
-  { src: "/assets/cut/story/steady.jpg", width: 1280, height: 720, video: "/assets/cut/story/steady.mp4" },
-  { src: "/assets/cut/story/t_planet.jpg", width: 912, height: 512 },
-  { src: "/assets/cut/story/t_timeline.jpg", width: 1040, height: 344 },
+/**
+ * Pictures of the six main features: the text is in `gifts` of the same index. `video`: a silent loop, the picture is its poster.
+ * `film`: the whole film on YouTube (cut-links.ts). The loops are cut from exactly these published films.
+ */
+export const CUT_DETAILS: Array<{ src: string; width: number; height: number; video?: string; film?: CutFilmId; compare?: boolean }> = [
+  { src: "/assets/cut/story/steady.jpg", width: 960, height: 540, video: "/assets/cut/story/steady.mp4", film: "shake", compare: true },
+  { src: "/assets/cut/story/planet_loop.jpg", width: 960, height: 540, video: "/assets/cut/story/planet_loop.mp4", film: "look360" },
+  { src: "/assets/cut/story/music_loop.jpg", width: 960, height: 540, video: "/assets/cut/story/music_loop.mp4", film: "music" },
   { src: "/assets/cut/story/t_subtitles.jpg", width: 1290, height: 725 },
   { src: "/assets/cut/story/t_dubbing.jpg", width: 1180, height: 664 },
-  { src: "/assets/cut/story/t_assistant.jpg", width: 872, height: 400 },
+  { src: "/assets/cut/story/assistant_loop.jpg", width: 1066, height: 600, video: "/assets/cut/story/assistant_loop.mp4", film: "assistant" },
 ]
 
-/** The timeline while an agent works in it: the red parts are pauses it has just cut out. */
-export const CUT_AGENT_PICTURE = { src: "/assets/cut/story/t_agent.jpg", width: 1920, height: 458 }
-
-/**
- * A measured saving of tokens, shown in the token box with the footnote "how we measured". null = nothing is shown.
- * Only a figure that was really measured: { saving: { en, de, ru }, how: { en, de, ru } }.
- */
-export const CUT_TOKENS_MEASURED = null as { saving: Text; how: Text } | null
+/** A language model on the same computer works in the editor through the connector: a recording from the film "agent". */
+export const CUT_AGENT_LOOP = { src: "/assets/cut/story/agent_loop.jpg", video: "/assets/cut/story/agent_loop.mp4", width: 1504, height: 760 }
 
 /** Targets of the [words](key) in `why`. Own products only; home page sections open in the same tab. */
 export const CUT_LINKS: Record<string, (language: Language) => string> = {
@@ -133,19 +138,27 @@ type Story = LicenceWords[Language] & {
     steps: readonly string[]
     connects: string
     tokensTitle: string
+    /** From a measurement of 30 December 2026. Never shorten it to a saving without what it was compared with and what it depends on. */
     tokens: string
-    /** Must stay beside every word about saving tokens. */
-    depends: string
-    local: string
     howMeasured: string
+    measured: string
     note: string
     picture: string
+    recorded: string
   }
+  watchMinute: string
+  watch: string
+  inRussian: string
+  moreFilms: string
+  filmSay: string
+  filmSound: string
+  channel: string
   before: string
   after: string
   catchTitle: string
   catchText: string
-  needs: string
+  needs: readonly string[]
+  processors: readonly string[]
   needsMore: string
   toPage: string
   source: string
@@ -181,19 +194,27 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
       text: "You know how it is: hours of video sit on the disk, and there is neither the time nor the patience to sit down and edit. Connect your own language model and tell it the main idea: what the film is about, what mood, how long. It can do the rough work right in the editor: cut the pauses out of speech, put the clips in order, cut shots to the music, add subtitles. What’s left for you is to watch and correct.",
       steps: ["Connect a model", "Tell it the main idea", "Watch and correct"],
       connects: "Works with models on your own computer through LM Studio, and with Claude Desktop.",
-      tokensTitle: "And it takes fewer tokens",
-      tokens: "The editor finds speech, pauses and rhythm itself, on your computer. The model reads finished text and hints instead of hours of video.",
-      depends: "How much you save depends on the task, the length of the video and the model.",
-      local: "With a local model there are no tokens to pay for at all.",
+      tokensTitle: "With long recordings it takes fewer tokens",
+      tokens: "You don’t have to make a transcript separately: the program recognises the speech on your computer; the model reads the text and the timeline and gives the commands. In our measurement with 30 and 60 minutes of footage this took roughly 2 to 9 times fewer tokens than giving the model the whole video once. What you save depends on the context, the task, the length and the model. With a local model there are no tokens to pay for.",
       howMeasured: "How we measured",
+      measured: "LinArt Cut 2.6.3, December 2026, artificial recordings of 30 and 60 minutes, two tasks (talk cut to 3 minutes, footage cut to music), one run each. Video at Google’s documented rate for Gemini 3 (1 frame per second, 70 tokens per frame, 32 per second of sound), text with the o200k tokenizer, re-read text as cache at 1/10. The lower bound is calculated for a model that makes one call per step. With short videos, without caching, with selective viewing or with a ready transcript there may be no saving.",
       note: "A cloud model that you connect receives project texts, file names and, if it asks, single frames; before pictures or speech go out, the program asks you. With a local model everything stays on your computer.",
-      picture: "The timeline of LinArt Cut while an AI agent works in it: five pauses are cut out, the status line names the last step and has buttons to pause and stop the agent",
+      picture: "A language model on this computer reads the wish on the left and carries it out in LinArt Cut: dissolves, warmer colour, a title",
+      recorded: "A recording with a model on the same computer. The waiting is sped up, and the picture says so.",
     },
+    watchMinute: "See it in a minute",
+    watch: "Watch the film on YouTube",
+    inRussian: "in Russian",
+    moreFilms: "More films:",
+    filmSay: "Say “cut that out”",
+    filmSound: "Transition and music under the voice",
+    channel: "All on the LINART channel",
     before: "before",
     after: "after",
     catchTitle: "What’s the catch? There isn’t one.",
     catchText: "No subscription, no account, no watermark. All tools, and saving films up to 4K, are open from the start. If the program has helped you, support me: your support means a lot to me.",
-    needs: "Needs Windows 10 or 11, 4 processor cores with AVX2 and 16 GB of memory.",
+    needs: ["Windows 10 or 11", "16 GB of memory", "a processor with 4 cores:"],
+    processors: ["Intel Core from about 2013 (4th generation or newer)", "AMD Ryzen, any"],
     needsMore: "What your computer needs",
     toPage: "Everything about LinArt Cut",
     source: "Source code",
@@ -217,7 +238,7 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
     giftsTitle: "What you get",
     gifts: [
       ["Your hands shook. The video doesn’t have to.", "Stabilisation reduces the shake: by the camera’s gyro data where the file has it, otherwise by the picture itself."],
-      ["Film first. Decide later where to look.", "For recordings of supported 360° cameras. You can even roll the lake up into a planet."],
+      ["Film first. Decide later where to look.", "For recordings of supported 360° cameras. You can even roll a beach up into a planet."],
       ["Put in a song. The program finds the beat.", "It suggests where to cut to the music. You decide which cuts stay."],
       ["You talk, the subtitles write themselves.", "The program writes down the speech on your computer, and you correct the text right on the timeline."],
       ["Your video can speak another language.", "It translates the speech and speaks it in another language, in the colour of your own voice if you want."],
@@ -228,7 +249,7 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
       ["Titles and transitions", "visible while the film plays"],
       ["Colour", "looks and camera LUTs, for one clip or all"],
       ["Sound", "less noise, and music that steps back under speech"],
-      ["Shorts", "upright, and the frame can follow a face"],
+      ["Shorts", "upright films for the phone"],
       ["A question mark that answers", "drag it onto a clip or a button"],
     ],
     galleryTitle: "Have a look around",
@@ -255,19 +276,27 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
       text: "Das kennt man: Stundenlang Video liegt auf der Platte, und zum Schneiden fehlen Zeit und Geduld. Verbinden Sie Ihr eigenes Sprachmodell und sagen Sie ihm den Grundgedanken: worum es geht, welche Stimmung, welche Länge. Die grobe Arbeit kann es direkt im Editor erledigen: Pausen aus der Sprache schneiden, Clips ordnen, Bilder zur Musik schneiden, Untertitel hinzufügen. Ihnen bleibt das Ansehen und Korrigieren.",
       steps: ["Modell verbinden", "Den Grundgedanken sagen", "Ansehen und korrigieren"],
       connects: "Läuft mit Modellen auf Ihrem Computer über LM Studio und mit Claude Desktop.",
-      tokensTitle: "Und es braucht weniger Tokens",
-      tokens: "Sprache, Pausen und Rhythmus findet der Editor selbst, auf Ihrem Computer. Das Modell liest fertigen Text und Hinweise statt stundenlanger Videos.",
-      depends: "Wie viel genau, hängt von der Aufgabe, der Länge des Videos und dem Modell ab.",
-      local: "Mit einem lokalen Modell zahlen Sie für Tokens gar nichts.",
+      tokensTitle: "Bei langen Aufnahmen braucht es weniger Tokens",
+      tokens: "Ein Transkript müssen Sie nicht extra anfertigen: Die Sprache erkennt das Programm auf Ihrem Computer, das Modell liest Text und Zeitleiste und gibt die Befehle. In unserer Messung mit 30 und 60 Minuten Material brauchte das etwa 2- bis 9-mal weniger Tokens, als dem Modell einmal das ganze Video zu geben. Wie viel es bei Ihnen ist, hängt von Kontext, Aufgabe, Länge und Modell ab. Mit einem lokalen Modell zahlen Sie für Tokens nichts.",
       howMeasured: "So haben wir gemessen",
+      measured: "LinArt Cut 2.6.3, Dezember 2026, künstliche Aufnahmen von 30 und 60 Minuten, zwei Aufgaben (Vortrag auf 3 Minuten, Schnitt auf Musik), je ein Durchlauf. Video nach der Google-Dokumentation für Gemini 3 (1 Bild pro Sekunde, 70 Tokens pro Bild, 32 pro Sekunde Ton), Text mit dem Tokenizer o200k, erneut Gelesenes als Cache zu 1/10. Die untere Grenze ist für ein Modell berechnet, das pro Schritt nur einen Aufruf macht. Bei kurzen Videos, ohne Cache, bei auszugsweisem Ansehen oder mit fertigem Transkript kann die Ersparnis ausbleiben.",
       note: "Ein Cloud-Modell, das Sie verbinden, bekommt Projekttexte, Dateinamen und auf Anfrage einzelne Bilder; bevor Bilder oder Sprache hinausgehen, fragt das Programm Sie. Mit einem lokalen Modell bleibt alles auf Ihrem Computer.",
-      picture: "Die Zeitleiste von LinArt Cut, während ein KI-Agent darin arbeitet: Fünf Pausen sind herausgeschnitten, die Statuszeile nennt den letzten Schritt und hat Knöpfe zum Anhalten und Stoppen des Agenten",
+      picture: "Ein Sprachmodell auf diesem Computer liest links den Wunsch und führt ihn in LinArt Cut aus: Überblendungen, wärmere Farbe, ein Titel",
+      recorded: "Eine Aufnahme mit einem Modell auf demselben Computer. Das Warten läuft schneller, das steht auch im Bild.",
     },
+    watchMinute: "In einer Minute ansehen",
+    watch: "Den Film auf YouTube ansehen",
+    inRussian: "auf Russisch",
+    moreFilms: "Weitere Filme:",
+    filmSay: "Sag „Schneid das raus“",
+    filmSound: "Übergang und Musik unter der Stimme",
+    channel: "Alle auf dem Kanal LINART",
     before: "vorher",
     after: "nachher",
     catchTitle: "Wo ist der Haken? Es gibt keinen.",
     catchText: "Kein Abo, kein Konto, kein Wasserzeichen. Alle Werkzeuge und das Speichern bis 4K sind von Anfang an offen. Wenn Ihnen das Programm geholfen hat, unterstützen Sie mich: Ihre Unterstützung ist mir sehr wichtig.",
-    needs: "Braucht Windows 10 oder 11, 4 Prozessorkerne mit AVX2 und 16 GB Arbeitsspeicher.",
+    needs: ["Windows 10 oder 11", "16 GB Arbeitsspeicher", "Prozessor mit 4 Kernen:"],
+    processors: ["Intel Core etwa ab 2013 (4. Generation oder neuer)", "AMD Ryzen, jeder"],
     needsMore: "Was Ihr Computer braucht",
     toPage: "Alles über LinArt Cut",
     source: "Quellcode",
@@ -291,7 +320,7 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
     giftsTitle: "Was Sie bekommen",
     gifts: [
       ["Die Hände haben gewackelt. Das Video muss es nicht.", "Die Stabilisierung mindert das Wackeln: nach den Gyrodaten der Kamera, wenn die Datei sie enthält, sonst nach dem Bild selbst."],
-      ["Erst filmen. Wohin man schaut, entscheiden Sie später.", "Für Aufnahmen unterstützter 360°-Kameras. Sogar der See lässt sich zu einem Planeten rollen."],
+      ["Erst filmen. Wohin man schaut, entscheiden Sie später.", "Für Aufnahmen unterstützter 360°-Kameras. Sogar ein Strand lässt sich zu einem Planeten rollen."],
       ["Legen Sie ein Lied ein. Den Takt findet das Programm.", "Es schlägt Schnitte zur Musik vor. Welche bleiben, entscheiden Sie."],
       ["Sie sprechen, die Untertitel schreiben sich.", "Das Programm schreibt die Sprache auf Ihrem Computer mit, Sie korrigieren den Text direkt auf der Zeitleiste."],
       ["Ihr Video spricht eine andere Sprache.", "Übersetzt, was gesagt wird, und spricht es in einer anderen Sprache, auf Wunsch mit Ihrer Klangfarbe."],
@@ -302,7 +331,7 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
       ["Titel und Übergänge", "sichtbar, während der Film läuft"],
       ["Farbe", "Looks und Kamera-LUTs, für einen Clip oder alle"],
       ["Ton", "weniger Rauschen, und die Musik tritt unter Sprache zurück"],
-      ["Shorts", "im Hochformat, der Ausschnitt kann einem Gesicht folgen"],
+      ["Shorts", "Filme im Hochformat für das Handy"],
       ["Ein Fragezeichen, das antwortet", "ziehen Sie es auf einen Clip oder Knopf"],
     ],
     galleryTitle: "Sehen Sie sich um",
@@ -329,19 +358,27 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
       text: "Знакомо: часы видео лежат на диске, а сесть за монтаж не хватает ни времени, ни терпения. Подключите свою языковую модель и скажите главную мысль: о чём фильм, какое настроение, какая длина. Черновую работу она может сделать прямо в редакторе: уберёт паузы в речи, расставит клипы, нарежет кадры под музыку, добавит субтитры. Вам останется посмотреть и поправить.",
       steps: ["Подключить модель", "Сказать главную мысль", "Посмотреть и поправить"],
       connects: "Подключаются модели на вашем компьютере через LM Studio и Claude Desktop.",
-      tokensTitle: "И токенов уходит меньше",
-      tokens: "Речь, паузы и ритм редактор находит сам, на вашем компьютере. Модель читает готовый текст и подсказки, а не часы видео.",
-      depends: "Сколько именно, зависит от задачи, длины видео и модели.",
-      local: "С локальной моделью за токены платить вообще не нужно.",
+      tokensTitle: "На длинных записях токенов уходит меньше",
+      tokens: "Расшифровку делать отдельно не нужно: речь распознаёт программа на вашем компьютере, а модель читает текст и таймлайн и отдаёт команды. В нашем замере на записях 30 и 60 минут ушло примерно в 2–9 раз меньше токенов, чем если один раз дать модели само видео целиком. Сколько выйдет у вас, зависит от контекста, задачи, длины и модели. С локальной моделью за токены платить не нужно.",
       howMeasured: "Как мы измеряли",
+      measured: "LinArt Cut 2.6.3, декабрь 2026, искусственные записи 30 и 60 минут, две задачи (речь до 3 минут, нарезка под музыку), по одному прогону. Видео посчитано по документации Google для Gemini 3 (1 кадр в секунду, 70 токенов за кадр, 32 за секунду звука), текст — токенизатором o200k, повторно прочитанное — как кеш, 1/10. Нижняя граница — расчёт для модели, которая делает по одному вызову за ход. На коротких роликах, без кеша, при выборочном просмотре видео или с готовой расшифровкой экономии может не быть.",
       note: "Облачная модель, которую вы подключили, получает тексты проекта, названия файлов и по запросу отдельные кадры. Прежде чем отдать картинки или речь, программа спросит вас. С локальной моделью всё остаётся на компьютере.",
-      picture: "Таймлайн LinArt Cut, пока в нём работает ИИ-агент: вырезаны пять пауз, строка состояния называет последний шаг, рядом кнопки «пауза» и «стоп» для агента",
+      picture: "Языковая модель на этом компьютере читает просьбу слева и выполняет её в LinArt Cut: растворения, тёплый цвет, титр",
+      recorded: "Запись с моделью на том же компьютере. Ожидание ускорено, это подписано в кадре.",
     },
+    watchMinute: "Посмотреть за минуту",
+    watch: "Смотреть ролик на YouTube",
+    inRussian: "на русском",
+    moreFilms: "Ещё ролики:",
+    filmSay: "Скажи «вырежи»",
+    filmSound: "Переход и музыка под голос",
+    channel: "Все на канале LINART",
     before: "до",
     after: "после",
     catchTitle: "Где подвох? Его нет.",
     catchText: "Без подписки, без регистрации, без водяного знака. Все инструменты и сохранение до 4K открыты сразу. Если программа вам помогла, поддержите меня: ваша поддержка для меня очень важна.",
-    needs: "Нужны Windows 10 или 11, 4 ядра процессора с AVX2 и 16 ГБ памяти.",
+    needs: ["Windows 10 или 11", "16 ГБ памяти", "процессор с\u00a04\u00a0ядрами:"],
+    processors: ["Intel Core примерно с 2013 года (4-е поколение и новее)", "AMD Ryzen, любой"],
     needsMore: "Что нужно компьютеру",
     toPage: "Всё о LinArt Cut",
     source: "Исходный код",
@@ -365,7 +402,7 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
     giftsTitle: "Что вы получаете",
     gifts: [
       ["Руки дрожали, а видео нет.", "Стабилизация уменьшает тряску: по данным гироскопа камеры, если они есть в файле, иначе по самой картинке."],
-      ["Сначала снимайте. Куда смотреть, решите потом.", "Для записей поддерживаемых камер 360°. Можно даже свернуть озеро в планету."],
+      ["Сначала снимайте. Куда смотреть, решите потом.", "Для записей поддерживаемых камер 360°. Можно даже свернуть берег моря в планету."],
       ["Поставьте песню. Ритм программа найдёт сама.", "Она предложит, где резать под музыку. Что оставить, решаете вы."],
       ["Вы говорите, субтитры пишутся.", "Программа записывает речь на вашем компьютере, а вы поправляете текст прямо на таймлайне."],
       ["Ваше видео заговорит на другом языке.", "Программа переводит речь и произносит её на другом языке, при желании тембром вашего голоса."],
@@ -376,7 +413,7 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
       ["Титры и переходы", "видны, пока идёт фильм"],
       ["Цвет", "готовые стили и LUT камер, на один клип или на все"],
       ["Звук", "меньше шума, а музыка стихает под речью"],
-      ["Shorts", "вертикально, и кадр может следовать за лицом"],
+      ["Shorts", "вертикальные ролики для телефона"],
       ["Вопросительный знак, который отвечает", "перетащите его на клип или кнопку"],
     ],
     galleryTitle: "Осмотритесь",

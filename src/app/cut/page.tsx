@@ -10,7 +10,7 @@ import type { Language } from "@/lib/i18n-config"
 export const dynamic = "force-dynamic"
 
 const SITE = "https://linart.club"
-const PICTURE = { url: "/assets/cut/still_edit_en.jpg", width: 1920, height: 1080 }
+const PICTURE = { url: "/assets/cut/story/hero.jpg", width: 2240, height: 1260 }
 
 /** The page is one address in three languages; ?lang= picks one, and search engines get each as a version of its own. */
 const META: Record<Language, { path: string; locale: string; title: string; description: string; picture: string }> = {

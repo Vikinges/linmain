@@ -5,15 +5,15 @@ import Link from "next/link"
 import { useState } from "react"
 import type { MouseEvent } from "react"
 import { motion, useReducedMotion } from "framer-motion"
-import { ArrowRight, Bug, Check, CircleHelp, Code2, Copy, Heart, Mail, Megaphone, Palette, Play, Scissors, Smartphone, Type, UserRound, Waves, X } from "lucide-react"
+import { ArrowRight, Bug, Check, ChevronDown, CircleHelp, Code2, Copy, Heart, Mail, Megaphone, Palette, Play, Scissors, Smartphone, Type, UserRound, Waves, X, Youtube } from "lucide-react"
 import { BrandMark } from "@/components/brand/brand-mark"
 import { CutDownloadButton } from "@/components/cut/cut-download-button"
 import { CutFilm } from "@/components/cut/cut-film"
 import { CutGallery } from "@/components/cut/cut-gallery"
 import { CutLockup } from "@/components/cut/cut-lockup"
 import { LICENCE } from "@/lib/cut-licence"
-import { REPO_URL, SUPPORT_URL } from "@/lib/cut-links"
-import { CUT_AGENT_PICTURE, CUT_DETAILS, CUT_LINKS, CUT_OPENING, CUT_OTHER_WORK, CUT_TOKENS_MEASURED, cutStory } from "@/lib/cut-story"
+import { CHANNEL_URL, filmLink, REPO_URL, SUPPORT_URL } from "@/lib/cut-links"
+import { CUT_AGENT_LOOP, CUT_DETAILS, CUT_LINKS, CUT_OPENING, CUT_OTHER_WORK, cutStory } from "@/lib/cut-story"
 import type { CutRelease } from "@/lib/cut"
 import type { Language } from "@/lib/i18n-config"
 
@@ -94,6 +94,24 @@ function withLinks(text: string, language: Language) {
   })
 }
 
+const filmLinkStyle = "inline-flex items-center gap-2 font-semibold text-gray-100 underline decoration-transparent underline-offset-4 transition hover:decoration-[#d8b26a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8b26a]"
+
+/** Link to a published film on YouTube, with a note when it is in Russian for a visitor who reads another language. Nothing without a film. */
+export function FilmLink({ id, language, label, className = "" }: { id?: string; language: Language; label?: string; className?: string }) {
+  const t = cutStory(language)
+  const film = filmLink(id, language)
+  if (!film) return null
+  return (
+    <a href={film.url} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className={`${filmLinkStyle} ${className || "text-sm"}`}>
+      <Youtube className="h-4 w-4 shrink-0 text-[#d8b26a]" aria-hidden />
+      <span>
+        {label ?? t.watch}
+        {film.russian && <span className="font-normal text-gray-400"> ({t.inRussian})</span>}
+      </span>
+    </a>
+  )
+}
+
 function CopyLink({ language }: { language: Language }) {
   const t = cutStory(language)
   const [done, setDone] = useState(false)
@@ -161,17 +179,28 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
             <p className="text-sm font-medium text-[#e7c88a]">{t.badge}</p>
             <p className="text-pretty text-lg leading-relaxed text-gray-300">{lead || t.lead}</p>
             <CutDownloadButton release={release} language={language} align="start" />
-            <p className="text-pretty text-sm leading-relaxed text-gray-400">
-              {t.needs}{" "}
-              <Link href={opening ? "#needs" : "/cut#needs"} className="text-gray-200 underline decoration-[#d8b26a] underline-offset-4 hover:text-[#e7c88a]">
-                {t.needsMore}
-              </Link>
-            </p>
+            <FilmLink id="minute" language={language} label={t.watchMinute} className="text-base" />
+            <div className="space-y-1.5 text-sm leading-relaxed text-gray-300">
+              <p className="text-pretty">
+                <Link href={opening ? "#needs" : "/cut#needs"} className="text-white underline decoration-[#d8b26a] underline-offset-4 hover:text-[#e7c88a]">
+                  {t.needsMore}
+                </Link>
+                : {t.needs.join(" · ")}
+              </p>
+              <ul className="space-y-1">
+                {t.processors.map((name) => (
+                  <li key={name} className="flex gap-2">
+                    <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#d8b26a]" aria-hidden />
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
         <PeakLine />
         <div className="overflow-hidden rounded-b-xl border-x border-b border-white/10 bg-[#141414] shadow-2xl shadow-black/50">
-          <Image src={CUT_OPENING.src} alt={CUT_OPENING.alt[language]} width={1920} height={1080} sizes="(min-width: 1152px) 1120px, 100vw" priority={opening} className="h-auto w-full" />
+          <Image src={CUT_OPENING.src} alt={CUT_OPENING.alt[language]} width={CUT_OPENING.width} height={CUT_OPENING.height} sizes="(min-width: 1152px) 1120px, 100vw" priority={opening} className="h-auto w-full" />
         </div>
       </div>
 
@@ -193,23 +222,26 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
             <p className="text-gray-300">{t.many.connects}</p>
           </div>
         </div>
-        <div className={frame}>
-          <Image src={CUT_AGENT_PICTURE.src} alt={t.many.picture} width={CUT_AGENT_PICTURE.width} height={CUT_AGENT_PICTURE.height} sizes="(min-width: 768px) min(1120px, 100vw), 900px" loading="lazy" className="h-56 w-full object-cover object-right md:h-auto" />
-        </div>
+        <figure className="space-y-3">
+          <div className={frame}>
+            <CutFilm src={CUT_AGENT_LOOP.video} poster={CUT_AGENT_LOOP.src} label={t.many.picture} width={CUT_AGENT_LOOP.width} height={CUT_AGENT_LOOP.height} />
+          </div>
+          <figcaption className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-sm text-gray-400">
+            {t.many.recorded}
+            <FilmLink id="agent" language={language} />
+          </figcaption>
+        </figure>
         <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
           <div className="space-y-2 rounded-xl border border-[#d8b26a]/40 bg-[#d8b26a]/[0.07] p-6">
             <Item className="text-xl font-semibold text-[#e7c88a]">{t.many.tokensTitle}</Item>
-            <p className="text-pretty leading-relaxed text-gray-200">
-              {t.many.tokens} {t.many.depends} {t.many.local}
-            </p>
-            {CUT_TOKENS_MEASURED && (
-              <>
-                <p className="text-lg font-semibold text-white">{CUT_TOKENS_MEASURED.saving[language]}</p>
-                <p className="text-sm leading-relaxed text-gray-400">
-                  {t.many.howMeasured}: {CUT_TOKENS_MEASURED.how[language]}
-                </p>
-              </>
-            )}
+            <p className="text-pretty leading-relaxed text-gray-200">{t.many.tokens}</p>
+            <details className="group text-sm text-gray-300">
+              <summary className="inline-flex cursor-pointer list-none items-center gap-2 rounded-sm py-1 font-semibold text-gray-100 underline decoration-[#d8b26a] underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d8b26a] [&::-webkit-details-marker]:hidden">
+                {t.many.howMeasured}
+                <ChevronDown className="h-4 w-4 text-[#d8b26a] transition group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
+              </summary>
+              <p className="pt-2 text-pretty leading-relaxed">{t.many.measured}</p>
+            </details>
           </div>
           <p className="flex items-center text-pretty text-sm leading-relaxed text-gray-300">{t.many.note}</p>
         </div>
@@ -221,24 +253,39 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
           {t.gifts.map(([name, text], index) => {
             const picture = CUT_DETAILS[index]
             return (
-              <li key={name} className={`flex flex-col ${frame}`}>
+              <li key={name} className={`relative flex flex-col ${frame} ${picture.film ? "transition hover:border-[#d8b26a]/60" : ""}`}>
                 {picture.video ? (
-                  <div className="relative border-b border-white/10">
-                    <CutFilm src={picture.video} poster={picture.src} label={`${name} ${t.before} / ${t.after}`} width={picture.width} height={picture.height} />
-                    <span aria-hidden className="absolute left-3 top-3 rounded-md bg-black/70 px-2 py-1 text-sm font-semibold text-white">{t.before}</span>
-                    <span aria-hidden className="absolute right-3 top-3 rounded-md bg-black/70 px-2 py-1 text-sm font-semibold text-[#e7c88a]">{t.after}</span>
+                  <div className="relative border-b border-white/10 motion-reduce:z-10">
+                    <CutFilm src={picture.video} poster={picture.src} label={picture.compare ? `${name} ${t.before} / ${t.after}` : name} width={picture.width} height={picture.height} />
+                    {picture.compare && (
+                      <>
+                        <span aria-hidden className="absolute left-3 top-3 rounded-md bg-black/70 px-2 py-1 text-sm font-semibold text-white">{t.before}</span>
+                        <span aria-hidden className="absolute right-3 top-3 rounded-md bg-black/70 px-2 py-1 text-sm font-semibold text-[#e7c88a]">{t.after}</span>
+                      </>
+                    )}
                   </div>
                 ) : (
                   <Image src={picture.src} alt="" width={picture.width} height={picture.height} sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw" loading="lazy" className="aspect-video w-full border-b border-white/10 object-cover object-right-top" />
                 )}
-                <div className="space-y-1.5 p-5">
+                <div className="flex flex-1 flex-col gap-1.5 p-5">
                   <Item className="text-balance text-xl font-semibold leading-snug text-white">{name}</Item>
                   <p className="text-pretty leading-relaxed text-gray-300">{text}</p>
+                  {/* the link covers the whole card */}
+                  <FilmLink id={picture.film} language={language} className="mt-auto pt-2 text-sm after:absolute after:inset-0 after:content-['']" />
                 </div>
               </li>
             )
           })}
         </ul>
+        <p className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-400">
+          {t.moreFilms}
+          <FilmLink id="say" language={language} label={t.filmSay} />
+          <FilmLink id="dissolve" language={language} label={t.filmSound} />
+          <a href={CHANNEL_URL} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className={`${filmLinkStyle} text-sm`}>
+            <Youtube className="h-4 w-4 shrink-0 text-[#d8b26a]" aria-hidden />
+            {t.channel}
+          </a>
+        </p>
         {!opening && (
           <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
             {t.moreGifts.map(([name, text], index) => {

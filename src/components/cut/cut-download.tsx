@@ -13,7 +13,7 @@ const SEEN = "linart-cut-downloaded"
 
 const T = {
   en: {
-    button: "Get it free",
+    button: "Download free",
     support: "Support Vladimir",
     title: "LinArt Cut is free. If you like, help us to keep it that way.",
     amounts: ["5 €", "10 €", "25 €", "Any amount"],
@@ -30,7 +30,7 @@ const T = {
     closeDone: "Close",
   },
   de: {
-    button: "Kostenlos holen",
+    button: "Kostenlos herunterladen",
     support: "Vladimir unterstützen",
     title: "LinArt Cut ist kostenlos. Wenn Sie möchten, helfen Sie uns, dass es so bleibt.",
     amounts: ["5 €", "10 €", "25 €", "Beliebiger Betrag"],
@@ -47,7 +47,7 @@ const T = {
     closeDone: "Schließen",
   },
   ru: {
-    button: "Забрать бесплатно",
+    button: "Скачать бесплатно",
     support: "Поддержать Владимира",
     title: "LinArt Cut бесплатный. Если хотите, помогите нам сохранить его таким.",
     amounts: ["5 €", "10 €", "25 €", "Любая сумма"],

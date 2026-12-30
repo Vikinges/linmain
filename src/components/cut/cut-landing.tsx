@@ -4,7 +4,7 @@ import { Captions, Languages, Music, Palette, RefreshCw, Rotate3d, Scissors, Shi
 import { CUT_FILMS } from "@/components/cut/cut-films"
 import { cutSteps } from "@/components/cut/cut-download-button"
 import { CutFilm } from "@/components/cut/cut-film"
-import { CutStory } from "@/components/cut/cut-story"
+import { CutStory, FilmLink } from "@/components/cut/cut-story"
 import { LICENCE } from "@/lib/cut-licence"
 import { REPO_URL } from "@/lib/cut-links"
 import type { CutRelease } from "@/lib/cut"
@@ -24,17 +24,19 @@ const T = {
       ["Colour", "Brightness, contrast, looks and camera LUTs, for one clip or for all."],
       ["Calmer picture and sound", "Takes out shake, by the camera’s motion data where the file has it, otherwise by the picture. Reduces noise and turns music down under speech."],
       ["360° footage", "Choose afterwards where the viewer looks, for recordings of supported 360° cameras."],
-      ["Shorts", "Upright versions for phones, the frame can follow a face."],
+      ["Shorts", "Upright versions for phones."],
       ["Dubbing", "Translates speech and speaks it in another language, with the colour of your own voice if you want."],
       ["Assistant", "Write a wish in plain words; one undo takes it back."],
     ],
     needsTitle: "What your computer needs",
     needs: [
-      ["Windows 10 or 11, 64-bit", "4 processor cores with AVX2, 16 GB of memory; 32 GB is better for dubbing. About 2 GB for the program."],
+      ["Windows 10 or 11, 64-bit", "16 GB of memory; 32 GB is better for dubbing. About 2 GB for the program."],
+      ["Processor", "A processor with 4 cores that can handle video in batches instead of point by point. Intel Core processors from about 2013 and every AMD Ryzen can do that. The cheapest processors, some Celeron and Pentium models for example, may not."],
       ["Works without a strong graphics card", "Cutting, titles, colour, sound, stabilisation, 360° and saving films. Big files and AI effects are slower then."],
       ["Dubbing and subtitles", "Need models the program loads on your click, about 2.8 GB, once. Without a fast processor a dub takes much longer than the video itself."],
       ["Translation", "Needs the free program LM Studio with a language model, 6 to 19 GB depending on your computer. Without it you can type or paste the translation yourself."],
     ],
+    needsSmall: "In the specifications of a processor this is called AVX2.",
     privacyTitle: "What goes over the internet",
     privacy: [
       ["Your videos, photos and voice recordings", "The program itself does not send them anywhere, whatever the settings."],
@@ -61,17 +63,19 @@ const T = {
       ["Farbe", "Helligkeit, Kontrast, Looks und Kamera-LUTs, für einen Clip oder für alle."],
       ["Ruhigeres Bild, ruhigerer Ton", "Nimmt Verwacklungen heraus, nach den Bewegungsdaten der Kamera, wenn die Datei sie enthält, sonst nach dem Bild. Mindert Rauschen und senkt Musik unter Sprache ab."],
       ["360°-Aufnahmen", "Wählen Sie nachträglich, wohin der Zuschauer blickt, bei Aufnahmen unterstützter 360°-Kameras."],
-      ["Shorts", "Hochformat für das Handy, der Ausschnitt kann einem Gesicht folgen."],
+      ["Shorts", "Filme im Hochformat für das Handy."],
       ["Vertonung", "Übersetzt Sprache und spricht sie in einer anderen Sprache, auf Wunsch mit der Klangfarbe Ihrer eigenen Stimme."],
       ["Assistent", "Schreiben Sie einen Wunsch in einfachen Worten; einmal Rückgängig nimmt ihn zurück."],
     ],
     needsTitle: "Was Ihr Computer braucht",
     needs: [
-      ["Windows 10 oder 11, 64 Bit", "4 Prozessorkerne mit AVX2, 16 GB Arbeitsspeicher; für die Vertonung sind 32 GB besser. Etwa 2 GB für das Programm."],
+      ["Windows 10 oder 11, 64 Bit", "16 GB Arbeitsspeicher; für die Vertonung sind 32 GB besser. Etwa 2 GB für das Programm."],
+      ["Prozessor", "Ein Prozessor mit 4 Kernen, der Video stapelweise verarbeitet statt Punkt für Punkt. Das können Intel-Core-Prozessoren etwa ab 2013 und alle AMD Ryzen. Den billigsten Prozessoren, zum Beispiel manchen Celeron und Pentium, kann das fehlen."],
       ["Läuft ohne starke Grafikkarte", "Schnitt, Titel, Farbe, Ton, Stabilisierung, 360° und das Speichern von Filmen. Große Dateien und KI-Effekte sind dann langsamer."],
       ["Vertonung und Untertitel", "Brauchen Modelle, die das Programm auf Ihren Klick lädt, etwa 2,8 GB, einmalig. Ohne schnellen Prozessor dauert eine Vertonung viel länger als das Video selbst."],
       ["Übersetzung", "Braucht das kostenlose Programm LM Studio mit einem Sprachmodell, je nach Computer 6 bis 19 GB. Ohne es können Sie die Übersetzung selbst eintippen oder einfügen."],
     ],
+    needsSmall: "In den technischen Daten eines Prozessors heißt das AVX2.",
     privacyTitle: "Was ins Internet geht",
     privacy: [
       ["Ihre Videos, Fotos und Stimmaufnahmen", "Das Programm selbst sendet sie nirgendwohin, bei keiner Einstellung."],
@@ -98,17 +102,19 @@ const T = {
       ["Цвет", "Яркость, контраст, готовые стили и LUT камер, для одного клипа или для всех."],
       ["Спокойная картинка и звук", "Убирает тряску по данным движения камеры, если они есть в файле, иначе по самой картинке. Снижает шум и приглушает музыку под речью."],
       ["Съёмка 360°", "Куда смотрит зритель, выбираете после съёмки, для записей поддерживаемых камер 360°."],
-      ["Shorts", "Вертикальные ролики для телефона, кадр может следовать за лицом."],
+      ["Shorts", "Вертикальные ролики для телефона."],
       ["Переозвучка", "Переводит речь и произносит её на другом языке, при желании тембром вашего голоса."],
       ["Ассистент", "Напишите просьбу обычными словами; одна отмена всё вернёт."],
     ],
     needsTitle: "Что нужно компьютеру",
     needs: [
-      ["Windows 10 или 11, 64 бит", "4 ядра процессора с AVX2, 16 ГБ памяти; для переозвучки лучше 32 ГБ. Около 2 ГБ для программы."],
+      ["Windows 10 или 11, 64 бит", "16 ГБ памяти; для переозвучки лучше 32 ГБ. Около 2 ГБ для программы."],
+      ["Процессор", "Процессор с 4 ядрами, который умеет обрабатывать видео пачками, а не по одной точке. Это умеют Intel Core примерно с 2013 года и все AMD Ryzen. У самых дешёвых процессоров, например некоторых Celeron и Pentium, этого может не быть."],
       ["Работает без мощной видеокарты", "Монтаж, титры, цвет, звук, стабилизация, 360° и сохранение фильмов. Большие файлы и эффекты ИИ тогда медленнее."],
       ["Переозвучка и субтитры", "Нужны модели, программа скачает их по вашей кнопке, около 2,8 ГБ, один раз. Без быстрого процессора переозвучка идёт намного дольше самого видео."],
       ["Перевод", "Нужна бесплатная программа LM Studio с языковой моделью, от 6 до 19 ГБ в зависимости от компьютера. Без неё перевод можно вписать или вставить самому."],
     ],
+    needsSmall: "В характеристиках процессора это называется AVX2.",
     privacyTitle: "Что уходит в интернет",
     privacy: [
       ["Ваши видео, фото и записи голоса", "Сама программа никуда их не отправляет, при любых настройках."],
@@ -160,6 +166,7 @@ export function CutLanding({ language, release, films }: { language: Language; r
               <div className={index % 2 ? "space-y-2 md:order-2" : "space-y-2"}>
                 <h3 className="text-xl font-semibold text-white">{film.title[language]}</h3>
                 <p className="leading-relaxed text-gray-300">{film.text[language]}</p>
+                <FilmLink id={film.id} language={language} />
               </div>
               <div className={frame}>
                 <CutFilm src={`/assets/cut/${film.id}_en.mp4`} poster={`/assets/cut/${film.id}_en.jpg`} label={film.title[language]} sound={film.sound} />
@@ -175,6 +182,7 @@ export function CutLanding({ language, release, films }: { language: Language; r
                   </div>
                   <h3 className="text-lg font-semibold text-white">{film.title[language]}</h3>
                   <p className="leading-relaxed text-gray-300">{film.text[language]}</p>
+                  <FilmLink id={film.id} language={language} />
                 </div>
               ))}
             </div>
@@ -203,6 +211,7 @@ export function CutLanding({ language, release, films }: { language: Language; r
       <section id="needs" className="scroll-mt-28 space-y-4">
         <H2>{t.needsTitle}</H2>
         <Pairs rows={t.needs} />
+        <p className="text-xs text-gray-400">{t.needsSmall}</p>
       </section>
 
       <section className="space-y-4">

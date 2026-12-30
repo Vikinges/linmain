@@ -3,7 +3,7 @@ import type { Language } from "@/lib/i18n-config"
 type Text = Record<Language, string>
 
 /**
- * Short films of the program at work (public/assets/cut/<id>_en.mp4 + .jpg poster): the window in English, only drawn footage,
+ * Short films of the program at work (public/assets/cut/<id>_en.mp4 + .jpg poster): the window in English, footage from the published films on the channel or drawn,
  * no sound except in "dubbing". Made by tools/site_films of the program (series.py --page copies them here). A film without a file is not shown.
  */
 export const CUT_FILMS: Array<{ id: string; title: Text; text: Text; /** has sound: does not start by itself */ sound?: boolean }> = [
@@ -32,6 +32,15 @@ export const CUT_FILMS: Array<{ id: string; title: Text; text: Text; /** has sou
       en: "Set one point, go on in the clip and move or enlarge the picture. LinArt Cut glides from one to the other.",
       de: "Setzen Sie einen Punkt, gehen Sie im Clip weiter und verschieben oder vergrößern Sie das Bild. LinArt Cut gleitet von einem zum anderen.",
       ru: "Поставьте точку, перейдите дальше по клипу и сдвиньте или увеличьте картинку. LinArt Cut плавно проведёт от одной точки к другой.",
+    },
+  },
+  {
+    id: "say",
+    title: { en: "A slip of the tongue? Say “cut that out”", de: "Versprochen? Sagen Sie „Schneid das raus“", ru: "Оговорились? Скажите «вырежи»" },
+    text: {
+      en: "Say it aloud while filming and carry on. LinArt Cut finds these words in the speech and marks the place red. You decide whether it goes.",
+      de: "Sagen Sie es beim Drehen laut und machen Sie weiter. LinArt Cut findet diese Worte in der Sprache und markiert die Stelle rot. Ob sie wegkommt, entscheiden Sie.",
+      ru: "Скажите это вслух при съёмке и продолжайте. LinArt Cut найдёт эти слова в речи и пометит место красным. Вырезать или нет, решаете вы.",
     },
   },
   {
