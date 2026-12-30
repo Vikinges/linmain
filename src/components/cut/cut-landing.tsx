@@ -38,13 +38,15 @@ const T = {
       ["Translation", "Needs the free program LM Studio with a language model, 6 to 19 GB depending on your computer. Without it you can type or paste the translation yourself."],
     ],
     needsSmall: "In the specifications of a processor this is called AVX2.",
-    privacyTitle: "What goes over the internet",
+    privacyTitle: "When the program goes online",
+    privacyLead: "LinArt Cut itself does not send your videos, photos and voice recordings anywhere, whatever the settings. Editing and saving films work without the internet. These cases remain:",
     privacy: [
-      ["Your videos, photos and voice recordings", "The program itself does not send them anywhere, whatever the settings."],
-      ["Dubbing without internet", "English, German, Spanish, French, Italian and Portuguese voices speak on your computer once their files are installed. This is switched on from the start."],
-      ["Other languages", "Russian, Ukrainian, Lithuanian, Polish, Turkish and Chinese have no voice in the program yet. They stay off until you allow the online voice of Microsoft for a language; then the translated text goes there."],
-      ["An AI agent you connect yourself", "Claude Desktop, for example, gets project texts, file names and, when it asks, single frames. Without your consent there is no such connection."],
-      ["Updates", "Once a day the program asks this site whether there is a new version. It sends nothing about you, and you can switch it off."],
+      ["Looking for a new version", "Once a day the program reads a small file from linart.club. It sends nothing about you or your projects; the server sees the address of your connection, as every website does. You can switch this off in the settings."],
+      ["Models", "Are downloaded from Hugging Face and GitHub when you start the installation."],
+      ["The online voice of Microsoft", "Only if you allow it: then the text to be spoken goes there. English, German, Spanish, French, Italian and Portuguese are spoken on your computer once the voices are installed; Russian, Ukrainian, Lithuanian, Polish, Turkish and Chinese have no voice of that kind yet. While “Dub without internet” is on (the default), nothing goes there without your permission; if you switch it off, the text goes there without a question."],
+      ["A language model on another computer", "Translation and the assistant normally use LM Studio on your own computer. If you enter the address of another computer, the texts go there. If it is outside your network, the program asks first."],
+      ["An AI agent you connect yourself", "Claude Desktop, for example, gets the texts and file names of the project and, when it asks for them, single frames of the video. They go over the internet. There is no such connection without your consent."],
+      ["Windows itself", "The window of the program is drawn by WebView2, a part of Windows made by Microsoft. What WebView2 and Windows report to Microsoft about their own running, for example after a crash, follows your Windows settings; LinArt Cut cannot switch all of it off."],
     ],
     installTitle: "Install",
     licencesTitle: "Licences",
@@ -77,13 +79,15 @@ const T = {
       ["Übersetzung", "Braucht das kostenlose Programm LM Studio mit einem Sprachmodell, je nach Computer 6 bis 19 GB. Ohne es können Sie die Übersetzung selbst eintippen oder einfügen."],
     ],
     needsSmall: "In den technischen Daten eines Prozessors heißt das AVX2.",
-    privacyTitle: "Was ins Internet geht",
+    privacyTitle: "Wann das Programm ins Internet geht",
+    privacyLead: "LinArt Cut selbst sendet Ihre Videos, Fotos und Stimmaufnahmen nirgendwohin, bei keiner Einstellung. Schneiden und Speichern funktionieren ohne Internet. Diese Fälle bleiben:",
     privacy: [
-      ["Ihre Videos, Fotos und Stimmaufnahmen", "Das Programm selbst sendet sie nirgendwohin, bei keiner Einstellung."],
-      ["Vertonung ohne Internet", "Die Stimmen für Englisch, Deutsch, Spanisch, Französisch, Italienisch und Portugiesisch sprechen auf Ihrem Computer, sobald ihre Dateien installiert sind. Das ist von Anfang an eingeschaltet."],
-      ["Andere Sprachen", "Für Russisch, Ukrainisch, Litauisch, Polnisch, Türkisch und Chinesisch hat das Programm noch keine Stimme. Sie bleiben aus, bis Sie für eine Sprache die Online-Stimme von Microsoft erlauben; dann geht der übersetzte Text dorthin."],
-      ["Ein KI-Agent, den Sie selbst verbinden", "Claude Desktop zum Beispiel bekommt Projekttexte, Dateinamen und auf Anfrage einzelne Bilder. Ohne Ihre Zustimmung gibt es keine solche Verbindung."],
-      ["Updates", "Einmal täglich fragt das Programm diese Website, ob es eine neue Version gibt. Es sendet nichts über Sie, und Sie können es ausschalten."],
+      ["Suche nach einer neuen Version", "Einmal täglich liest das Programm eine kleine Datei von linart.club. Über Sie und Ihre Projekte sendet es nichts; die Adresse Ihres Anschlusses sieht der Server wie jede Website. In den Einstellungen lässt sich das ausschalten."],
+      ["Modelle", "Werden von Hugging Face und GitHub geladen, wenn Sie die Installation starten."],
+      ["Die Online-Stimme von Microsoft", "Nur wenn Sie es erlauben: Dann geht der Text, der gesprochen werden soll, dorthin. Englisch, Deutsch, Spanisch, Französisch, Italienisch und Portugiesisch werden auf Ihrem Computer gesprochen, sobald die Stimmen installiert sind; für Russisch, Ukrainisch, Litauisch, Polnisch, Türkisch und Chinesisch gibt es so eine Stimme noch nicht. Solange „Vertonung ohne Internet“ eingeschaltet ist (so ist es voreingestellt), geht ohne Ihre Erlaubnis nichts dorthin; schalten Sie es aus, geht der Text ohne Nachfrage dorthin."],
+      ["Ein Sprachmodell auf einem anderen Computer", "Übersetzung und Assistent nutzen normalerweise LM Studio auf Ihrem eigenen Computer. Tragen Sie die Adresse eines anderen Computers ein, gehen die Texte dorthin. Liegt er außerhalb Ihres Netzwerks, fragt das Programm vorher."],
+      ["Ein KI-Agent, den Sie selbst verbinden", "Claude Desktop zum Beispiel bekommt die Texte und Dateinamen des Projekts und auf seine Anfrage auch einzelne Bilder des Videos. Sie gehen über das Internet. Ohne Ihre Zustimmung gibt es keine solche Verbindung."],
+      ["Windows selbst", "Das Fenster des Programms zeichnet WebView2, ein Teil von Windows von Microsoft. Was WebView2 und Windows über ihren eigenen Betrieb an Microsoft melden, zum Beispiel nach einem Absturz, richtet sich nach Ihren Windows-Einstellungen; ganz abschalten kann LinArt Cut es nicht."],
     ],
     installTitle: "Installieren",
     licencesTitle: "Lizenzen",
@@ -116,13 +120,15 @@ const T = {
       ["Перевод", "Нужна бесплатная программа LM Studio с языковой моделью, от 6 до 19 ГБ в зависимости от компьютера. Без неё перевод можно вписать или вставить самому."],
     ],
     needsSmall: "В характеристиках процессора это называется AVX2.",
-    privacyTitle: "Что уходит в интернет",
+    privacyTitle: "Когда программа выходит в интернет",
+    privacyLead: "LinArt Cut сам никуда не отправляет ваши видео, фото и записи голоса, при любых настройках. Монтаж и сохранение фильмов работают без интернета. Остаются такие случаи:",
     privacy: [
-      ["Ваши видео, фото и записи голоса", "Сама программа никуда их не отправляет, при любых настройках."],
-      ["Переозвучка без интернета", "Английский, немецкий, испанский, французский, итальянский и португальский голоса говорят на вашем компьютере, когда их файлы установлены. Это включено с самого начала."],
-      ["Другие языки", "Для русского, украинского, литовского, польского, турецкого и китайского своего голоса в программе пока нет. Они выключены, пока вы не разрешите для языка голос Microsoft: тогда туда уходит переведённый текст."],
-      ["ИИ-агент, которого вы подключили сами", "Например, Claude Desktop получает тексты проекта, названия файлов и по запросу отдельные кадры. Без вашего согласия такого подключения нет."],
-      ["Обновления", "Раз в день программа спрашивает этот сайт, есть ли новая версия. О вас она ничего не сообщает, проверку можно выключить."],
+      ["Проверка новой версии", "Раз в день программа читает маленький файл с linart.club. О вас и ваших проектах она ничего не передаёт; адрес вашего подключения сервер видит, как любой сайт. Проверку можно выключить в настройках."],
+      ["Модели", "Скачиваются с Hugging Face и GitHub, когда вы запускаете установку."],
+      ["Онлайн-голос Microsoft", "Только если вы его разрешите: тогда туда уходит текст, который нужно произнести. Английский, немецкий, испанский, французский, итальянский и португальский озвучиваются на вашем компьютере, когда голоса установлены; для русского, украинского, литовского, польского, турецкого и китайского такого голоса пока нет. Пока включена «Переозвучка без интернета» (так по умолчанию), без вашего разрешения туда ничего не уходит; если её выключить, текст уходит без отдельного вопроса."],
+      ["Языковая модель на другом компьютере", "Перевод и ассистент обычно работают через LM Studio на вашем компьютере. Если вы впишете адрес другого компьютера, тексты пойдут туда. Если он вне вашей сети, программа сначала спросит."],
+      ["ИИ-агент, которого вы подключили сами", "Например, Claude Desktop получает тексты и названия файлов проекта, а по его запросу и отдельные кадры видео. Они уходят через интернет. Без вашего согласия такого подключения нет."],
+      ["Сама Windows", "Окно программы рисует WebView2, часть Windows от Microsoft. Что WebView2 и Windows сообщают Microsoft о своей работе, например после сбоя, зависит от настроек Windows; полностью отключить это LinArt Cut не может."],
     ],
     installTitle: "Установка",
     licencesTitle: "Лицензии",
@@ -227,6 +233,7 @@ export function CutLanding({ language, release, films }: { language: Language; r
           <ShieldCheck className="h-8 w-8 shrink-0 text-[#d8b26a]" aria-hidden />
           <H2>{t.privacyTitle}</H2>
         </div>
+        <p className="max-w-3xl text-pretty leading-relaxed text-gray-300">{t.privacyLead}</p>
         <Pairs rows={t.privacy} />
       </section>
 
