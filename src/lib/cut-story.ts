@@ -187,7 +187,7 @@ type Story = LicenceWords[Language] & {
 /** All words that do not depend on the licence; cutStory() adds the others. */
 const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
   en: {
-    title: "I made a big video editor. Take it, it’s free.",
+    title: "I built a big video editor. Use it for free.",
     lead: "It started with subtitles. Then came translation, 360° and stabilisation, and it outgrew being a personal tool. Now it is for everyone, from an ordinary laptop to a workstation.",
     many: {
       title: "Filmed a lot, but no time to edit?",
@@ -269,7 +269,7 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
     donate: "Support with PayPal",
   },
   de: {
-    title: "Ich habe einen großen Videoeditor gemacht. Holen Sie ihn sich kostenlos.",
+    title: "Ich habe einen großen Videoeditor gebaut. Nutzen Sie ihn kostenlos.",
     lead: "Angefangen hat es mit Untertiteln. Dann kamen Übersetzung, 360° und Stabilisierung dazu, und aus dem persönlichen Werkzeug wurde mehr. Jetzt ist es für alle da, vom gewöhnlichen Laptop bis zur Workstation.",
     many: {
       title: "Viel gefilmt, aber keine Zeit zum Schneiden?",
@@ -351,7 +351,7 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
     donate: "Mit PayPal unterstützen",
   },
   ru: {
-    title: "Я сделал большой видеоредактор. Заберите его бесплатно.",
+    title: "Я сделал большой видеоредактор. Пользуйтесь бесплатно.",
     lead: "Начиналось с субтитров. Потом добавились перевод, 360° и стабилизация, и он вырос из личного инструмента. Теперь он для всех: от обычного ноутбука до рабочей станции.",
     many: {
       title: "Отсняли много, а монтировать некогда?",
