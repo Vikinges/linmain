@@ -173,7 +173,7 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
         <div className="grid gap-x-12 gap-y-7 lg:grid-cols-[1.35fr_1fr] lg:items-end">
           <div className="space-y-6">
             <CutLockup className="h-auto w-56 md:w-72" />
-            <Title className="text-balance text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-5xl xl:text-6xl">{title || t.title}</Title>
+            <Title className="text-balance text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-5xl">{title || t.title}</Title>
           </div>
           <div className="space-y-6">
             <p className="text-sm font-medium text-[#e7c88a]">{t.badge}</p>
@@ -288,6 +288,12 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
         </p>
         {!opening && (
           <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {t.bigExport && (
+              <li className="flex flex-wrap items-baseline gap-x-5 gap-y-1 rounded-xl border border-[#d8b26a]/40 bg-[#d8b26a]/[0.07] px-6 py-5 sm:col-span-full">
+                <span className="text-4xl font-bold tracking-tight text-[#e7c88a]">{t.bigExport[0]}</span>
+                <span className="text-lg text-gray-100">{t.bigExport[1]}</span>
+              </li>
+            )}
             {t.moreGifts.map(([name, text], index) => {
               const Icon = MORE_ICONS[index]
               return (

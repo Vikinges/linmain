@@ -5,6 +5,7 @@ import { CUT_FILMS } from "@/components/cut/cut-films"
 import { cutSteps } from "@/components/cut/cut-download-button"
 import { CutFilm } from "@/components/cut/cut-film"
 import { CutStory, FilmLink } from "@/components/cut/cut-story"
+import { EXPORT_WORDS } from "@/lib/cut-8k"
 import { LICENCE } from "@/lib/cut-licence"
 import { REPO_URL } from "@/lib/cut-links"
 import type { CutRelease } from "@/lib/cut"
@@ -151,6 +152,7 @@ function Pairs({ rows }: { rows: readonly (readonly [string, string])[] }) {
 /** linart.club/cut — the page of LinArt Cut. Only what the program really does; release data comes from the signed update.json. */
 export function CutLanding({ language, release, films }: { language: Language; release: CutRelease | null; films: string[] }) {
   const t = T[language] ?? T.en
+  const big = EXPORT_WORDS[language] ?? EXPORT_WORDS.en
   const notes = release ? release.notes[language] || release.notes.en || "" : ""
   const shown = CUT_FILMS.filter((film) => films.includes(film.id))
 
@@ -193,6 +195,12 @@ export function CutLanding({ language, release, films }: { language: Language; r
       <section className="space-y-8">
         <H2>{t.featuresTitle}</H2>
         <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {big.feature && (
+            <p className="flex flex-wrap items-baseline gap-x-5 gap-y-1 rounded-xl border border-[#d8b26a]/40 bg-[#d8b26a]/[0.07] px-6 py-5 sm:col-span-full">
+              <span className="text-4xl font-bold tracking-tight text-[#e7c88a]">{big.feature[0]}</span>
+              <span className="text-lg text-gray-100">{big.feature[1]}</span>
+            </p>
+          )}
           {t.features.map(([title, text], index) => {
             const Icon = ICONS[index]
             return (
@@ -210,7 +218,7 @@ export function CutLanding({ language, release, films }: { language: Language; r
 
       <section id="needs" className="scroll-mt-28 space-y-4">
         <H2>{t.needsTitle}</H2>
-        <Pairs rows={t.needs} />
+        <Pairs rows={big.needs ? [...t.needs, big.needs] : t.needs} />
         <p className="text-xs text-gray-400">{t.needsSmall}</p>
       </section>
 

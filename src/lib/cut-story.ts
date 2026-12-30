@@ -1,3 +1,4 @@
+import { EXPORT_WORDS } from "@/lib/cut-8k"
 import type { CutFilmId } from "@/lib/cut-links"
 import { LICENCE } from "@/lib/cut-licence"
 import type { LicenceWords } from "@/lib/cut-licence/types"
@@ -173,6 +174,8 @@ type Story = LicenceWords[Language] & {
   giftsTitle: string
   gifts: readonly Pair[]
   moreGifts: readonly Pair[]
+  /** 8K export, on top of the small list; null = not in the program yet (cut-8k.ts). */
+  bigExport: Pair | null
   galleryTitle: string
   gallery: { label: string; previous: string; next: string; enlarge: string; close: string; show: (n: number) => string; of: (n: number, all: number) => string }
   helpTitle: string
@@ -185,9 +188,8 @@ type Story = LicenceWords[Language] & {
 }
 
 /** All words that do not depend on the licence; cutStory() adds the others. */
-const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
+const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language] | "title" | "bigExport">> = {
   en: {
-    title: "I built a big video editor. Use it for free.",
     lead: "It started with subtitles. Then came translation, 360° and stabilisation, and it outgrew being a personal tool. Now it is for everyone, from an ordinary laptop to a workstation.",
     many: {
       title: "Filmed a lot, but no time to edit?",
@@ -195,7 +197,7 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
       steps: ["Connect a model", "Tell it the main idea", "Watch and correct"],
       connects: "Works with models on your own computer through LM Studio, and with Claude Desktop.",
       tokensTitle: "With long recordings it takes fewer tokens",
-      tokens: "You don’t have to make a transcript separately: the program recognises the speech on your computer; the model reads the text and the timeline and gives the commands. In our measurement with 30 and 60 minutes of footage this took roughly 2 to 9 times fewer tokens than giving the model the whole video once. What you save depends on the context, the task, the length and the model. With a local model there are no tokens to pay for.",
+      tokens: "You don’t have to make a transcript separately: the program recognises the speech on your computer; the model reads the text and the timeline and gives the commands. In our measurement with 30 and 60 minutes of footage this took roughly 2 to 9 times fewer tokens than giving the model the whole video once. On some projects and with some models it can be more, on short clips less. It all depends on the particular project. With a local model there are no tokens to pay for.",
       howMeasured: "How we measured",
       measured: "LinArt Cut 2.6.3, December 2026, artificial recordings of 30 and 60 minutes, two tasks (talk cut to 3 minutes, footage cut to music), one run each. Video at Google’s documented rate for Gemini 3 (1 frame per second, 70 tokens per frame, 32 per second of sound), text with the o200k tokenizer, re-read text as cache at 1/10. The lower bound is calculated for a model that makes one call per step. With short videos, without caching, with selective viewing or with a ready transcript there may be no saving.",
       note: "A cloud model that you connect receives project texts, file names and, if it asks, single frames; before pictures or speech go out, the program asks you. With a local model everything stays on your computer.",
@@ -212,7 +214,7 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
     before: "before",
     after: "after",
     catchTitle: "What’s the catch? There isn’t one.",
-    catchText: "No subscription, no account, no watermark. All tools, and saving films up to 4K, are open from the start. If the program has helped you, support me: your support means a lot to me.",
+    catchText: "No subscription, no account, no watermark. All tools, and saving films up to {limit}, are open from the start. If the program has helped you, support me: your support means a lot to me.",
     needs: ["Windows 10 or 11", "16 GB of memory", "a processor with 4 cores:"],
     processors: ["Intel Core from about 2013 (4th generation or newer)", "AMD Ryzen, any"],
     needsMore: "What your computer needs",
@@ -269,7 +271,6 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
     donate: "Support with PayPal",
   },
   de: {
-    title: "Ich habe einen großen Videoeditor gebaut. Nutzen Sie ihn kostenlos.",
     lead: "Angefangen hat es mit Untertiteln. Dann kamen Übersetzung, 360° und Stabilisierung dazu, und aus dem persönlichen Werkzeug wurde mehr. Jetzt ist es für alle da, vom gewöhnlichen Laptop bis zur Workstation.",
     many: {
       title: "Viel gefilmt, aber keine Zeit zum Schneiden?",
@@ -277,7 +278,7 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
       steps: ["Modell verbinden", "Den Grundgedanken sagen", "Ansehen und korrigieren"],
       connects: "Läuft mit Modellen auf Ihrem Computer über LM Studio und mit Claude Desktop.",
       tokensTitle: "Bei langen Aufnahmen braucht es weniger Tokens",
-      tokens: "Ein Transkript müssen Sie nicht extra anfertigen: Die Sprache erkennt das Programm auf Ihrem Computer, das Modell liest Text und Zeitleiste und gibt die Befehle. In unserer Messung mit 30 und 60 Minuten Material brauchte das etwa 2- bis 9-mal weniger Tokens, als dem Modell einmal das ganze Video zu geben. Wie viel es bei Ihnen ist, hängt von Kontext, Aufgabe, Länge und Modell ab. Mit einem lokalen Modell zahlen Sie für Tokens nichts.",
+      tokens: "Ein Transkript müssen Sie nicht extra anfertigen: Die Sprache erkennt das Programm auf Ihrem Computer, das Modell liest Text und Zeitleiste und gibt die Befehle. In unserer Messung mit 30 und 60 Minuten Material brauchte das etwa 2- bis 9-mal weniger Tokens, als dem Modell einmal das ganze Video zu geben. Bei manchen Projekten und mit manchen Modellen kann es auch mehr sein, bei kurzen Videos weniger. Alles hängt vom konkreten Projekt ab. Mit einem lokalen Modell zahlen Sie für Tokens nichts.",
       howMeasured: "So haben wir gemessen",
       measured: "LinArt Cut 2.6.3, Dezember 2026, künstliche Aufnahmen von 30 und 60 Minuten, zwei Aufgaben (Vortrag auf 3 Minuten, Schnitt auf Musik), je ein Durchlauf. Video nach der Google-Dokumentation für Gemini 3 (1 Bild pro Sekunde, 70 Tokens pro Bild, 32 pro Sekunde Ton), Text mit dem Tokenizer o200k, erneut Gelesenes als Cache zu 1/10. Die untere Grenze ist für ein Modell berechnet, das pro Schritt nur einen Aufruf macht. Bei kurzen Videos, ohne Cache, bei auszugsweisem Ansehen oder mit fertigem Transkript kann die Ersparnis ausbleiben.",
       note: "Ein Cloud-Modell, das Sie verbinden, bekommt Projekttexte, Dateinamen und auf Anfrage einzelne Bilder; bevor Bilder oder Sprache hinausgehen, fragt das Programm Sie. Mit einem lokalen Modell bleibt alles auf Ihrem Computer.",
@@ -294,7 +295,7 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
     before: "vorher",
     after: "nachher",
     catchTitle: "Wo ist der Haken? Es gibt keinen.",
-    catchText: "Kein Abo, kein Konto, kein Wasserzeichen. Alle Werkzeuge und das Speichern bis 4K sind von Anfang an offen. Wenn Ihnen das Programm geholfen hat, unterstützen Sie mich: Ihre Unterstützung ist mir sehr wichtig.",
+    catchText: "Kein Abo, kein Konto, kein Wasserzeichen. Alle Werkzeuge und das Speichern bis {limit} sind von Anfang an offen. Wenn Ihnen das Programm geholfen hat, unterstützen Sie mich: Ihre Unterstützung ist mir sehr wichtig.",
     needs: ["Windows 10 oder 11", "16 GB Arbeitsspeicher", "Prozessor mit 4 Kernen:"],
     processors: ["Intel Core etwa ab 2013 (4. Generation oder neuer)", "AMD Ryzen, jeder"],
     needsMore: "Was Ihr Computer braucht",
@@ -351,7 +352,6 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
     donate: "Mit PayPal unterstützen",
   },
   ru: {
-    title: "Я сделал большой видеоредактор. Пользуйтесь бесплатно.",
     lead: "Начиналось с субтитров. Потом добавились перевод, 360° и стабилизация, и он вырос из личного инструмента. Теперь он для всех: от обычного ноутбука до рабочей станции.",
     many: {
       title: "Отсняли много, а монтировать некогда?",
@@ -359,7 +359,7 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
       steps: ["Подключить модель", "Сказать главную мысль", "Посмотреть и поправить"],
       connects: "Подключаются модели на вашем компьютере через LM Studio и Claude Desktop.",
       tokensTitle: "На длинных записях токенов уходит меньше",
-      tokens: "Расшифровку делать отдельно не нужно: речь распознаёт программа на вашем компьютере, а модель читает текст и таймлайн и отдаёт команды. В нашем замере на записях 30 и 60 минут ушло примерно в 2–9 раз меньше токенов, чем если один раз дать модели само видео целиком. Сколько выйдет у вас, зависит от контекста, задачи, длины и модели. С локальной моделью за токены платить не нужно.",
+      tokens: "Расшифровку делать отдельно не нужно: речь распознаёт программа на вашем компьютере, а модель читает текст и таймлайн и отдаёт команды. В нашем замере на записях 30 и 60 минут ушло примерно в 2–9 раз меньше токенов, чем если один раз дать модели само видео целиком. На некоторых проектах и с некоторыми моделями может быть и больше, на коротких роликах меньше. Всё зависит от конкретного проекта. С локальной моделью за токены платить не нужно.",
       howMeasured: "Как мы измеряли",
       measured: "LinArt Cut 2.6.3, декабрь 2026, искусственные записи 30 и 60 минут, две задачи (речь до 3 минут, нарезка под музыку), по одному прогону. Видео посчитано по документации Google для Gemini 3 (1 кадр в секунду, 70 токенов за кадр, 32 за секунду звука), текст — токенизатором o200k, повторно прочитанное — как кеш, 1/10. Нижняя граница — расчёт для модели, которая делает по одному вызову за ход. На коротких роликах, без кеша, при выборочном просмотре видео или с готовой расшифровкой экономии может не быть.",
       note: "Облачная модель, которую вы подключили, получает тексты проекта, названия файлов и по запросу отдельные кадры. Прежде чем отдать картинки или речь, программа спросит вас. С локальной моделью всё остаётся на компьютере.",
@@ -376,7 +376,7 @@ const STORY: Record<Language, Omit<Story, keyof LicenceWords[Language]>> = {
     before: "до",
     after: "после",
     catchTitle: "Где подвох? Его нет.",
-    catchText: "Без подписки, без регистрации, без водяного знака. Все инструменты и сохранение до 4K открыты сразу. Если программа вам помогла, поддержите меня: ваша поддержка для меня очень важна.",
+    catchText: "Без подписки, без регистрации, без водяного знака. Все инструменты и сохранение до {limit} открыты сразу. Если программа вам помогла, поддержите меня: ваша поддержка для меня очень важна.",
     needs: ["Windows 10 или 11", "16 ГБ памяти", "процессор с\u00a04\u00a0ядрами:"],
     processors: ["Intel Core примерно с 2013 года (4-е поколение и новее)", "AMD Ryzen, любой"],
     needsMore: "Что нужно компьютеру",
@@ -439,5 +439,14 @@ export function cutStory(language: Language): Story {
   const known = STORY[language] ? language : "en"
   const base = STORY[known]
   const words = LICENCE.words[known]
-  return { ...base, ...words, why: base.why.map((text) => text.replace("{code}", words.code)), facts: [...base.facts, words.lastFact] }
+  const big = EXPORT_WORDS[known]
+  return {
+    ...base,
+    ...words,
+    title: big.title,
+    bigExport: big.feature,
+    catchText: base.catchText.replace("{limit}", big.limit),
+    why: base.why.map((text) => text.replace("{code}", words.code)),
+    facts: [...base.facts, words.lastFact],
+  }
 }
