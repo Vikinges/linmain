@@ -11,8 +11,11 @@ import { CutDownloadButton } from "@/components/cut/cut-download-button"
 import { CutFilm } from "@/components/cut/cut-film"
 import { CutGallery } from "@/components/cut/cut-gallery"
 import { CutLockup } from "@/components/cut/cut-lockup"
+import { CutGift } from "@/components/cut/cut-release-sections"
 import { firstVersion } from "@/lib/cut-first-version"
 import { cutSoon } from "@/lib/cut-soon"
+import { releaseWords } from "@/lib/cut-release-words"
+import { setupWords } from "@/lib/cut-setup-words"
 import { LICENCE } from "@/lib/cut-licence"
 import { CHANNEL_URL, filmLink, REPO_URL, SUPPORT_URL } from "@/lib/cut-links"
 import { CUT_AGENT_LOOP, CUT_DETAILS, CUT_LINKS, CUT_OPENING, CUT_OTHER_WORK, cutStory } from "@/lib/cut-story"
@@ -153,6 +156,7 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
   const first = release ? firstVersion(language) : null
   /** Words while nothing can be downloaded. */
   const soon = release ? null : cutSoon(language)
+  const facts = release && !release.updatesItself ? [...t.facts.slice(0, -1), releaseWords(language).noUpdateFact] : t.facts
   const help = soon ? [...soon.help, ...t.help.slice(soon.help.length)] : t.help
   const Title = opening ? "h1" : "h2"
   const Sub = opening ? "h2" : "h3"
@@ -185,9 +189,13 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
   return (
     <div className="mx-auto max-w-6xl space-y-20 md:space-y-28">
       <div>
-        <div className="grid gap-x-12 gap-y-7 lg:grid-cols-[1.35fr_1fr] lg:items-end">
+        {release && <CutGift language={language} />}
+        <div className={`grid gap-x-12 gap-y-7 lg:grid-cols-[1.35fr_1fr] ${release ? "lg:items-start" : "lg:items-end"}`}>
           <div className="space-y-6">
-            <CutLockup className="h-auto w-56 md:w-72" />
+            <div className="flex items-center gap-4">
+              <CutLockup className="h-auto w-56 md:w-72" />
+              {release?.beta && <span className="rounded-full border border-[#d8b26a] px-3 py-1 text-sm font-semibold text-[#e7c88a]">{releaseWords(language).beta}</span>}
+            </div>
             <Title className="text-balance text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-5xl">{title || (soon ? soon.title : t.title)}</Title>
           </div>
           <div className="space-y-6">
@@ -341,10 +349,10 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
           <p className="text-pretty text-lg leading-relaxed text-gray-200">{t.catchText}</p>
         </div>
         <dl className="grid gap-x-8 gap-y-6 border-t border-white/10 pt-8 sm:grid-cols-2 lg:grid-cols-5">
-          {t.facts.map(([value, text], index) => (
+          {facts.map(([value, text], index) => (
             <div key={value} className={index ? "" : "sm:col-span-2 lg:col-span-1"}>
               <dt className={`flex items-end font-bold leading-tight tracking-tight text-[#e7c88a] lg:min-h-14 ${index ? "text-xl" : "text-5xl"}`}>{value}</dt>
-              <dd className="mt-1.5 text-gray-300">{soon && index === 1 ? soon.noAccount : text}</dd>
+              <dd className="mt-1.5 text-gray-300">{index !== 1 ? text : soon ? soon.noAccount : release?.installer ? setupWords(language).noAccount : text}</dd>
             </div>
           ))}
         </dl>
@@ -372,6 +380,10 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
           <div className="max-w-3xl space-y-3">
             <Sub className={heading}>{t.openTitle}</Sub>
             <p className="text-pretty text-lg leading-relaxed text-gray-300">{t.openLead}</p>
+            <Link href="/cut/licence" className={quiet}>
+              {releaseWords(language).licence}
+              <ArrowRight className="h-4 w-4 text-[#d8b26a]" aria-hidden />
+            </Link>
           </div>
           <div className="grid gap-5 lg:grid-cols-2">
             {([

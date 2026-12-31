@@ -24,7 +24,7 @@ async function serve(request: Request, { params }: { params: Promise<{ file: str
 
   if (file === "download") {
     const release = await readCutRelease()
-    return new Response(null, { status: 302, headers: { Location: release ? `/cut/${release.file}` : "/cut", "Cache-Control": "no-store" } })
+    return new Response(null, { status: 302, headers: { Location: release?.url ?? "/cut", "Cache-Control": "no-store" } })
   }
 
   if (!CUT_FILE_NAME.test(file)) return new Response("Not found", { status: 404 })

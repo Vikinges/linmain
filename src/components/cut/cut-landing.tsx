@@ -1,13 +1,16 @@
 "use client"
 
-import { Captions, Languages, Music, Palette, RefreshCw, Rotate3d, Scissors, ShieldCheck, Smartphone, Sparkles, Type, Waves } from "lucide-react"
+import Link from "next/link"
+import { Captions, Languages, Music, Palette, Rotate3d, Scissors, ShieldCheck, Smartphone, Sparkles, Type, Waves } from "lucide-react"
 import { CUT_FILMS } from "@/components/cut/cut-films"
-import { cutSteps } from "@/components/cut/cut-download-button"
 import { CutFilm } from "@/components/cut/cut-film"
+import { CutInstall } from "@/components/cut/cut-install"
+import { CutLimits, CutNewsList } from "@/components/cut/cut-release-sections"
 import { CutStory, FilmLink } from "@/components/cut/cut-story"
 import { EXPORT_WORDS } from "@/lib/cut-8k"
 import { LICENCE } from "@/lib/cut-licence"
 import { REPO_URL } from "@/lib/cut-links"
+import { releaseWords } from "@/lib/cut-release-words"
 import type { CutRelease } from "@/lib/cut"
 import type { Language } from "@/lib/i18n-config"
 
@@ -51,9 +54,7 @@ const T = {
     installTitle: "Install",
     licencesTitle: "Licences",
     sourceCode: "Source code",
-    licences: "LinArt Cut contains open-source components, among them FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper, Demucs and Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG and phonemizer (GPL-3.0). The full list is in the program under Help → About us. The French voice was made from the SIWIS recordings (University of Edinburgh, CC BY 4.0).",
-    whatsNew: "What’s new in",
-    checksum: "SHA-256 of the download, to compare before the first start",
+    licences: "LinArt Cut contains open-source components, among them FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper and Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG and phonemizer (GPL-3.0). The full list is in the program under Help → About us. The French voice was made from the SIWIS recordings (University of Edinburgh, CC BY 4.0).",
   },
   de: {
     filmsTitle: "So sieht es aus",
@@ -92,9 +93,7 @@ const T = {
     installTitle: "Installieren",
     licencesTitle: "Lizenzen",
     sourceCode: "Quellcode",
-    licences: "LinArt Cut enthält Open-Source-Komponenten, darunter FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper, Demucs und Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG und phonemizer (GPL-3.0). Die ganze Liste steht im Programm unter Hilfe → Über uns. Die französische Stimme entstand aus den SIWIS-Aufnahmen (University of Edinburgh, CC BY 4.0).",
-    whatsNew: "Neu in",
-    checksum: "SHA-256 des Downloads, zum Vergleichen vor dem ersten Start",
+    licences: "LinArt Cut enthält Open-Source-Komponenten, darunter FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper und Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG und phonemizer (GPL-3.0). Die ganze Liste steht im Programm unter Hilfe → Über uns. Die französische Stimme entstand aus den SIWIS-Aufnahmen (University of Edinburgh, CC BY 4.0).",
   },
   ru: {
     filmsTitle: "Как это выглядит",
@@ -133,9 +132,7 @@ const T = {
     installTitle: "Установка",
     licencesTitle: "Лицензии",
     sourceCode: "Исходный код",
-    licences: "В LinArt Cut есть открытые компоненты, среди них FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper, Demucs и Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG и phonemizer (GPL-3.0). Полный список в программе: Справка → О нас. Французский голос создан на записях SIWIS (University of Edinburgh, CC BY 4.0).",
-    whatsNew: "Что нового в",
-    checksum: "SHA-256 файла, чтобы сверить перед первым запуском",
+    licences: "В LinArt Cut есть открытые компоненты, среди них FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper и Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG и phonemizer (GPL-3.0). Полный список в программе: Справка → О нас. Французский голос создан на записях SIWIS (University of Edinburgh, CC BY 4.0).",
   },
 } as const
 
@@ -159,12 +156,15 @@ function Pairs({ rows }: { rows: readonly (readonly [string, string])[] }) {
 export function CutLanding({ language, release, films }: { language: Language; release: CutRelease | null; films: string[] }) {
   const t = T[language] ?? T.en
   const big = EXPORT_WORDS[language] ?? EXPORT_WORDS.en
-  const notes = release ? release.notes[language] || release.notes.en || "" : ""
+  const words = releaseWords(language)
+  const privacy = release && !release.updatesItself ? [words.noUpdatePrivacy, ...t.privacy.slice(1)] : t.privacy
   const shown = CUT_FILMS.filter((film) => films.includes(film.id))
 
   return (
     <div className="mx-auto max-w-6xl space-y-24 px-4">
       <CutStory language={language} release={release} opening />
+
+      {release && <CutNewsList language={language} />}
 
       {shown.length > 0 && (
         <section className="space-y-10">
@@ -234,43 +234,21 @@ export function CutLanding({ language, release, films }: { language: Language; r
           <H2>{t.privacyTitle}</H2>
         </div>
         <p className="max-w-3xl text-pretty leading-relaxed text-gray-300">{t.privacyLead}</p>
-        <Pairs rows={t.privacy} />
+        <Pairs rows={privacy} />
       </section>
 
-      {release && (
-        <section className="space-y-8">
-          <H2>{t.installTitle}</H2>
-          <ol className="grid gap-6 md:grid-cols-3">
-            {cutSteps(language).map(([title, text], index) => (
-              <li key={title} className="space-y-2 border-t-2 border-[#d8b26a] pt-4">
-                <p className="font-semibold text-white">
-                  {index + 1}. {title}
-                </p>
-                <p className="leading-relaxed text-gray-300">{text}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="space-y-4 rounded-xl border border-white/10 bg-gray-900/60 p-6">
-            {notes && (
-              <div className="space-y-2">
-                <p className="flex items-center gap-2 font-semibold text-white">
-                  <RefreshCw className="h-4 w-4 text-[#d8b26a]" aria-hidden />
-                  {t.whatsNew} {release.version}
-                </p>
-                <p className="whitespace-pre-line leading-relaxed text-gray-300">{notes}</p>
-              </div>
-            )}
-            <p className="text-sm text-gray-400">{t.checksum}</p>
-            <code className="block select-all break-all rounded-lg bg-black/40 px-3 py-2 font-mono text-xs text-gray-300">{release.sha256}</code>
-          </div>
-        </section>
-      )}
+      {release && <CutInstall release={release} language={language} title={t.installTitle} />}
+
+      {release && <CutLimits language={language} />}
 
       {release && (
         <section className="space-y-3">
           <h2 className="text-xl font-semibold text-white">{t.licencesTitle}</h2>
           <p className="max-w-4xl text-sm leading-relaxed text-gray-300">
-            {(LICENCE.words[language] ?? LICENCE.words.en).licence}
+            {(LICENCE.words[language] ?? LICENCE.words.en).licence}{" "}
+            <Link href="/cut/licence" className="font-semibold text-[#e7c88a] underline underline-offset-4 hover:text-white">
+              {words.licence}
+            </Link>
             {REPO_URL && LICENCE.showsSource && (
               <>
                 {" "}
@@ -281,6 +259,11 @@ export function CutLanding({ language, release, films }: { language: Language; r
             )}
           </p>
           <p className="max-w-4xl text-sm leading-relaxed text-gray-400">{t.licences}</p>
+          {release.sourceUrl && (
+            <a href={release.sourceUrl} rel="noopener noreferrer" className="inline-block text-sm font-semibold text-[#e7c88a] underline underline-offset-4 hover:text-white">
+              {words.source}
+            </a>
+          )}
         </section>
       )}
     </div>

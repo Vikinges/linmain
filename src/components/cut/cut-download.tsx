@@ -1,10 +1,13 @@
 "use client"
 
+import Link from "next/link"
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import type { MouseEvent } from "react"
 import { Download, Heart, X } from "lucide-react"
 import { firstVersion } from "@/lib/cut-first-version"
 import { SUPPORT_URL } from "@/lib/cut-links"
+import { releaseWords } from "@/lib/cut-release-words"
+import { setupWords } from "@/lib/cut-setup-words"
 import type { CutRelease } from "@/lib/cut"
 import type { Language } from "@/lib/i18n-config"
 
@@ -14,7 +17,6 @@ const SEEN = "linart-cut-downloaded"
 
 const T = {
   en: {
-    button: "Download free",
     support: "Support Vladimir",
     title: "LinArt Cut is free. If you like, help us to keep it that way.",
     amounts: ["5 €", "10 €", "25 €", "Any amount"],
@@ -31,7 +33,6 @@ const T = {
     closeDone: "Close",
   },
   de: {
-    button: "Kostenlos herunterladen",
     support: "Vladimir unterstützen",
     title: "LinArt Cut ist kostenlos. Wenn Sie möchten, helfen Sie uns, dass es so bleibt.",
     amounts: ["5 €", "10 €", "25 €", "Beliebiger Betrag"],
@@ -48,7 +49,6 @@ const T = {
     closeDone: "Schließen",
   },
   ru: {
-    button: "Скачать бесплатно",
     support: "Поддержать Владимира",
     title: "LinArt Cut бесплатный. Если хотите, помогите нам сохранить его таким.",
     amounts: ["5 €", "10 €", "25 €", "Любая сумма"],
@@ -67,22 +67,23 @@ const T = {
 } as const
 
 type Phase = "closed" | "waiting" | "running"
-type Props = { release: CutRelease; language: Language; meta: string; steps: readonly (readonly [string, string])[]; align?: "center" | "start" }
+type Props = { release: CutRelease; language: Language; meta: string; steps: readonly (readonly [string, string])[]; align?: "center" | "start"; archive?: string | null }
 
 /**
  * The download button of /cut. The first click opens the offer to support the project, and the download starts by itself after a short countdown;
  * "Download now" is there from the first moment. Without JavaScript the button is the plain link /cut/download, which never shows the offer.
  */
-export function CutDownload({ release, language, meta, steps, align = "center" }: Props) {
+export function CutDownload({ release, language, meta, steps, align = "center", archive }: Props) {
   const t = T[language] ?? T.en
   const first = firstVersion(language)
+  const words = releaseWords(language)
   const [phase, setPhase] = useState<Phase>("closed")
   const [left, setLeft] = useState(SECONDS)
   const started = useRef(false)
   const button = useRef<HTMLAnchorElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const title = useId()
-  const file = `/cut/${release.file}`
+  const file = release.url
 
   /** Starts the download exactly once per opened panel. The answer is an attachment, so the page stays. */
   const start = useCallback(() => {
@@ -150,13 +151,24 @@ export function CutDownload({ release, language, meta, steps, align = "center" }
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a ref={button} href="/cut/download" onClick={open} data-testid="cut-download" className="inline-flex items-center gap-3 rounded-xl bg-[#d8b26a] px-7 py-4 text-lg font-semibold text-[#1a1409] transition hover:bg-[#e7c88a]">
           <Download className="h-5 w-5" aria-hidden />
-          {t.button}
+          {setupWords(language).button}
         </a>
         <CutSupportButton label={t.support} />
       </div>
       <span className="text-sm text-gray-400">
-        {first && <span className="text-[#e7c88a]">{first.mark} · </span>}
+        {first && <span className="text-[#e7c88a]">{release.beta ? `${words.beta} · ` : ""}{first.mark} · </span>}
         {meta}
+      </span>
+      <span className={`flex flex-col gap-1.5 text-sm text-gray-400 ${align === "start" ? "items-start" : "items-center text-center"}`}>
+        {release.archive && (
+          <a href={release.archive.url} data-testid="cut-archive" className="text-gray-300 underline decoration-white/30 underline-offset-4 hover:text-white">
+            {setupWords(language).archive} (zip, {archive})
+          </a>
+        )}
+        <Link href="/cut#install" className="font-semibold text-gray-100 underline decoration-[#d8b26a] underline-offset-4 hover:text-[#e7c88a]">
+          {words.howTo}
+        </Link>
+        {/^https:\/\/github\.com\//.test(release.url) && <span>{words.github}</span>}
       </span>
 
       {/* read out once when it changes, not every second */}
@@ -190,7 +202,7 @@ export function CutDownload({ release, language, meta, steps, align = "center" }
               <div className="space-y-3">
                 <p className="font-semibold text-white">{t.next}</p>
                 <ol className="space-y-3">
-                  {steps.slice(0, 2).map(([name, text], index) => (
+                  {(release.installer ? steps.slice(1) : steps.slice(0, 2)).map(([name, text], index) => (
                     <li key={name} className="leading-relaxed text-gray-300">
                       <span className="font-semibold text-white">
                         {index + 1}. {name}.

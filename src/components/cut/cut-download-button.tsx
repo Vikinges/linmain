@@ -5,6 +5,7 @@ import { CutDownload, CutSupportButton, cutSupportLabel } from "@/components/cut
 import type { CutRelease } from "@/lib/cut"
 import { CHANNEL_URL } from "@/lib/cut-links"
 import { cutSoon } from "@/lib/cut-soon"
+import { setupWords } from "@/lib/cut-setup-words"
 import type { Language } from "@/lib/i18n-config"
 
 const T = {
@@ -46,13 +47,16 @@ const formatDate = (iso: string, language: Language) => {
   return Number.isNaN(date.getTime()) ? "" : new Intl.DateTimeFormat(LOCALES[language], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(date)
 }
 
-/** "Install" in three steps, shown on /cut and after the start of a download. */
-export const cutSteps = (language: Language) => (T[language] ?? T.en).steps
+/** The steps shown after the start of a download. */
+export const cutSteps = (language: Language, { updatesItself, installer }: Pick<CutRelease, "updatesItself" | "installer">): readonly (readonly [string, string])[] => {
+  const words = setupWords(language)
+  return updatesItself ? (T[language] ?? T.en).steps : installer ? words.setupSteps : words.zipSteps
+}
 
 /** The download of the current version, or one honest line and the channel while none is published. Used on /cut and in the story on the home page. */
 export function CutDownloadButton({ release, language, align = "center" }: { release: CutRelease | null; language: Language; align?: "center" | "start" }) {
   const t = T[language] ?? T.en
-  if (release) return <CutDownload release={release} language={language} align={align} meta={t.meta(release.version, formatSize(release.size, language), formatDate(release.published, language))} steps={t.steps} />
+  if (release) return <CutDownload release={release} language={language} align={align} meta={t.meta(release.version, formatSize(release.size, language), formatDate(release.published, language))} steps={cutSteps(language, release)} archive={release.archive && formatSize(release.archive.size, language)} />
   const soon = cutSoon(language)
   return (
     <div className={`flex flex-col gap-5 ${align === "start" ? "items-start" : "items-center"}`} data-testid="cut-soon">

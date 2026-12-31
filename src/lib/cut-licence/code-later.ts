@@ -9,11 +9,11 @@ export const LICENCE: LicenceMode = {
     en: {
       badge: "Free · Windows 10 / 11",
       openTitle: "What you may do and what you may not",
-      openLead: "In short, in everyday words. We will publish the full terms together with the first version.",
+      openLead: "In short, in everyday words. What counts is the full licence.",
       userTitle: "You may",
       user: [
         ["Use it free of charge", "Also for videos you earn money with. Your films are yours."],
-        ["Pass the program on", "Unchanged, just as you downloaded it."],
+        ["Pass the program on", "Free of charge, complete and unchanged, just as you downloaded it."],
       ],
       devTitle: "You may not",
       dev: [
@@ -24,16 +24,16 @@ export const LICENCE: LicenceMode = {
       endTitle: "Download it, try it, tell me what’s missing.",
       lastFact: ["Updates on your click", "a new version is installed when you decide"],
       code: "",
-      licence: "We will publish the licence terms together with the first version. Films you make with LinArt Cut are yours.",
+      licence: "The full licence is on this site and in the program folder. Films you make with LinArt Cut are yours.",
     },
     de: {
       badge: "Kostenlos · Windows 10 / 11",
       openTitle: "Was erlaubt ist und was nicht",
-      openLead: "Kurz und in einfachen Worten. Die vollständigen Bedingungen veröffentlichen wir zusammen mit der ersten Version.",
+      openLead: "Kurz und in einfachen Worten. Es gilt die vollständige Lizenz.",
       userTitle: "Erlaubt",
       user: [
         ["Kostenlos nutzen", "Auch für Videos, mit denen Sie Geld verdienen. Ihre Filme gehören Ihnen."],
-        ["Das Programm weitergeben", "Unverändert, so wie Sie es heruntergeladen haben."],
+        ["Das Programm weitergeben", "Kostenlos, vollständig und unverändert, so wie Sie es heruntergeladen haben."],
       ],
       devTitle: "Nicht erlaubt",
       dev: [
@@ -44,16 +44,16 @@ export const LICENCE: LicenceMode = {
       endTitle: "Herunterladen, ausprobieren, schreiben, was fehlt.",
       lastFact: ["Updates auf Ihren Klick", "eine neue Version kommt, wenn Sie es möchten"],
       code: "",
-      licence: "Die Lizenzbedingungen veröffentlichen wir zusammen mit der ersten Version. Filme, die Sie mit LinArt Cut machen, gehören Ihnen.",
+      licence: "Die vollständige Lizenz steht auf dieser Website und liegt im Programmordner. Filme, die Sie mit LinArt Cut machen, gehören Ihnen.",
     },
     ru: {
       badge: "Бесплатно · Windows 10 / 11",
       openTitle: "Что можно и что нельзя",
-      openLead: "Коротко, обычными словами. Полные условия опубликуем вместе с первой версией.",
+      openLead: "Коротко, обычными словами. Действует полный текст лицензии.",
       userTitle: "Можно",
       user: [
         ["Пользоваться бесплатно", "В том числе для видео, на которых вы зарабатываете. Ваши фильмы принадлежат вам."],
-        ["Передавать программу дальше", "Без изменений, такой, какой вы её скачали."],
+        ["Передавать программу дальше", "Бесплатно, целиком и без изменений, такой, какой вы её скачали."],
       ],
       devTitle: "Нельзя",
       dev: [
@@ -64,7 +64,7 @@ export const LICENCE: LicenceMode = {
       endTitle: "Скачивайте, пробуйте, пишите, чего не хватает.",
       lastFact: ["Обновления по вашей кнопке", "новая версия ставится, когда решите вы"],
       code: "",
-      licence: "Условия лицензии опубликуем вместе с первой версией. Фильмы, которые вы делаете в LinArt Cut, принадлежат вам.",
+      licence: "Полный текст лицензии есть на этом сайте и в папке программы. Фильмы, которые вы делаете в LinArt Cut, принадлежат вам.",
     },
   },
 }

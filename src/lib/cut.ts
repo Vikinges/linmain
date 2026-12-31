@@ -1,6 +1,7 @@
 import { createPublicKey, verify } from "crypto"
 import { readFile, stat } from "fs/promises"
 import { join } from "path"
+import { staticCutRelease } from "@/lib/cut-release"
 
 /**
  * LinArt Cut (free Windows video editor) is released into CUT_DIR, a volume next to the app (/opt/linart/cut on the VPS):
@@ -34,6 +35,9 @@ const DOWNLOAD_BASES = [process.env.CUT_DOWNLOAD_BASE, process.env.CUT_DOWNLOAD_
 /** Names the /cut/<file> route may serve: no sub-folders, no half uploaded files (*.up). */
 export const CUT_FILE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,120}\.(?:json|zip|gz|exe)$/
 
+/** One file people can load. url: a whole https address, or /cut/<file> on this site. */
+export type CutFile = { file: string; url: string; size: number; sha256: string }
+
 export type CutRelease = {
   version: string
   published: string
@@ -42,6 +46,17 @@ export type CutRelease = {
   size: number
   sha256: string
   notes: Record<string, string>
+  /** Where the button leads: a whole https address, or /cut/<file> on this site. */
+  url: string
+  beta: boolean
+  /** Archive with the source code of FFmpeg and its GPL parts; "" = none. */
+  sourceUrl: string
+  /** false: the program does not look for updates, the pages must not promise it. */
+  updatesItself: boolean
+  /** true: file, url, size and sha256 are those of the installer; false: of the zip. */
+  installer: boolean
+  /** The zip beside the installer. */
+  archive: CutFile | null
 }
 
 let cache: { at: number; release: CutRelease | null } | null = null
@@ -50,8 +65,22 @@ const CACHE_MS = 60 * 1000
 /** The current release, only with a valid signature and when its file is really there. null = nothing to download. */
 export async function readCutRelease(): Promise<CutRelease | null> {
   if (cache && Date.now() - cache.at < CACHE_MS) return cache.release
-  const release = await loadRelease()
+  const release = (await loadRelease()) ?? (await fixedRelease())
   cache = { at: Date.now(), release }
+  return release
+}
+
+/** The release written down in cut-release.ts. A file that should lie on this server must really be there, whole. */
+async function fixedRelease(): Promise<CutRelease | null> {
+  const release = staticCutRelease()
+  if (!release) return null
+  for (const f of [release, release.archive]) {
+    if (!f?.url.startsWith("/cut/")) continue
+    const size = await stat(join(CUT_DIR, f.url.slice(5))).then((info) => info.size, () => -1)
+    if (size === f.size) continue
+    console.error(`cut: ${f.file} is not in the cut folder with the size written in cut-release.ts`)
+    return f === release ? null : { ...release, archive: null }
+  }
   return release
 }
 
@@ -78,7 +107,7 @@ async function loadRelease(): Promise<CutRelease | null> {
       console.error("cut: the program file has another size than announced")
       return null
     }
-    return { version: m.version, published: m.published || "", file: m.url, size: m.size, sha256: m.sha256, notes: m.notes || {} }
+    return { version: m.version, published: m.published || "", file: m.url, size: m.size, sha256: m.sha256, notes: m.notes || {}, url: `/cut/${m.url}`, beta: false, sourceUrl: "", updatesItself: true, installer: false, archive: null }
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") console.error("cut: cannot read update.json", error)
     return null
