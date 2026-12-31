@@ -12,6 +12,7 @@ import { CutFilm } from "@/components/cut/cut-film"
 import { CutGallery } from "@/components/cut/cut-gallery"
 import { CutLockup } from "@/components/cut/cut-lockup"
 import { firstVersion } from "@/lib/cut-first-version"
+import { cutSoon } from "@/lib/cut-soon"
 import { LICENCE } from "@/lib/cut-licence"
 import { CHANNEL_URL, filmLink, REPO_URL, SUPPORT_URL } from "@/lib/cut-links"
 import { CUT_AGENT_LOOP, CUT_DETAILS, CUT_LINKS, CUT_OPENING, CUT_OTHER_WORK, cutStory } from "@/lib/cut-story"
@@ -149,12 +150,22 @@ type Props = {
 /** Why LinArt Cut is free, told by the one who made it. */
 export function CutStory({ language, release, title, lead, whyHtml, opening = false }: Props) {
   const t = cutStory(language)
-  const first = firstVersion(language)
+  const first = release ? firstVersion(language) : null
+  /** Words while nothing can be downloaded. */
+  const soon = release ? null : cutSoon(language)
+  const help = soon ? [...soon.help, ...t.help.slice(soon.help.length)] : t.help
   const Title = opening ? "h1" : "h2"
   const Sub = opening ? "h2" : "h3"
   const Item = opening ? "h3" : "h4"
   const helpActions = [
-    opening ? null : (
+    opening ? (
+      soon && (
+        <a key="channel" href={CHANNEL_URL} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className={quiet}>
+          <Youtube className="h-4 w-4 text-[#d8b26a]" aria-hidden />
+          {t.channel}
+        </a>
+      )
+    ) : (
       <Link key="page" href="/cut" className={quiet}>
         {t.toPage}
         <ArrowRight className="h-4 w-4 text-[#d8b26a]" aria-hidden />
@@ -177,11 +188,11 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
         <div className="grid gap-x-12 gap-y-7 lg:grid-cols-[1.35fr_1fr] lg:items-end">
           <div className="space-y-6">
             <CutLockup className="h-auto w-56 md:w-72" />
-            <Title className="text-balance text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-5xl">{title || t.title}</Title>
+            <Title className="text-balance text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-5xl">{title || (soon ? soon.title : t.title)}</Title>
           </div>
           <div className="space-y-6">
             <p className="text-sm font-medium text-[#e7c88a]">{t.badge}</p>
-            <p className="text-pretty text-lg leading-relaxed text-gray-300">{lead || t.lead}</p>
+            <p className="text-pretty text-lg leading-relaxed text-gray-300">{lead || (soon ? soon.lead : t.lead)}</p>
             <CutDownloadButton release={release} language={language} align="start" />
             <FilmLink id="minute" language={language} label={t.watchMinute} className="text-base" />
             <div className="space-y-1.5 text-sm leading-relaxed text-gray-300">
@@ -333,7 +344,7 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
           {t.facts.map(([value, text], index) => (
             <div key={value} className={index ? "" : "sm:col-span-2 lg:col-span-1"}>
               <dt className={`flex items-end font-bold leading-tight tracking-tight text-[#e7c88a] lg:min-h-14 ${index ? "text-xl" : "text-5xl"}`}>{value}</dt>
-              <dd className="mt-1.5 text-gray-300">{text}</dd>
+              <dd className="mt-1.5 text-gray-300">{soon && index === 1 ? soon.noAccount : text}</dd>
             </div>
           ))}
         </dl>
@@ -355,49 +366,52 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
         <CutGallery language={language} />
       </div>
 
-      <div className="space-y-8">
-        <div className="max-w-3xl space-y-3">
-          <Sub className={heading}>{t.openTitle}</Sub>
-          <p className="text-pretty text-lg leading-relaxed text-gray-300">{t.openLead}</p>
-        </div>
-        <div className="grid gap-5 lg:grid-cols-2">
-          {([
-            [t.userTitle, t.user, LICENCE.rules ? Check : UserRound],
-            [t.devTitle, t.dev, LICENCE.rules ? X : Code2],
-          ] as const).map(([name, rows, Icon]) => (
-            <div key={name} className={`flex flex-col p-6 md:p-8 ${frame}`}>
-              <Item className="flex items-center gap-3 text-xl font-semibold text-white">
-                <Icon className="h-6 w-6 shrink-0 text-[#d8b26a]" aria-hidden />
-                {name}
-              </Item>
-              <dl className="mt-3 grid flex-1 auto-rows-fr divide-y divide-white/10">
-                {rows.map(([label, text]) => (
-                  <div key={label} className="flex flex-col justify-center py-4">
-                    <dt className="font-semibold text-white">{label}</dt>
-                    <dd className="mt-0.5 text-pretty leading-relaxed text-gray-300">{text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ))}
-          {LICENCE.showsSource && (
-            <div className="flex flex-col gap-4 rounded-xl border border-[#d8b26a]/40 bg-[#d8b26a]/[0.07] p-6 md:p-8 lg:col-span-2 lg:flex-row lg:items-center lg:justify-between">
-              <div className="space-y-2">
-                <p className="text-pretty text-lg text-white">{t.naming}</p>
-                {LICENCE.namingLine && (
-                  <p lang="en" className="font-mono text-sm leading-relaxed text-[#e7c88a] md:text-base">
-                    {LICENCE.namingLine}
-                  </p>
-                )}
+      {/* what is allowed: together with the program and its licence */}
+      {release && (
+        <div className="space-y-8">
+          <div className="max-w-3xl space-y-3">
+            <Sub className={heading}>{t.openTitle}</Sub>
+            <p className="text-pretty text-lg leading-relaxed text-gray-300">{t.openLead}</p>
+          </div>
+          <div className="grid gap-5 lg:grid-cols-2">
+            {([
+              [t.userTitle, t.user, LICENCE.rules ? Check : UserRound],
+              [t.devTitle, t.dev, LICENCE.rules ? X : Code2],
+            ] as const).map(([name, rows, Icon]) => (
+              <div key={name} className={`flex flex-col p-6 md:p-8 ${frame}`}>
+                <Item className="flex items-center gap-3 text-xl font-semibold text-white">
+                  <Icon className="h-6 w-6 shrink-0 text-[#d8b26a]" aria-hidden />
+                  {name}
+                </Item>
+                <dl className="mt-3 grid flex-1 auto-rows-fr divide-y divide-white/10">
+                  {rows.map(([label, text]) => (
+                    <div key={label} className="flex flex-col justify-center py-4">
+                      <dt className="font-semibold text-white">{label}</dt>
+                      <dd className="mt-0.5 text-pretty leading-relaxed text-gray-300">{text}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-              <div className="shrink-0">
-                <SourceButton language={language} />
+            ))}
+            {LICENCE.showsSource && (
+              <div className="flex flex-col gap-4 rounded-xl border border-[#d8b26a]/40 bg-[#d8b26a]/[0.07] p-6 md:p-8 lg:col-span-2 lg:flex-row lg:items-center lg:justify-between">
+                <div className="space-y-2">
+                  <p className="text-pretty text-lg text-white">{t.naming}</p>
+                  {LICENCE.namingLine && (
+                    <p lang="en" className="font-mono text-sm leading-relaxed text-[#e7c88a] md:text-base">
+                      {LICENCE.namingLine}
+                    </p>
+                  )}
+                </div>
+                <div className="shrink-0">
+                  <SourceButton language={language} />
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
+          {!LICENCE.showsSource && <p className="-mt-3 text-sm text-gray-400">{t.naming}</p>}
         </div>
-        {!LICENCE.showsSource && <p className="-mt-3 text-sm text-gray-400">{t.naming}</p>}
-      </div>
+      )}
 
       {first && (
         <section className="grid gap-x-16 gap-y-6 border-l-2 border-[#d8b26a] pl-5 md:pl-8 lg:grid-cols-[1fr_1.35fr]">
@@ -439,8 +453,8 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
           <p className="text-lg text-gray-300">{t.helpLead}</p>
         </div>
         <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {t.help.map(([name, text], index) => {
-            const Icon = HELP_ICONS[index]
+          {help.map(([name, text], index) => {
+            const Icon = soon && index === 1 ? Mail : HELP_ICONS[index]
             return (
               <li key={name} className="flex flex-col gap-4 border-t border-white/15 pt-5">
                 <div className="flex-1 space-y-2">
@@ -448,7 +462,7 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
                   <Item className="text-lg font-semibold text-white">{name}</Item>
                   <p className="text-pretty leading-relaxed text-gray-300">{text}</p>
                 </div>
-                {index === t.help.length - 1 && <p className="font-medium text-[#e7c88a]">{t.thanks}</p>}
+                {index === help.length - 1 && <p className="font-medium text-[#e7c88a]">{t.thanks}</p>}
                 {helpActions[index] && <div>{helpActions[index]}</div>}
               </li>
             )
@@ -461,7 +475,7 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
           <PeakLine />
           <div className="grid gap-6 rounded-b-xl border-x border-b border-white/10 bg-[#171614] p-6 md:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="space-y-3">
-              <Sub className={heading}>{t.endTitle}</Sub>
+              <Sub className={heading}>{soon ? soon.endTitle : t.endTitle}</Sub>
               <p className="text-lg text-[#e7c88a]">{t.thanks}</p>
             </div>
             <CutDownloadButton release={release} language={language} align="start" />

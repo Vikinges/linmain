@@ -237,19 +237,19 @@ export function CutLanding({ language, release, films }: { language: Language; r
         <Pairs rows={t.privacy} />
       </section>
 
-      <section className="space-y-8">
-        <H2>{t.installTitle}</H2>
-        <ol className="grid gap-6 md:grid-cols-3">
-          {cutSteps(language).map(([title, text], index) => (
-            <li key={title} className="space-y-2 border-t-2 border-[#d8b26a] pt-4">
-              <p className="font-semibold text-white">
-                {index + 1}. {title}
-              </p>
-              <p className="leading-relaxed text-gray-300">{text}</p>
-            </li>
-          ))}
-        </ol>
-        {release && (
+      {release && (
+        <section className="space-y-8">
+          <H2>{t.installTitle}</H2>
+          <ol className="grid gap-6 md:grid-cols-3">
+            {cutSteps(language).map(([title, text], index) => (
+              <li key={title} className="space-y-2 border-t-2 border-[#d8b26a] pt-4">
+                <p className="font-semibold text-white">
+                  {index + 1}. {title}
+                </p>
+                <p className="leading-relaxed text-gray-300">{text}</p>
+              </li>
+            ))}
+          </ol>
           <div className="space-y-4 rounded-xl border border-white/10 bg-gray-900/60 p-6">
             {notes && (
               <div className="space-y-2">
@@ -263,24 +263,26 @@ export function CutLanding({ language, release, films }: { language: Language; r
             <p className="text-sm text-gray-400">{t.checksum}</p>
             <code className="block select-all break-all rounded-lg bg-black/40 px-3 py-2 font-mono text-xs text-gray-300">{release.sha256}</code>
           </div>
-        )}
-      </section>
+        </section>
+      )}
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold text-white">{t.licencesTitle}</h2>
-        <p className="max-w-4xl text-sm leading-relaxed text-gray-300">
-          {(LICENCE.words[language] ?? LICENCE.words.en).licence}
-          {REPO_URL && LICENCE.showsSource && (
-            <>
-              {" "}
-              <a href={REPO_URL} className="font-semibold text-[#e7c88a] underline underline-offset-4 hover:text-white">
-                {t.sourceCode}
-              </a>
-            </>
-          )}
-        </p>
-        <p className="max-w-4xl text-sm leading-relaxed text-gray-400">{t.licences}</p>
-      </section>
+      {release && (
+        <section className="space-y-3">
+          <h2 className="text-xl font-semibold text-white">{t.licencesTitle}</h2>
+          <p className="max-w-4xl text-sm leading-relaxed text-gray-300">
+            {(LICENCE.words[language] ?? LICENCE.words.en).licence}
+            {REPO_URL && LICENCE.showsSource && (
+              <>
+                {" "}
+                <a href={REPO_URL} className="font-semibold text-[#e7c88a] underline underline-offset-4 hover:text-white">
+                  {t.sourceCode}
+                </a>
+              </>
+            )}
+          </p>
+          <p className="max-w-4xl text-sm leading-relaxed text-gray-400">{t.licences}</p>
+        </section>
+      )}
     </div>
   )
 }
