@@ -4,6 +4,7 @@ import { join } from "path"
 import { CutPageClient } from "@/components/cut/cut-page-client"
 import { CUT_FILMS } from "@/components/cut/cut-films"
 import { EXPORT_WORDS } from "@/lib/cut-8k"
+import { cutSoon } from "@/lib/cut-soon"
 import { readCutRelease, type CutRelease } from "@/lib/cut"
 import { readSiteConfig } from "@/lib/editor/site-config"
 import type { Language } from "@/lib/i18n-config"
@@ -48,8 +49,13 @@ async function chosen(searchParams: Props["searchParams"]): Promise<Language> {
   return lang === "de" || lang === "ru" ? lang : "en"
 }
 
+/** Says "coming soon" first while nothing can be downloaded. */
+const descriptionOf = (language: Language, release: CutRelease | null) => (release ? "" : `${cutSoon(language).search} `) + META[language].description
+
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const m = META[await chosen(searchParams)]
+  const language = await chosen(searchParams)
+  const release = await readCutRelease()
+  const m = { ...META[language], description: descriptionOf(language, release) }
   return {
     title: m.title,
     description: m.description,
@@ -77,16 +83,15 @@ function structuredData(language: Language, release: CutRelease | null) {
     "@type": "SoftwareApplication",
     name: "LinArt Cut",
     url: SITE + m.path,
-    description: m.description,
+    description: descriptionOf(language, release),
     image: SITE + PICTURE.url,
     applicationCategory: "MultimediaApplication",
     operatingSystem: "Windows 10, Windows 11",
     inLanguage: ["en", "de", "ru"],
-    isAccessibleForFree: true,
-    offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
     author: maker,
     publisher: maker,
-    ...(release && { softwareVersion: release.version, datePublished: release.published, downloadUrl: `${SITE}/cut/download` }),
+    // an offer only when there is something to download
+    ...(release && { isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, softwareVersion: release.version, datePublished: release.published, downloadUrl: `${SITE}/cut/download` }),
   }
 }
 

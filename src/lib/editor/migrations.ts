@@ -349,12 +349,12 @@ export const SHOWCASE_COPY = {
     frame: "LinArt Cut · Windows 10 / 11",
     steps: [
       {
-        title: L("Unpack one file", "Eine Datei entpacken", "Распакуйте один файл"),
-        text: L("Into a folder of your own, no admin rights.", "In einen eigenen Ordner, ohne Adminrechte.", "В свою папку, без прав администратора."),
-      },
-      {
         title: L("Drag your videos in", "Videos hineinziehen", "Перетащите видео"),
         text: L("Your original files are not changed.", "Ihre Originaldateien bleiben unverändert.", "Исходные файлы не меняются."),
+      },
+      {
+        title: L("Cut and correct", "Schneiden und verbessern", "Смонтируйте"),
+        text: L("With the mouse; the question mark explains the buttons.", "Mit der Maus; das Fragezeichen erklärt die Knöpfe.", "Мышью; кнопки объясняет вопросительный знак."),
       },
       {
         title: L("Save the film", "Film speichern", "Сохраните фильм"),
