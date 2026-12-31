@@ -159,6 +159,12 @@ export function CutDownload({ release, language, meta, steps, align = "center", 
         {first && <span className="text-[#e7c88a]">{release.beta ? `${words.beta} · ` : ""}{first.mark} · </span>}
         {meta}
       </span>
+      <p data-testid="cut-as-is" className={`max-w-xl text-pretty text-sm leading-relaxed text-gray-200 ${align === "start" ? "border-l-2 border-[#d8b26a] pl-3" : "text-center"}`}>
+        {words.asIs}{" "}
+        <Link href="/cut/licence" className="font-semibold text-[#e7c88a] underline underline-offset-4 hover:text-white">
+          {words.licenceWord}
+        </Link>
+      </p>
       <span className={`flex flex-col gap-1.5 text-sm text-gray-400 ${align === "start" ? "items-start" : "items-center text-center"}`}>
         {release.archive && (
           <a href={release.archive.url} data-testid="cut-archive" className="text-gray-300 underline decoration-white/30 underline-offset-4 hover:text-white">

@@ -16,5 +16,9 @@ export default async function HomePage() {
 
   const cutRelease = blocks.some((block) => block.type === "cutStory") ? await readCutRelease() : null
 
-  return <PublicPage blocks={blocks} globalContent={content} theme={theme} styles={styles} cutRelease={cutRelease} />
+  // While LinArt Cut can be downloaded it stands first, wherever the editor has it. Everything else keeps its order, the stored page is not changed.
+  const isCut = (block: PageBlock) => block.type === "cutStory"
+  const shown = cutRelease ? [...blocks.filter(isCut), ...blocks.filter((block) => !isCut(block))] : blocks
+
+  return <PublicPage blocks={shown} globalContent={content} theme={theme} styles={styles} cutRelease={cutRelease} />
 }

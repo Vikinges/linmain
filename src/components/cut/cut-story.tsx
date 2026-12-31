@@ -11,6 +11,7 @@ import { CutDownloadButton } from "@/components/cut/cut-download-button"
 import { CutFilm } from "@/components/cut/cut-film"
 import { CutGallery } from "@/components/cut/cut-gallery"
 import { CutLockup } from "@/components/cut/cut-lockup"
+import { CutOwnerVideo } from "@/components/cut/cut-owner-video"
 import { CutGift } from "@/components/cut/cut-release-sections"
 import { firstVersion } from "@/lib/cut-first-version"
 import { cutSoon } from "@/lib/cut-soon"
@@ -190,17 +191,17 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
     <div className="mx-auto max-w-6xl space-y-20 md:space-y-28">
       <div>
         {release && <CutGift language={language} />}
-        <div className={`grid gap-x-12 gap-y-7 lg:grid-cols-[1.35fr_1fr] ${release ? "lg:items-start" : "lg:items-end"}`}>
+        <div className="grid gap-x-12 gap-y-7 lg:grid-cols-[1.35fr_1fr] lg:items-start">
           <div className="space-y-6">
             <div className="flex items-center gap-4">
               <CutLockup className="h-auto w-56 md:w-72" />
               {release?.beta && <span className="rounded-full border border-[#d8b26a] px-3 py-1 text-sm font-semibold text-[#e7c88a]">{releaseWords(language).beta}</span>}
             </div>
             <Title className="text-balance text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-5xl">{title || (soon ? soon.title : t.title)}</Title>
-          </div>
-          <div className="space-y-6">
             <p className="text-sm font-medium text-[#e7c88a]">{t.badge}</p>
             <p className="text-pretty text-lg leading-relaxed text-gray-300">{lead || (soon ? soon.lead : t.lead)}</p>
+          </div>
+          <div className="space-y-6">
             <CutDownloadButton release={release} language={language} align="start" />
             <FilmLink id="minute" language={language} label={t.watchMinute} className="text-base" />
             <div className="space-y-1.5 text-sm leading-relaxed text-gray-300">
@@ -226,6 +227,8 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
           <Image src={CUT_OPENING.src} alt={CUT_OPENING.alt[language]} width={CUT_OPENING.width} height={CUT_OPENING.height} sizes="(min-width: 1152px) 1120px, 100vw" priority={opening} className="h-auto w-full" />
         </div>
       </div>
+
+      <CutOwnerVideo language={language} />
 
       <section className="space-y-8">
         <div className="grid gap-6 lg:grid-cols-[1fr_1.35fr] lg:gap-16">

@@ -8,9 +8,13 @@ type Pair = readonly [title: string, text: string]
 
 type Words = {
   beta: string
+  giftMark: string
   /** Vladimir's own words of 31 December 2026: do not change. */
   gift: string
   giftLink: string
+  /** Right under the download buttons and at the end of the post. Says the same as point 7 of the licence: no full exclusion of liability. */
+  asIs: string
+  licenceWord: string
   howTo: string
   github: string
   newsTitle: string
@@ -45,7 +49,10 @@ type Words = {
 const WORDS: Record<Language, Words> = {
   en: {
     beta: "Beta",
+    giftMark: "A gift from LinArt Labs for New Year 2027",
     gift: "A New Year’s gift from me to everyone: LinArt Cut. Use it free of charge, at home and at work. Yes, I’m that wonderful. And modest, too 🙂",
+    asIs: "The program is free of charge and provided as is, without warranty. We are liable only where the law requires it. Keep a copy of important files.",
+    licenceWord: "Licence",
     giftLink: "What’s new in 2.6.8",
     howTo: "How to start it and check the file",
     github: "The file comes from GitHub (USA), which sees the address of your connection.",
@@ -63,7 +70,7 @@ const WORDS: Record<Language, Words> = {
     limitsTitle: "What doesn’t work well yet",
     limitsLead: "This is a beta. These limits are known; you will probably find others.",
     limits: [
-      ["Tested on one laptop", "AMD Ryzen AI Max+ PRO 395 with Radeon 8060S graphics, Windows 11. The program has not been tried on any other computer or graphics chip yet. If a graphics card is not suitable, the processor does the work, and that takes longer."],
+      ["Tested mostly on one laptop", "AMD Ryzen AI Max+ PRO 395 with Radeon 8060S graphics, Windows 11. I tried it only briefly on a second computer; other graphics chips have not been tested. If a graphics card is not suitable, the processor does the work, and that takes longer."],
       ["People in 360° footage", "The processor looks for them, and that takes much longer than the piece itself; you can stop it with a button. Somebody who comes back may stand in the list twice: drag one entry onto the other. While following, the program knows a person by the colours of the clothes, so somebody dressed much the same can take over. When the frame becomes dashed, check that place and show the person once more."],
       ["360° cameras", "Files of the DJI Osmo 360 (.OSV and .LRF). Insta360 files and finished 360° panoramas cannot be turned yet."],
       ["Long films in 4K and 8K", "Little tested. Save a short piece first."],
@@ -84,7 +91,10 @@ const WORDS: Record<Language, Words> = {
   },
   de: {
     beta: "Beta",
+    giftMark: "Ein Geschenk von LinArt Labs zum neuen Jahr 2027",
     gift: "Mein Neujahrsgeschenk an alle: LinArt Cut. Kostenlos, zu Hause und bei der Arbeit. So ein wunderbarer Mensch bin ich. Und so bescheiden 🙂",
+    asIs: "Das Programm ist kostenlos und wird so überlassen, wie es ist, ohne Gewährleistung. Wir haften nur, soweit das Gesetz es verlangt. Sichern Sie wichtige Dateien.",
+    licenceWord: "Lizenz",
     giftLink: "Das ist neu in 2.6.8",
     howTo: "So starten Sie das Programm und prüfen die Datei",
     github: "Die Datei kommt von GitHub (USA). GitHub sieht dabei die Adresse Ihres Anschlusses.",
@@ -102,7 +112,7 @@ const WORDS: Record<Language, Words> = {
     limitsTitle: "Was noch nicht gut geht",
     limitsLead: "Das ist eine Beta. Diese Grenzen sind bekannt, vermutlich finden Sie noch andere.",
     limits: [
-      ["Auf einem Laptop geprüft", "AMD Ryzen AI Max+ PRO 395 mit Radeon-8060S-Grafik, Windows 11. Auf einem anderen Computer oder Grafikchip wurde das Programm noch nicht ausprobiert. Passt eine Grafikkarte nicht, rechnet der Prozessor, und das dauert länger."],
+      ["Vor allem auf einem Laptop geprüft", "AMD Ryzen AI Max+ PRO 395 mit Radeon-8060S-Grafik, Windows 11. Auf einem zweiten Computer habe ich es nur kurz ausprobiert, andere Grafikchips sind nicht geprüft. Passt eine Grafikkarte nicht, rechnet der Prozessor, und das dauert länger."],
       ["Personen in 360°-Aufnahmen", "Der Prozessor sucht sie, und das dauert viel länger als das Stück selbst; mit einem Knopf können Sie die Suche anhalten. Wer wiederkommt, steht eventuell zweimal in der Liste: Ziehen Sie einen Eintrag auf den anderen. Beim Verfolgen erkennt das Programm eine Person an den Farben der Kleidung, deshalb kann jemand mit sehr ähnlicher Kleidung ihren Platz einnehmen. Wird der Rahmen gestrichelt, prüfen Sie die Stelle und zeigen Sie die Person noch einmal."],
       ["360°-Kameras", "Dateien der DJI Osmo 360 (.OSV und .LRF). Insta360-Dateien und fertige 360°-Panoramen lassen sich noch nicht drehen."],
       ["Lange Filme in 4K und 8K", "Wenig erprobt. Speichern Sie zuerst ein kurzes Stück."],
@@ -123,7 +133,10 @@ const WORDS: Record<Language, Words> = {
   },
   ru: {
     beta: "Бета",
+    giftMark: "Подарок от LinArt Labs к Новому году 2027",
     gift: "Новогодний подарок всем от меня: LinArt Cut. Пользуйтесь бесплатно, и дома, и на работе. Вот такой я прекрасный человек. И скромный 🙂",
+    asIs: "Программа бесплатная и распространяется как есть, без гарантий. Ответственность мы несём только там, где её требует закон. Сделайте копию важных файлов.",
+    licenceWord: "Лицензия",
     giftLink: "Что нового в 2.6.8",
     howTo: "Как запустить и как проверить файл",
     github: "Файл загружается с GitHub (США), он видит адрес вашего подключения.",
@@ -141,7 +154,7 @@ const WORDS: Record<Language, Words> = {
     limitsTitle: "Что пока получается не очень",
     limitsLead: "Это бета. Эти ограничения уже известны, но, скорее всего, найдутся и другие.",
     limits: [
-      ["Проверено на одном ноутбуке", "AMD Ryzen AI Max+ PRO 395 с графикой Radeon 8060S, Windows 11. На других компьютерах и видеочипах программу ещё не пробовали. Если видеокарта не подходит, считает процессор, это дольше."],
+      ["Проверено в основном на одном ноутбуке", "AMD Ryzen AI Max+ PRO 395 с графикой Radeon 8060S, Windows 11. На втором компьютере я попробовал её лишь коротко, другие видеочипы не проверены. Если видеокарта не подходит, считает процессор, это дольше."],
       ["Люди в съёмке 360°", "Их ищет процессор, и это идёт намного дольше, чем длится сам кусок; поиск можно остановить кнопкой. Кто ушёл и вернулся, может стоять в списке дважды: перетащите одну запись на другую. Когда программа ведёт человека, она узнаёт его по цветам одежды, поэтому его место может занять другой, одетый очень похоже. Если рамка стала пунктирной, проверьте это место и покажите человека ещё раз."],
       ["Камеры 360°", "Файлы DJI Osmo 360 (.OSV и .LRF). Файлы Insta360 и готовые панорамы 360° поворачивать пока нельзя."],
       ["Длинные фильмы в 4K и 8K", "Проверены мало. Сначала сохраните короткий кусок."],

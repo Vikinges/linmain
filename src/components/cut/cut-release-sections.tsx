@@ -17,8 +17,11 @@ export function CutGift({ language }: { language: Language }) {
   const t = releaseWords(language)
   return (
     <aside data-testid="cut-gift" className="mb-12 flex flex-col gap-4 rounded-xl border border-[#d8b26a]/60 bg-[#d8b26a]/10 p-6 sm:flex-row sm:items-center">
-      <Gift className="h-9 w-9 shrink-0 text-[#d8b26a]" aria-hidden />
-      <p className="flex-1 text-pretty text-lg font-medium leading-relaxed text-white">{t.gift}</p>
+      <Gift className="h-12 w-12 shrink-0 text-[#d8b26a]" aria-hidden />
+      <div className="flex-1 space-y-1.5">
+        <p className="text-balance text-2xl font-bold leading-snug tracking-tight text-[#e7c88a] md:text-3xl">{t.giftMark}</p>
+        <p className="text-pretty text-lg leading-relaxed text-white">{t.gift}</p>
+      </div>
       <Link href={`/cut/news/${CUT_NEWS[0].slug}`} className="inline-flex shrink-0 items-center gap-2 font-semibold text-[#e7c88a] underline decoration-transparent underline-offset-4 transition hover:decoration-[#d8b26a]">
         {t.giftLink}
         <ArrowRight className="h-4 w-4" aria-hidden />
@@ -100,6 +103,12 @@ export function CutNewsPost({ news, language }: { news: CutNews; language: Langu
             )}
           </section>
         ))}
+        <p className="text-base text-gray-300">
+          {t.asIs}{" "}
+          <Link href="/cut/licence" className="font-semibold text-[#e7c88a] underline underline-offset-4 hover:text-white">
+            {t.licenceWord}
+          </Link>
+        </p>
         <p className="border-l-2 border-[#d8b26a] pl-4">
           <span className="block font-semibold text-white">{language === "ru" ? "Владимир Линартас" : "Vladimir Linartas"}</span>
           <span className="text-base text-gray-400">LinArt Labs</span>
