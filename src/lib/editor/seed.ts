@@ -11,7 +11,6 @@ import {
   buildAppItems,
   buildColdartBlock,
   buildCrmIotData,
-  buildCutBlock,
   buildDuetBlock,
   buildIotCloudData,
   buildTrustHighlights,
@@ -410,8 +409,6 @@ export async function ensureDefaultPages() {
     buildColdartBlock(),
     // 5b. LinArt Duet — free Windows file manager
     buildDuetBlock(),
-    // 5c. LinArt Cut — free video editor for Windows
-    buildCutBlock(),
     // 6. Main portfolio — other projects
     {
       id: "portfolio",
