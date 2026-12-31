@@ -15,8 +15,8 @@ export const CUT_RELEASE = {
   version: "2.6.8",
   beta: true,
   published: "2026-12-31",
-  setup: { file: "LinArtCut-2.6.8-setup.exe", url: "https://github.com/Vikinges/linart-cut/releases/download/v2.6.8-beta/LinArtCut-2.6.8-setup.exe", size: 450285457, sha256: "3a3c2c5463a35fa4c721d993d20faa607904558bb48199f5035ffc3f29c2dbd1" },
-  archive: { file: "LinArtCut-2.6.8.zip", url: "https://github.com/Vikinges/linart-cut/releases/download/v2.6.8-beta/LinArtCut-2.6.8.zip", size: 585967715, sha256: "2881a0730944742bdbe97e5611d31138d778d8ee5c5b3291a4e3fb5e0cb8b0ea" },
+  setup: { file: "LinArtCut-2.6.8-setup.exe", url: "https://github.com/Vikinges/linart-cut/releases/download/v2.6.8-beta/LinArtCut-2.6.8-setup.exe", size: 450280409, sha256: "b2e50e4f164fdd4511887c57c70cf29bab2c7afcd35cd00dad5ba9a0f4706407" },
+  archive: { file: "LinArtCut-2.6.8.zip", url: "https://github.com/Vikinges/linart-cut/releases/download/v2.6.8-beta/LinArtCut-2.6.8.zip", size: 585969718, sha256: "80ceecf1be633f1072369f5cfd455c3c02c614740f8f062abdc8205ebbea145d" },
   /** Archive with the source code of FFmpeg and its GPL parts, offered beside the download; https or /cut/... Empty = no line about it. */
   sourceUrl: "https://github.com/Vikinges/linart-cut/releases/download/v2.6.8-beta/LinArtCut-2.6.8-ffmpeg-source.zip",
   /** Vladimir's yes to the text in cut-licence/terms.ts: 31 December 2026, 18:50. The same text must lie in the program folder. */
