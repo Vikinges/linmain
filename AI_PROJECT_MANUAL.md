@@ -342,7 +342,7 @@ Each subdomain running as an independent service must have its own Impressum and
 
 ## Change Log
 
-### 2026-12-30 (v1.41) — LinArt Cut: the story, gallery, download from another host (branch `feat/cut-story`, not deployed)
+### 2026-12-31 (v1.42) — LinArt Cut: information page with story and gallery, no download yet (branch `feat/cut-story-merged`)
 
 - New block type **`cutStory`** (`src/components/cut/cut-story.tsx`, gallery `cut-gallery.tsx`, all words and pictures in `src/lib/cut-story.ts`, EN / DE / RU). Home: migration `v1.41-cut-story` puts it right before `open-source`. The same component is the opening of `/cut`. In the block editor title, lead and story can be overwritten; empty = built-in text.
 - `[words](key)` in the story are links (`CUT_LINKS`). "Our consultant" opens the chat of the site (button `.lac-btn` in the open shadow root of `[data-linart-widget]`); without the widget the link leads to ai.crm-iot.com.
