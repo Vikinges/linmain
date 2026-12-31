@@ -34,7 +34,6 @@ const COMPANY_PHONE_V132 = "v1.32-company-landline"
 const SALES_FIRST_V133 = "v1.33-sales-first"
 const APP_CARD_HEIGHT_V134 = "v1.34-app-card-height"
 const PROAV_V135 = "v1.35-proav-control"
-const CUT_V136 = "v1.36-linart-cut"
 const CUT_STORY_V141 = "v1.41-cut-story"
 const BG_POSTER = "/assets/bg-poster.jpg"
 export const PRIVATE_CLOUD_IMAGE = "/assets/private-cloud.jpeg"
@@ -329,39 +328,6 @@ export const SHOWCASE_COPY = {
     linkUrl: "https://apps.apple.com/de/app/nfc-qr-business-card-3d-maker/id6785651800",
     imageUrl: "/assets/appstore-nfc-qr-card.png",
   },
-  cut: {
-    title: L(
-      "LinArt Cut — free video editor for Windows",
-      "LinArt Cut — kostenloser Videoeditor für Windows",
-      "LinArt Cut — бесплатный видеоредактор для Windows"
-    ),
-    description: L(
-      "<p>Cutting, titles and subtitles, colour, sound, stabilisation, 360° footage and dubbing into other languages. A question mark explains the program: drag it onto a clip or a button.</p>" +
-        "<p><strong>It works on your own computer.</strong> It does not itself upload your videos, photos or voice recordings anywhere. No account, no watermark. Windows 10 / 11, English, Deutsch, Русский.</p>",
-      "<p>Schnitt, Titel und Untertitel, Farbe, Ton, Stabilisierung, 360°-Aufnahmen und Vertonung in andere Sprachen. Ein Fragezeichen erklärt das Programm: Ziehen Sie es auf einen Clip oder einen Knopf.</p>" +
-        "<p><strong>Er arbeitet auf Ihrem eigenen Computer.</strong> Ihre Videos, Fotos und Stimmaufnahmen lädt er selbst nirgendwohin hoch. Ohne Konto, ohne Wasserzeichen. Windows 10 / 11, English, Deutsch, Русский.</p>",
-      "<p>Монтаж, титры и субтитры, цвет, звук, стабилизация, съёмка 360° и переозвучка на другие языки. Программу объясняет вопросительный знак: перетащите его на клип или кнопку.</p>" +
-        "<p><strong>Работает на вашем компьютере.</strong> Сама программа никуда не загружает ваши видео, фото и записи голоса. Без регистрации и водяных знаков. Windows 10 / 11, English, Deutsch, Русский.</p>"
-    ),
-    linkLabel: L("Discover LinArt Cut", "LinArt Cut entdecken", "Подробнее о LinArt Cut"),
-    linkUrl: "/cut",
-    imageUrl: "/assets/cut/still_edit_en.jpg",
-    frame: "LinArt Cut · Windows 10 / 11",
-    steps: [
-      {
-        title: L("Drag your videos in", "Videos hineinziehen", "Перетащите видео"),
-        text: L("Your original files are not changed.", "Ihre Originaldateien bleiben unverändert.", "Исходные файлы не меняются."),
-      },
-      {
-        title: L("Cut and correct", "Schneiden und verbessern", "Смонтируйте"),
-        text: L("With the mouse; the question mark explains the buttons.", "Mit der Maus; das Fragezeichen erklärt die Knöpfe.", "Мышью; кнопки объясняет вопросительный знак."),
-      },
-      {
-        title: L("Save the film", "Film speichern", "Сохраните фильм"),
-        text: L("For YouTube, or upright for the phone.", "Für YouTube oder im Hochformat für das Handy.", "Для YouTube или вертикально для телефона."),
-      },
-    ],
-  },
   duet: {
     title: L(
       "LinArt Duet — free file manager for Windows",
@@ -577,25 +543,6 @@ export const buildDuetBlock = (): ProjectBlock => ({
     layout: "showcase",
     showcaseUrl: SHOWCASE_COPY.duet.frame,
     steps: SHOWCASE_COPY.duet.steps.map((s) => ({ title: s.title, text: s.text })),
-  },
-})
-
-/** LinArt Cut, the free video editor for Windows; downloads and updates come from /cut (src/lib/cut.ts). */
-export const buildCutBlock = (): ProjectBlock => ({
-  id: "cut",
-  type: "project",
-  data: {
-    title: SHOWCASE_COPY.cut.title,
-    description: SHOWCASE_COPY.cut.description,
-    image: { url: SHOWCASE_COPY.cut.imageUrl, alt: L("The LinArt Cut editor", "Der Editor LinArt Cut", "Редактор LinArt Cut"), width: 1920, height: 1080 },
-    linkLabel: SHOWCASE_COPY.cut.linkLabel,
-    linkUrl: SHOWCASE_COPY.cut.linkUrl,
-    align: "left",
-    badge: { label: SHOWCASE_COPY.badges.free, tone: "free" },
-    layout: "showcase",
-    showcaseUrl: SHOWCASE_COPY.cut.frame,
-    steps: SHOWCASE_COPY.cut.steps.map((s) => ({ title: s.title, text: s.text })),
-    logo: "cut",
   },
 })
 
@@ -1450,7 +1397,6 @@ const SALES_ORDER = [
   "portfolio",
   "cloud-services",
   "duet",
-  "cut",
   "open-source",
   "entertainment",
   "about",
@@ -1584,16 +1530,6 @@ export function applyProAvV135(blocks: PageBlock[]): { blocks: PageBlock[]; chan
   return { blocks: next, changed: true }
 }
 
-/** v1.36: the LinArt Cut block, right after LinArt Duet (or before "open-source" / "about" when Duet is gone). */
-export function applyCutV136(blocks: PageBlock[]): { blocks: PageBlock[]; changed: boolean } {
-  const next = blocks.map((b) => JSON.parse(JSON.stringify(b)) as PageBlock)
-  if (next.some((b) => b.id === "cut" || (b.type === "project" && b.data.linkUrl === "/cut"))) return { blocks: next, changed: false }
-  const duet = next.findIndex((b) => b.id === "duet")
-  const before = ["open-source", "about", "contact"].map((id) => next.findIndex((b) => b.id === id)).find((i) => i >= 0)
-  next.splice(duet >= 0 ? duet + 1 : before ?? next.length, 0, buildCutBlock())
-  return { blocks: next, changed: true }
-}
-
 /** Why LinArt Cut is free. The words live in src/lib/cut-story.ts; the block holds only what the owner writes over them. */
 export const buildCutStoryBlock = (): CutStoryBlock => ({
   id: "cut-story",
@@ -1690,7 +1626,6 @@ export async function runHomeMigrations(pillarsHtml: LocalizedHtml) {
     { name: SALES_FIRST_V133, apply: applySalesFirstV133 },
     { name: APP_CARD_HEIGHT_V134, apply: applyAppCardHeightV134 },
     { name: PROAV_V135, apply: applyProAvV135 },
-    { name: CUT_V136, apply: applyCutV136 },
     { name: CUT_STORY_V141, apply: applyCutStoryV141 },
   ]
 
