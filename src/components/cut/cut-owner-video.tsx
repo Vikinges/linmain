@@ -1,44 +1,56 @@
 "use client"
 
+import { useState } from "react"
 import { Play } from "lucide-react"
 import { OWNER_VIDEO } from "@/lib/cut-release"
 import { cutStory } from "@/lib/cut-story"
 import type { Language } from "@/lib/i18n-config"
 
-const TITLE: Record<Language, string> = {
-  en: "Vladimir about LinArt Cut",
-  de: "Vladimir über LinArt Cut",
-  ru: "Владимир о LinArt Cut",
+const WORDS: Record<Language, { title: string; play: string; note: string }> = {
+  en: { title: "New Year's greeting from Vladimir", play: "Watch the video", note: "The video loads from YouTube only after you click." },
+  de: { title: "Neujahrsgruß von Vladimir", play: "Video ansehen", note: "Das Video wird erst nach dem Klick von YouTube geladen." },
+  ru: { title: "Новогоднее поздравление от Владимира", play: "Смотреть видео", note: "Видео загружается с YouTube только после нажатия." },
 }
 
 /**
- * The video in which Vladimir speaks himself. Nothing at all while OWNER_VIDEO (cut-release.ts) has no address. A video file plays here, only after
- * a click and with sound; an address on YouTube opens in a new tab, so nothing is asked from YouTube before the click.
+ * The video in which Vladimir speaks himself, in the opening. Nothing at all while OWNER_VIDEO (cut-release.ts) has no address.
+ * YouTube plays here on the page (youtube-nocookie.com), and nothing is asked from YouTube before the click. The poster is our own file.
  */
 export function CutOwnerVideo({ language }: { language: Language }) {
+  const [playing, setPlaying] = useState(false)
   const own = OWNER_VIDEO.address[language], src = own || OWNER_VIDEO.address.ru
-  if (!src) return null
-  const note = !own && language !== "ru" ? ` (${cutStory(language).inRussian})` : ""
-  const file = /^(?:\/|https:\/\/)[^\s?#]+\.(?:mp4|webm)$/.test(src)
+  const id = src.match(/(?:youtu\.be\/|[?&]v=)([A-Za-z0-9_-]{11})/)?.[1]
+  if (!id) return null
+  const w = WORDS[language]
+  const russian = !own && language !== "ru"
   return (
-    <section data-testid="cut-owner-video" className="space-y-5">
-      <h2 className="text-center text-3xl font-bold tracking-tight text-white md:text-4xl">
-        {TITLE[language]}
-        {note && <span className="text-xl font-normal text-gray-400">{note}</span>}
-      </h2>
-      {file ? (
-        // upright or wide: the height is limited, the width follows
-        <video src={src} poster={OWNER_VIDEO.poster || undefined} controls preload="metadata" playsInline aria-label={TITLE[language]} className="mx-auto max-h-[75vh] max-w-full rounded-xl border border-white/10 bg-black" />
-      ) : (
-        <a href={src} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="group relative mx-auto flex min-h-40 max-w-3xl items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#141414] transition hover:border-[#d8b26a]/60">
-          {/* eslint-disable-next-line @next/next/no-img-element -- size unknown until the video is there */}
-          {OWNER_VIDEO.poster && <img src={OWNER_VIDEO.poster} alt="" className="max-h-[75vh] w-full object-cover" />}
-          <span className="absolute inline-flex items-center gap-3 rounded-xl bg-[#d8b26a] px-6 py-4 text-lg font-semibold text-[#1a1409] transition group-hover:bg-[#e7c88a]">
-            <Play className="h-5 w-5" aria-hidden />
-            {cutStory(language).watch}
-          </span>
-        </a>
-      )}
-    </section>
+    <figure data-testid="cut-owner-video" className="space-y-2">
+      <div className="relative aspect-video overflow-hidden rounded-xl border border-[#d8b26a]/40 bg-black shadow-xl shadow-black/40">
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&hl=${language}${russian ? "&cc_load_policy=1" : ""}`}
+            title={w.title}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="absolute inset-0 h-full w-full"
+          />
+        ) : (
+          <button type="button" onClick={() => setPlaying(true)} aria-label={`${w.play}: ${w.title}`} className="group absolute inset-0 h-full w-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#d8b26a]">
+            {/* eslint-disable-next-line @next/next/no-img-element -- one small file of our own */}
+            <img src={OWNER_VIDEO.poster} alt="" width={1280} height={720} className="h-full w-full object-cover" />
+            <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-lg bg-[#d8b26a] px-4 py-2.5 font-semibold text-[#1a1409] transition group-hover:bg-[#e7c88a]">
+              <Play className="h-4 w-4 fill-current" aria-hidden />
+              {w.play}
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="text-sm text-gray-300">
+        <span className="font-semibold text-white">{w.title}</span>
+        {russian && ` (${cutStory(language).inRussian})`}
+        <span className="block text-gray-400">{w.note}</span>
+      </figcaption>
+    </figure>
   )
 }

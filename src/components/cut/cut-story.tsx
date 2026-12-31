@@ -200,6 +200,7 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
             <Title className="text-balance text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-5xl">{title || (soon ? soon.title : t.title)}</Title>
             <p className="text-sm font-medium text-[#e7c88a]">{t.badge}</p>
             <p className="text-pretty text-lg leading-relaxed text-gray-300">{lead || (soon ? soon.lead : t.lead)}</p>
+            <CutOwnerVideo language={language} />
           </div>
           <div className="space-y-6">
             <CutDownloadButton release={release} language={language} align="start" />
@@ -227,8 +228,6 @@ export function CutStory({ language, release, title, lead, whyHtml, opening = fa
           <Image src={CUT_OPENING.src} alt={CUT_OPENING.alt[language]} width={CUT_OPENING.width} height={CUT_OPENING.height} sizes="(min-width: 1152px) 1120px, 100vw" priority={opening} className="h-auto w-full" />
         </div>
       </div>
-
-      <CutOwnerVideo language={language} />
 
       <section className="space-y-8">
         <div className="grid gap-6 lg:grid-cols-[1fr_1.35fr] lg:gap-16">

@@ -25,11 +25,11 @@ export const CUT_RELEASE = {
 
 /**
  * The video in which Vladimir speaks about LinArt Cut, on /cut and on the home page. Empty = nothing is shown.
- * address: /assets/... or https://....mp4 plays on the page, an address on YouTube opens in a new tab. A missing language falls back to ru and says so.
+ * address: on YouTube; it plays on the page after a click (youtube-nocookie.com). A missing language falls back to ru and says so.
  */
 export const OWNER_VIDEO: { address: Record<Language, string>; poster: string } = {
-  address: { ru: "", en: "", de: "" },
-  poster: "",
+  address: { ru: "https://www.youtube.com/watch?v=4NNeajMTtlU", en: "", de: "" },
+  poster: "/assets/cut/owner_gift_ru.jpg",
 }
 
 /** The paragraph about connecting a language model with the two guides in the program folder. true only when that is proven in the published build. */
