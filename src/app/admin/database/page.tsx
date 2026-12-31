@@ -1,9 +1,12 @@
+import { requireAdmin } from "@/lib/admin"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { prisma } from "@/lib/db"
 import { Database, Download, Upload } from "lucide-react"
 
 export default async function DatabasePage() {
+    // the layout alone does not protect a page: its content would be sent along with the redirect
+    await requireAdmin()
     const [userCount, linkCount, messageCount, configCount] = await Promise.all([
         prisma.user.count(),
         prisma.serviceLink.count(),

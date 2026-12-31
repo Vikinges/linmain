@@ -1,7 +1,10 @@
+import { requireAdmin } from "@/lib/admin"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { AuthSettingsForm } from "@/components/admin/auth-settings-form"
 
-export default function AdminSettingsPage() {
+export default async function AdminSettingsPage() {
+    // the layout alone does not protect a page: its content would be sent along with the redirect
+    await requireAdmin()
     const nextauthUrl = process.env.NEXTAUTH_URL || "Not set"
     const adminEmails = process.env.ADMIN_EMAILS || "Not set"
     const authTrustHost = process.env.AUTH_TRUST_HOST || "true"

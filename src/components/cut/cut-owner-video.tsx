@@ -3,7 +3,6 @@
 import { useState } from "react"
 import { Play } from "lucide-react"
 import { OWNER_VIDEO } from "@/lib/cut-release"
-import { cutStory } from "@/lib/cut-story"
 import type { Language } from "@/lib/i18n-config"
 
 const WORDS: Record<Language, { title: string; play: string; note: string }> = {
@@ -13,22 +12,20 @@ const WORDS: Record<Language, { title: string; play: string; note: string }> = {
 }
 
 /**
- * The video in which Vladimir speaks himself, in the opening. Nothing at all while OWNER_VIDEO (cut-release.ts) has no address.
+ * The video in which Vladimir speaks himself, in the opening. Nothing at all while OWNER_VIDEO (cut-release.ts) has no address in the language of the visitor.
  * YouTube plays here on the page (youtube-nocookie.com), and nothing is asked from YouTube before the click. The poster is our own file.
  */
 export function CutOwnerVideo({ language }: { language: Language }) {
   const [playing, setPlaying] = useState(false)
-  const own = OWNER_VIDEO.address[language], src = own || OWNER_VIDEO.address.ru
-  const id = src.match(/(?:youtu\.be\/|[?&]v=)([A-Za-z0-9_-]{11})/)?.[1]
+  const id = OWNER_VIDEO.address[language].match(/(?:youtu\.be\/|[?&]v=)([A-Za-z0-9_-]{11})/)?.[1]
   if (!id) return null
   const w = WORDS[language]
-  const russian = !own && language !== "ru"
   return (
     <figure data-testid="cut-owner-video" className="space-y-2">
       <div className="relative aspect-video overflow-hidden rounded-xl border border-[#d8b26a]/40 bg-black shadow-xl shadow-black/40">
         {playing ? (
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&hl=${language}${russian ? "&cc_load_policy=1" : ""}`}
+            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&hl=${language}`}
             title={w.title}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
@@ -48,7 +45,6 @@ export function CutOwnerVideo({ language }: { language: Language }) {
       </div>
       <figcaption className="text-sm text-gray-300">
         <span className="font-semibold text-white">{w.title}</span>
-        {russian && ` (${cutStory(language).inRussian})`}
         <span className="block text-gray-400">{w.note}</span>
       </figcaption>
     </figure>

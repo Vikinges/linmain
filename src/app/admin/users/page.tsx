@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/admin"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -6,6 +7,8 @@ import { prisma } from "@/lib/db"
 import { UserPlus, Shield, Mail, Calendar } from "lucide-react"
 
 export default async function UsersPage() {
+    // the layout alone does not protect a page: its content would be sent along with the redirect
+    await requireAdmin()
     const [users, groups] = await Promise.all([
         prisma.user.findMany({
             include: { groups: true },

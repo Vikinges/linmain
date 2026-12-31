@@ -1,6 +1,8 @@
+import { after } from "next/server"
 import { stat } from "fs/promises"
 import { extname, join } from "path"
 import { CUT_DIR, CUT_FILE_NAME, cutDownloadUrl, readCutRelease } from "@/lib/cut"
+import { noteCutDownloads } from "@/lib/cut-downloads"
 import { fileResponse } from "@/lib/file-response"
 
 /**
@@ -23,6 +25,7 @@ async function serve(request: Request, { params }: { params: Promise<{ file: str
   let unreachable = false
 
   if (file === "download") {
+    after(noteCutDownloads)
     const release = await readCutRelease()
     return new Response(null, { status: 302, headers: { Location: release?.url ?? "/cut", "Cache-Control": "no-store" } })
   }

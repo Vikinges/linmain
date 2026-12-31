@@ -1,8 +1,14 @@
+import { requireAdmin } from "@/lib/admin"
+import { CutDownloadsCard } from "@/components/admin/cut-downloads-card"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { prisma } from "@/lib/db"
 import { BarChart3, Link as LinkIcon, MessageSquare, Users } from "lucide-react"
 
+export const dynamic = "force-dynamic"
+
 export default async function AnalyticsPage() {
+    // the layout alone does not protect a page: its content would be sent along with the redirect
+    await requireAdmin()
     const [userCount, linkCount, messageCount, groupCount] = await Promise.all([
         prisma.user.count(),
         prisma.serviceLink.count(),
@@ -33,6 +39,8 @@ export default async function AnalyticsPage() {
                 <h2 className="text-3xl font-bold tracking-tight">Analytics</h2>
                 <p className="text-muted-foreground">Live stats from your database.</p>
             </div>
+
+            <CutDownloadsCard />
 
             {/* Stats Cards */}
             <div className="grid gap-4 md:grid-cols-4">

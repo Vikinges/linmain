@@ -1,8 +1,11 @@
+import { requireAdmin } from "@/lib/admin"
 import { PluginsManager } from "@/components/admin/plugins-manager"
 
 export const dynamic = "force-dynamic"
 
-export default function PluginsPage() {
+export default async function PluginsPage() {
+    // the layout alone does not protect a page: its content would be sent along with the redirect
+    await requireAdmin()
     return (
         <div className="space-y-6">
             <div>

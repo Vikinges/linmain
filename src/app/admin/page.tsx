@@ -1,8 +1,11 @@
+import { requireAdmin } from "@/lib/admin"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { prisma } from "@/lib/db"
 import { Users, Link as LinkIcon, MessageSquare, Activity } from "lucide-react"
 
 export default async function AdminPage() {
+    // the layout alone does not protect a page: its content would be sent along with the redirect
+    await requireAdmin()
     const [userCount, linkCount, messageCount] = await Promise.all([
         prisma.user.count(),
         prisma.serviceLink.count(),

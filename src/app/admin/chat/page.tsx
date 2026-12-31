@@ -1,7 +1,10 @@
+import { requireAdmin } from "@/lib/admin"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { prisma } from "@/lib/db"
 
 export default async function AdminChatPage() {
+    // the layout alone does not protect a page: its content would be sent along with the redirect
+    await requireAdmin()
     const messages = await prisma.chatMessage.findMany({
         orderBy: { createdAt: "desc" },
         take: 50,

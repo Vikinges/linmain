@@ -25,7 +25,7 @@ export const CUT_RELEASE = {
 
 /**
  * The video in which Vladimir speaks about LinArt Cut, on /cut and on the home page. Empty = nothing is shown.
- * address: on YouTube; it plays on the page after a click (youtube-nocookie.com). A missing language falls back to ru and says so.
+ * address: on YouTube; it plays on the page after a click (youtube-nocookie.com). A language without its own film shows nothing (Vladimir, 31 December 2026).
  */
 export const OWNER_VIDEO: { address: Record<Language, string>; poster: string } = {
   address: { ru: "https://www.youtube.com/watch?v=4NNeajMTtlU", en: "", de: "" },
