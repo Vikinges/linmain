@@ -3,10 +3,10 @@
  * `live: true` only after Google has published the app: before that the Play page answers 404.
  */
 const ANDROID_APPS: Record<string, { pkg: string; live: boolean }> = {
-  "6782025663": { pkg: "club.linart.app", live: false }, // LinArt Smart Home IoT
-  "6783413456": { pkg: "club.linart.lscled", live: false }, // LSC LED Doc
-  "6785651800": { pkg: "club.linart.qr3d", live: false }, // QR 3D
-  "6812634571": { pkg: "club.linart.proav", live: false }, // ProAV Control
+  "6782025663": { pkg: "club.linart.app", live: true }, // LinArt Smart Home IoT
+  "6783413456": { pkg: "club.linart.lscled", live: true }, // LSC LED Doc
+  "6785651800": { pkg: "club.linart.qr3d", live: true }, // QR 3D
+  "6812634571": { pkg: "club.linart.proav", live: true }, // ProAV Control
   "6799751631": { pkg: "club.linart.consultant", live: false }, // LinArt Ai Operator
   "6834845586": { pkg: "club.linart.linet", live: false }, // LiNet Gefahr-Mesh
 }
