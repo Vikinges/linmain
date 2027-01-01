@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Bug, Gift } from "lucide-react"
 import { CUT_NEWS, newsParts, type CutNews } from "@/lib/cut-news"
+import { CUT_RELEASE } from "@/lib/cut-release"
 import { releaseWords } from "@/lib/cut-release-words"
 import type { Language } from "@/lib/i18n-config"
 
@@ -44,7 +45,7 @@ export function CutLimits({ language }: { language: Language }) {
           </div>
         ))}
       </dl>
-      <a href="mailto:vladimir@linart.club?subject=LinArt%20Cut%202.6.8" className={quiet}>
+      <a href={`mailto:vladimir@linart.club?subject=LinArt%20Cut%20${CUT_RELEASE.version}`} className={quiet}>
         <Bug className="h-4 w-4 text-[#d8b26a]" aria-hidden />
         {t.report}
       </a>
@@ -84,10 +85,10 @@ export function CutNewsPost({ news, language }: { news: CutNews; language: Langu
         <p className="text-sm text-gray-400">{day(news.date, language)}</p>
         <h1 className="text-balance text-4xl font-bold leading-tight tracking-tight text-white md:text-5xl">{news.words[language].title}</h1>
       </header>
-      <p className="text-pretty text-xl font-medium leading-relaxed text-[#e7c88a]">{t.gift}</p>
+      {news.gift && <p className="text-pretty text-xl font-medium leading-relaxed text-[#e7c88a]">{t.gift}</p>}
       <figure className="space-y-2">
         <Image src={news.picture.src} alt={news.picture.alt[language]} width={news.picture.width} height={news.picture.height} sizes="(min-width: 768px) 736px, 100vw" priority className="h-auto w-full rounded-xl border border-white/10" />
-        <figcaption className="text-sm text-gray-400">{t.pictureNote}</figcaption>
+        <figcaption className="text-sm text-gray-400">{news.note?.[language] ?? t.pictureNote}</figcaption>
       </figure>
       <div className="space-y-6 text-pretty text-lg leading-relaxed text-gray-200">
         {newsParts(news, language).map((part, index) => (

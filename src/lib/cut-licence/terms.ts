@@ -1,12 +1,12 @@
 import type { Language } from "@/lib/i18n-config"
 
-/** The licence of LinArt Cut 2.6.8, word for word as in the program folder (de, en). ru is an explanation in short, the German text counts. Shown at /cut/licence. */
+/** The licence of LinArt Cut, word for word as in the program folder (de, en). ru is an explanation in short, the German text counts. Shown at /cut/licence. */
 export const CUT_TERMS: Record<Language, string> = {
   de: `LinArt Cut: Lizenz für das kostenlose Programm
 
 Kurz gesagt: LinArt Cut kostet nichts und wird so überlassen, wie es ist, ohne Gewährleistung; wofür wir trotzdem haften, steht in Punkt 7.
 
-Fassung vom 31. Dezember 2026 für LinArt Cut 2.6.8 (Beta).
+Fassung vom 1. Januar 2027 für LinArt Cut 2.6.9 (Beta).
 
 Copyright © 2026 Vladimir Linartas, LinArt Labs, https://linart.club („wir“). „Das Programm“ ist LinArt Cut, so wie wir es veröffentlichen.
 
@@ -71,7 +71,7 @@ Es gilt deutsches Recht. Sind Sie Verbraucher, bleibt der zwingende Schutz Ihres
 
 In short: LinArt Cut costs nothing and is given as it is, without warranty; point 7 says what we are liable for all the same.
 
-Version of 31 December 2026 for LinArt Cut 2.6.8 (Beta).
+Version of 1 January 2027 for LinArt Cut 2.6.9 (Beta).
 
 Copyright © 2026 Vladimir Linartas, LinArt Labs, https://linart.club ("we"). "The program" is LinArt Cut as we publish it.
 
@@ -132,7 +132,7 @@ If you break this licence, your rights under it end. If it was the first time an
 This licence applies to the version it comes with. Other versions may have other terms. What we have given with this version stays so.
 
 German law applies. If you are a consumer, the mandatory protection of the country where you live stays. If a point is invalid, the others remain. The German text prevails.`,
-  ru: `LinArt Cut 2.6.8 (бета): лицензия коротко
+  ru: `LinArt Cut 2.6.9 (бета): лицензия коротко
 
 Это пояснение простыми словами. Действует полный текст на немецком языке.
 

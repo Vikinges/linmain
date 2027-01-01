@@ -4,11 +4,96 @@ import type { Language } from "@/lib/i18n-config"
 /** News about LinArt Cut: listed on /cut, each with its own address /cut/news/<slug>. Vladimir speaks in the first person; each language is written on its own. */
 type Part = { title?: string; text?: string; list?: readonly string[] }
 type Words = { title: string; short: string; parts: readonly Part[]; model: string }
-export type CutNews = { slug: string; date: string; picture: { src: string; width: number; height: number; alt: Record<Language, string> }; words: Record<Language, Words> }
+export type CutNews = { slug: string; date: string; picture: { src: string; width: number; height: number; alt: Record<Language, string> }; /** The post opens with the words of the gift. */ gift?: boolean; /** Line below the picture; without it that of the trial version with drawn people. */ note?: Record<Language, string>; words: Record<Language, Words> }
 
 export const CUT_NEWS: readonly CutNews[] = [
   {
+    slug: "2-6-9",
+    date: "2027-01-01",
+    picture: {
+      src: "/assets/cut/story/film_sound.jpg",
+      width: 1920,
+      height: 1080,
+      alt: {
+        en: "The editor with a film from Norway: music below the speech on the timeline, “Quieter under speech” switched on at the right",
+        de: "Der Editor mit einem Film aus Norwegen: Musik unter der Sprache auf der Zeitleiste, rechts ist „Leiser unter Sprache“ eingeschaltet",
+        ru: "Редактор с фильмом из Норвегии: музыка под речью на таймлайне, справа включено «Тише, когда говорят»",
+      },
+    },
+    note: {
+      en: "Picture from an earlier version. The program speaks English, German and Russian.",
+      de: "Bild aus einer früheren Version. Das Programm spricht Deutsch, Englisch und Russisch.",
+      ru: "Картинка из более ранней версии с английским интерфейсом. Программа говорит и по-русски.",
+    },
+    words: {
+      en: {
+        title: "LinArt Cut 2.6.9: the first update",
+        short: "Music can be heard under speech, and the program can tell you when there is a new version. Still a beta.",
+        parts: [
+          { text: "Happy New Year! The first update of LinArt Cut is here. It is still a beta and free of charge, for work too." },
+          { title: "If you have 2.6.8", text: "Version 2.6.8 does not know about new versions. So please load 2.6.9 once by hand from this site and install it over the old one. Your settings and projects stay." },
+          {
+            title: "What’s new",
+            list: [
+              "The program asks once whether it may tell you about new versions. If you say yes, it reads only the version number and three lines of text from linart.club once a day. Nothing about you or your videos is sent. Without your yes it asks nothing. It shows the notice and opens the page; it does not install anything by itself yet.",
+              "Music and songs can be heard clearly under speech and end together with the film. Films in which the music is already in place sound as before.",
+              "The film for the phone goes into the folder that the page “Export” shows. Logo and titles stay whole.",
+              "“Stop” in speech recognition answers at once.",
+              "Dubbing also works when nobody speaks in the first video.",
+              "If the sound is shorter than the picture, the film is saved to the end.",
+            ],
+          },
+          { text: "If something doesn’t work, write to me: vladimir@linart.club." },
+        ],
+        model: "",
+      },
+      de: {
+        title: "LinArt Cut 2.6.9: das erste Update",
+        short: "Musik ist unter der Sprache zu hören, und das Programm kann Bescheid geben, wenn es eine neue Version gibt. Weiter eine Beta.",
+        parts: [
+          { text: "Ein gutes neues Jahr! Das erste Update von LinArt Cut ist da. Es ist weiter eine Beta und kostenlos, auch für die Arbeit." },
+          { title: "Wenn Sie 2.6.8 haben", text: "Die Version 2.6.8 weiß nichts von neuen Versionen. Laden Sie 2.6.9 deshalb bitte einmal selbst von dieser Website und installieren Sie sie über die alte. Ihre Einstellungen und Projekte bleiben." },
+          {
+            title: "Das ist neu",
+            list: [
+              "Das Programm fragt einmal, ob es neue Versionen melden darf. Sagen Sie Ja, liest es einmal am Tag nur die Versionsnummer und drei Zeilen Text von linart.club. Über Sie und Ihre Videos wird nichts gesendet. Ohne Ihr Ja fragt es nichts ab. Es zeigt den Hinweis und öffnet die Seite, von selbst installiert es noch nichts.",
+              "Musik und Lieder sind unter der Sprache deutlich zu hören und enden zusammen mit dem Film. Filme, in denen die Musik schon liegt, klingen wie bisher.",
+              "Der Film für das Handy kommt in den Ordner, den die Seite „Export“ zeigt. Logo und Titel bleiben vollständig.",
+              "„Stopp“ bei der Spracherkennung wirkt sofort.",
+              "Die Vertonung funktioniert auch, wenn im ersten Video niemand spricht.",
+              "Ist der Ton kürzer als das Bild, wird der Film trotzdem bis zum Ende gespeichert.",
+            ],
+          },
+          { text: "Wenn etwas nicht funktioniert, schreiben Sie mir: vladimir@linart.club." },
+        ],
+        model: "",
+      },
+      ru: {
+        title: "LinArt Cut 2.6.9: первое обновление",
+        short: "Музыку слышно под речью, и программа может сообщить, что вышла новая версия. Это по-прежнему бета.",
+        parts: [
+          { text: "С Новым годом! Вышло первое обновление LinArt Cut. Это по-прежнему бета, и она бесплатная, для работы тоже." },
+          { title: "Если у вас 2.6.8", text: "Версия 2.6.8 не знает о новых версиях. Поэтому скачайте 2.6.9 один раз сами с этого сайта и установите поверх старой. Настройки и проекты останутся." },
+          {
+            title: "Что нового",
+            list: [
+              "Программа один раз спросит, сообщать ли вам о новых версиях. Если вы согласитесь, раз в день она прочитает с linart.club только номер версии и три строки текста. О вас и ваших видео ничего не отправляется. Без вашего согласия она ничего не запрашивает. Она покажет сообщение и откроет страницу, а сама пока ничего не устанавливает.",
+              "Музыку и песни хорошо слышно под речью, и заканчиваются они вместе с фильмом. Фильмы, где музыка уже стоит, звучат как прежде.",
+              "Фильм для телефона ложится в ту папку, которую показывает страница «Экспорт». Логотип и титры видны целиком.",
+              "«Стоп» прекращает распознавание речи сразу.",
+              "Переозвучка работает и тогда, когда в первом видео никто не говорит.",
+              "Если звук короче картинки, фильм всё равно сохраняется до конца.",
+            ],
+          },
+          { text: "Если что-то не работает, напишите мне: vladimir@linart.club." },
+        ],
+        model: "",
+      },
+    },
+  },
+  {
     slug: "2-6-8",
+    gift: true,
     date: "2026-12-31",
     picture: {
       src: "/assets/cut/story/tool360.jpg",
@@ -94,7 +179,7 @@ export const CUT_NEWS: readonly CutNews[] = [
 /** The parts of a post in reading order; the sentence about the own model comes after "what's new", and only when MODEL_GUIDE says so. */
 export function newsParts(news: CutNews, language: Language): readonly Part[] {
   const words = news.words[language] ?? news.words.en
-  if (!MODEL_GUIDE) return words.parts
+  if (!MODEL_GUIDE || !words.model) return words.parts
   const at = words.parts.findIndex((part) => part.list) + 1
   return [...words.parts.slice(0, at), { text: words.model }, ...words.parts.slice(at)]
 }

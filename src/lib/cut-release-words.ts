@@ -41,7 +41,7 @@ type Words = {
   /** Label of the fold-out with the German text; "" = none. */
   licenceFull: string
   source: string
-  /** Instead of "updates on your click": this version does not look for updates. */
+  /** Instead of "updates on your click": the program tells about a new version when it may, but neither loads nor installs it. */
   noUpdateFact: Pair
   noUpdatePrivacy: Pair
 }
@@ -53,7 +53,7 @@ const WORDS: Record<Language, Words> = {
     gift: "A New Year’s gift from me to everyone: LinArt Cut. Use it free of charge, at home and at work. Yes, I’m that wonderful. And modest, too 🙂",
     asIs: "The program is free of charge and provided as is, without warranty. We are liable only where the law requires it. Keep a copy of important files.",
     licenceWord: "Licence",
-    giftLink: "What’s new in 2.6.8",
+    giftLink: "What’s new in 2.6.9",
     howTo: "How to start it and check the file",
     github: "The file comes from GitHub (USA), which sees the address of your connection.",
     newsTitle: "News",
@@ -76,8 +76,9 @@ const WORDS: Record<Language, Words> = {
       ["Long films in 4K and 8K", "Little tested. Save a short piece first."],
       ["10-bit colour", "Such recordings open, but the finished film is saved in 8 bits."],
       ["Voices for dubbing", "The voices that speak without internet cannot be downloaded yet. In this beta, dubbing speaks with the online voice of Microsoft, and only if you allow it: the text of the phrases then goes there."],
+      ["Music under speech", "Where the speech has not been recognised, the music goes down by the loudness of the sound. Laughter or gusts of wind can lower it, too. The check box “Quieter under speech” switches this off."],
       ["Undo in dubbing", "The language of the original and the chosen video do not come back with Ctrl+Z. Choose them again."],
-      ["Updates", "This version does not look for updates. New versions appear on this page."],
+      ["Updates", "If you allow it, the program tells you about a new version. It does not install it by itself yet: you load it from this page."],
     ],
     report: "Report a fault",
     guideTitle: "Two guides are in the folder",
@@ -87,8 +88,8 @@ const WORDS: Record<Language, Words> = {
     licencePrevails: "This is a translation. The German text prevails.",
     licenceFull: "The full text in German",
     source: "Source code of FFmpeg and its GPL parts for this version",
-    noUpdateFact: ["New versions here", "they appear on this page, you decide when to load one"],
-    noUpdatePrivacy: ["Looking for a new version", "This version does not do it. New versions appear on this page."],
+    noUpdateFact: ["New versions here", "the program tells you if you allow it, and you decide when to load one"],
+    noUpdatePrivacy: ["Looking for a new version", "Only if you say yes: the program asks you once. Then it reads the version number and a few lines of text from linart.club once a day. It sends nothing about you or your projects; the server sees the address of your connection, as every website does. Without your yes it asks nothing, and you can switch it off again in the settings."],
   },
   de: {
     beta: "Beta",
@@ -96,7 +97,7 @@ const WORDS: Record<Language, Words> = {
     gift: "Mein Neujahrsgeschenk an alle: LinArt Cut. Kostenlos, zu Hause und bei der Arbeit. So ein wunderbarer Mensch bin ich. Und so bescheiden 🙂",
     asIs: "Das Programm ist kostenlos und wird so überlassen, wie es ist, ohne Gewährleistung. Wir haften nur, soweit das Gesetz es verlangt. Sichern Sie wichtige Dateien.",
     licenceWord: "Lizenz",
-    giftLink: "Das ist neu in 2.6.8",
+    giftLink: "Das ist neu in 2.6.9",
     howTo: "So starten Sie das Programm und prüfen die Datei",
     github: "Die Datei kommt von GitHub (USA). GitHub sieht dabei die Adresse Ihres Anschlusses.",
     newsTitle: "Neuigkeiten",
@@ -119,8 +120,9 @@ const WORDS: Record<Language, Words> = {
       ["Lange Filme in 4K und 8K", "Wenig erprobt. Speichern Sie zuerst ein kurzes Stück."],
       ["Farbe mit 10 Bit", "Solche Aufnahmen lassen sich öffnen, der fertige Film wird mit 8 Bit gespeichert."],
       ["Stimmen für die Vertonung", "Die Stimmen, die ohne Internet sprechen, kann man noch nicht herunterladen. In dieser Beta spricht die Vertonung mit der Online-Stimme von Microsoft, und nur, wenn Sie es erlauben: Der Text der Sätze geht dann dorthin."],
+      ["Musik unter der Sprache", "Wo die Sprache nicht erkannt wurde, richtet sich die Musik nach der Lautstärke des Tons. Dann können auch Lachen oder Windböen sie leiser machen. Das Häkchen „Leiser unter Sprache“ schaltet das aus."],
       ["Rückgängig bei der Vertonung", "Die Sprache des Originals und das gewählte Video kommen mit Strg+Z nicht zurück. Wählen Sie sie neu."],
-      ["Updates", "Diese Version sucht nicht nach Updates. Neue Versionen erscheinen auf dieser Seite."],
+      ["Updates", "Wenn Sie es erlauben, meldet das Programm eine neue Version. Von selbst installiert es sie noch nicht: Sie laden sie von dieser Seite."],
     ],
     report: "Fehler melden",
     guideTitle: "Im Ordner liegen zwei Anleitungen",
@@ -130,8 +132,8 @@ const WORDS: Record<Language, Words> = {
     licencePrevails: "",
     licenceFull: "",
     source: "Quellcode von FFmpeg und seinen GPL-Teilen für diese Version",
-    noUpdateFact: ["Neue Versionen hier", "sie erscheinen auf dieser Seite, Sie entscheiden, wann Sie laden"],
-    noUpdatePrivacy: ["Suche nach einer neuen Version", "Macht diese Version nicht. Neue Versionen erscheinen auf dieser Seite."],
+    noUpdateFact: ["Neue Versionen hier", "das Programm meldet sie, wenn Sie es erlauben, und Sie entscheiden, wann Sie laden"],
+    noUpdatePrivacy: ["Suche nach einer neuen Version", "Nur wenn Sie Ja sagen: Das Programm fragt Sie einmal. Dann liest es einmal am Tag die Versionsnummer und einige Zeilen Text von linart.club. Über Sie und Ihre Projekte sendet es nichts; die Adresse Ihres Anschlusses sieht der Server wie jede Website. Ohne Ihr Ja fragt es nichts ab, und in den Einstellungen können Sie es wieder ausschalten."],
   },
   ru: {
     beta: "Бета",
@@ -139,7 +141,7 @@ const WORDS: Record<Language, Words> = {
     gift: "Новогодний подарок всем от меня: LinArt Cut. Пользуйтесь бесплатно, и дома, и на работе. Вот такой я прекрасный человек. И скромный 🙂",
     asIs: "Программа бесплатная и распространяется как есть, без гарантий. Ответственность мы несём только там, где её требует закон. Сделайте копию важных файлов.",
     licenceWord: "Лицензия",
-    giftLink: "Что нового в 2.6.8",
+    giftLink: "Что нового в 2.6.9",
     howTo: "Как запустить и как проверить файл",
     github: "Файл загружается с GitHub (США), он видит адрес вашего подключения.",
     newsTitle: "Новости",
@@ -162,8 +164,9 @@ const WORDS: Record<Language, Words> = {
       ["Длинные фильмы в 4K и 8K", "Проверены мало. Сначала сохраните короткий кусок."],
       ["Цвет 10 бит", "Такие записи открываются, но готовый фильм сохраняется в 8 битах."],
       ["Голоса для переозвучки", "Голоса, которые говорят без интернета, скачать пока нельзя. В этой бете озвучивает онлайн-голос Microsoft, и только если вы его разрешите: текст фраз тогда уходит туда."],
+      ["Музыка под речью", "Где речь не распознана, музыка стихает по громкости звука. Тогда её могут приглушить и смех, и порывы ветра. Галочка «Тише, когда говорят» это выключает."],
       ["Отмена в переозвучке", "Язык оригинала и выбранное видео не возвращаются по Ctrl+Z. Выберите их заново."],
-      ["Обновления", "Эта версия не ищет обновлений. Новые версии появятся на этой странице."],
+      ["Обновления", "Если вы разрешите, программа сообщит о новой версии. Сама она её пока не устанавливает: вы скачиваете её с этой страницы."],
     ],
     report: "Сообщить об ошибке",
     guideTitle: "В папке лежат две инструкции",
@@ -173,8 +176,8 @@ const WORDS: Record<Language, Words> = {
     licencePrevails: "",
     licenceFull: "Полный текст на немецком",
     source: "Исходный код FFmpeg и его частей под GPL для этой версии",
-    noUpdateFact: ["Новые версии здесь", "они появятся на этой странице, а когда скачать, решаете вы"],
-    noUpdatePrivacy: ["Проверка новой версии", "Эта версия её не делает. Новые версии появятся на этой странице."],
+    noUpdateFact: ["Новые версии здесь", "программа сообщит о них, если вы разрешите, а когда скачать, решаете вы"],
+    noUpdatePrivacy: ["Проверка новой версии", "Только если вы согласитесь: программа спросит вас один раз. Тогда раз в день она читает с linart.club номер версии и несколько строк текста. О вас и ваших проектах она ничего не передаёт; адрес вашего подключения сервер видит, как любой сайт. Без вашего согласия она ничего не запрашивает, а в настройках это можно снова выключить."],
   },
 }
 

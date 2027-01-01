@@ -4,7 +4,6 @@ import Link from "next/link"
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import type { MouseEvent } from "react"
 import { Download, Heart, X } from "lucide-react"
-import { firstVersion } from "@/lib/cut-first-version"
 import { SUPPORT_URL } from "@/lib/cut-links"
 import { releaseWords } from "@/lib/cut-release-words"
 import { setupWords } from "@/lib/cut-setup-words"
@@ -75,7 +74,6 @@ type Props = { release: CutRelease; language: Language; meta: string; steps: rea
  */
 export function CutDownload({ release, language, meta, steps, align = "center", archive }: Props) {
   const t = T[language] ?? T.en
-  const first = firstVersion(language)
   const words = releaseWords(language)
   const [phase, setPhase] = useState<Phase>("closed")
   const [left, setLeft] = useState(SECONDS)
@@ -156,7 +154,7 @@ export function CutDownload({ release, language, meta, steps, align = "center", 
         <CutSupportButton label={t.support} />
       </div>
       <span className="text-sm text-gray-400">
-        {first && <span className="text-[#e7c88a]">{release.beta ? `${words.beta} · ` : ""}{first.mark} · </span>}
+        {release.beta && <span className="text-[#e7c88a]">{words.beta} · </span>}
         {meta}
       </span>
       <p data-testid="cut-as-is" className={`max-w-xl text-pretty text-sm leading-relaxed text-gray-200 ${align === "start" ? "border-l-2 border-[#d8b26a] pl-3" : "text-center"}`}>
