@@ -53,7 +53,7 @@ Schicken Sie uns einen Vorschlag oder eine Fehlermeldung, dürfen wir sie unentg
 
 7. Keine Gewährleistung, Haftung
 
-Wir überlassen Ihnen das Programm unentgeltlich, so wie es ist. Dies ist die erste offiziell erhältliche Version, eine Beta. Sie ist noch nicht auf vielen verschiedenen Computern erprobt; welche Grenzen wir kennen, steht im Programm unter „Hilfe“. Bewahren Sie Kopien Ihrer Aufnahmen und Projekte auf.
+Wir überlassen Ihnen das Programm unentgeltlich, so wie es ist. Diese Version ist eine Beta. Sie ist noch nicht auf vielen verschiedenen Computern erprobt; welche Grenzen wir kennen, steht im Programm unter „Hilfe“. Bewahren Sie Kopien Ihrer Aufnahmen und Projekte auf.
 
 1. Wir haften unbeschränkt für Vorsatz und grobe Fahrlässigkeit, für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit, bei arglistig verschwiegenen Mängeln, bei einer übernommenen Garantie und nach dem Produkthaftungsgesetz.
 2. Im Übrigen leisten wir keine Gewähr und haften nicht, soweit das Gesetz es zulässt.
@@ -118,7 +118,7 @@ If you send us a suggestion or a report of a fault, we may use it free of charge
 
 7. No warranty, liability
 
-We give you the program free of charge, as it is. This is the first officially available version, a beta. It has not yet been tried on many different computers; the limits we know of are in the program under "Help". Keep copies of your recordings and projects.
+We give you the program free of charge, as it is. This version is a beta. It has not yet been tried on many different computers; the limits we know of are in the program under "Help". Keep copies of your recordings and projects.
 
 1. We are liable without limit for intent and gross negligence, for injury to life, body or health, where we have fraudulently concealed a defect, where we have given a guarantee, and under the Product Liability Act.
 2. Otherwise we give no warranty and are not liable, as far as the law allows.

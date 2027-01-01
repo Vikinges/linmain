@@ -36,7 +36,7 @@ export const CUT_NEWS: readonly CutNews[] = [
             title: "What’s new",
             list: [
               "The program asks once whether it may tell you about new versions. If you say yes, it reads only the version number and three lines of text from linart.club once a day. Nothing about you or your videos is sent. Without your yes it asks nothing. It shows the notice and opens the page; it does not install anything by itself yet.",
-              "Music and songs can be heard clearly under speech and end together with the film. Films in which the music is already in place sound as before.",
+              "Music and songs can be heard clearly under speech and end together with the film. Where music is already in place, its volume stays as you set it.",
               "The film for the phone goes into the folder that the page “Export” shows. Logo and titles stay whole.",
               "“Stop” in speech recognition answers at once.",
               "Dubbing also works when nobody speaks in the first video.",
@@ -57,7 +57,7 @@ export const CUT_NEWS: readonly CutNews[] = [
             title: "Das ist neu",
             list: [
               "Das Programm fragt einmal, ob es neue Versionen melden darf. Sagen Sie Ja, liest es einmal am Tag nur die Versionsnummer und drei Zeilen Text von linart.club. Über Sie und Ihre Videos wird nichts gesendet. Ohne Ihr Ja fragt es nichts ab. Es zeigt den Hinweis und öffnet die Seite, von selbst installiert es noch nichts.",
-              "Musik und Lieder sind unter der Sprache deutlich zu hören und enden zusammen mit dem Film. Filme, in denen die Musik schon liegt, klingen wie bisher.",
+              "Musik und Lieder sind unter der Sprache deutlich zu hören und enden zusammen mit dem Film. Wo Musik schon liegt, bleibt ihre Lautstärke, wie Sie sie eingestellt haben.",
               "Der Film für das Handy kommt in den Ordner, den die Seite „Export“ zeigt. Logo und Titel bleiben vollständig.",
               "„Stopp“ bei der Spracherkennung wirkt sofort.",
               "Die Vertonung funktioniert auch, wenn im ersten Video niemand spricht.",
@@ -78,7 +78,7 @@ export const CUT_NEWS: readonly CutNews[] = [
             title: "Что нового",
             list: [
               "Программа один раз спросит, сообщать ли вам о новых версиях. Если вы согласитесь, раз в день она прочитает с linart.club только номер версии и три строки текста. О вас и ваших видео ничего не отправляется. Без вашего согласия она ничего не запрашивает. Она покажет сообщение и откроет страницу, а сама пока ничего не устанавливает.",
-              "Музыку и песни хорошо слышно под речью, и заканчиваются они вместе с фильмом. Фильмы, где музыка уже стоит, звучат как прежде.",
+              "Музыку и песни хорошо слышно под речью, и заканчиваются они вместе с фильмом. Где музыка уже стоит, её громкость остаётся такой, как вы поставили.",
               "Фильм для телефона ложится в ту папку, которую показывает страница «Экспорт». Логотип и титры видны целиком.",
               "«Стоп» прекращает распознавание речи сразу.",
               "Переозвучка работает и тогда, когда в первом видео никто не говорит.",
