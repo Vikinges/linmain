@@ -3,8 +3,9 @@
 import Link from "next/link"
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import type { MouseEvent } from "react"
-import { Download, Heart, X } from "lucide-react"
+import { Download, Heart, Images, X } from "lucide-react"
 import { SUPPORT_URL } from "@/lib/cut-links"
+import { whatsNewUrl } from "@/lib/cut-release"
 import { releaseWords } from "@/lib/cut-release-words"
 import { setupWords } from "@/lib/cut-setup-words"
 import type { CutRelease } from "@/lib/cut"
@@ -157,6 +158,10 @@ export function CutDownload({ release, language, meta, steps, align = "center", 
         {release.beta && <span className="text-[#e7c88a]">{words.beta} · </span>}
         {meta}
       </span>
+      <a href={whatsNewUrl(language)} target="_blank" rel="noopener noreferrer" data-testid="cut-whats-new" className="inline-flex items-center gap-2 font-semibold text-[#e7c88a] underline underline-offset-4 hover:text-white">
+        <Images className="h-4 w-4" aria-hidden />
+        {words.withPictures} (GitHub)
+      </a>
       <p data-testid="cut-as-is" className={`max-w-xl text-pretty text-sm leading-relaxed text-gray-200 ${align === "start" ? "border-l-2 border-[#d8b26a] pl-3" : "text-center"}`}>
         {words.asIs}{" "}
         <Link href="/cut/licence" className="font-semibold text-[#e7c88a] underline underline-offset-4 hover:text-white">

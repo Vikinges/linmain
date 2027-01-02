@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { CutNewsPageClient } from "@/components/cut/cut-text-pages"
 import { readCutRelease } from "@/lib/cut"
-import { CUT_NEWS } from "@/lib/cut-news"
+import { CUT_NEWS, newsPicture } from "@/lib/cut-news"
 import { readSiteConfig } from "@/lib/editor/site-config"
 
 export const dynamic = "force-dynamic"
@@ -27,8 +27,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: language === "en" ? path : `${path}?lang=${language}`, languages: { en: path, de: `${path}?lang=de`, ru: `${path}?lang=ru`, "x-default": path } },
-    openGraph: { type: "article", siteName: "LinArt Labs", url: path, title, description, publishedTime: news.date, images: [{ url: news.picture.src, width: news.picture.width, height: news.picture.height, alt: news.picture.alt[language] }] },
-    twitter: { card: "summary_large_image", title, description, images: [news.picture.src] },
+    openGraph: { type: "article", siteName: "LinArt Labs", url: path, title, description, publishedTime: news.date, images: [{ url: newsPicture(news, language).src, width: newsPicture(news, language).width, height: newsPicture(news, language).height, alt: news.picture.alt[language] }] },
+    twitter: { card: "summary_large_image", title, description, images: [newsPicture(news, language).src] },
   }
 }
 

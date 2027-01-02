@@ -12,6 +12,8 @@ type Words = {
   /** Vladimir's own words of 31 December 2026: do not change. */
   gift: string
   giftLink: string
+  /** Leads to whats-new/ on GitHub. */
+  withPictures: string
   /** Right under the download buttons and at the end of the post. Says the same as point 7 of the licence: no full exclusion of liability. */
   asIs: string
   licenceWord: string
@@ -55,6 +57,7 @@ const WORDS: Record<Language, Words> = {
     asIs: "The program is free of charge and provided as is, without warranty. We are liable only where the law requires it. Keep a copy of important files.",
     licenceWord: "Licence",
     giftLink: "What’s new in 2.7.1",
+    withPictures: "What’s new, with pictures",
     howTo: "How to start it and check the file",
     github: "The file comes from GitHub (USA), which sees the address of your connection.",
     newsTitle: "News",
@@ -103,6 +106,7 @@ const WORDS: Record<Language, Words> = {
     asIs: "Das Programm ist kostenlos und wird so überlassen, wie es ist, ohne Gewährleistung. Wir haften nur, soweit das Gesetz es verlangt. Sichern Sie wichtige Dateien.",
     licenceWord: "Lizenz",
     giftLink: "Das ist neu in 2.7.1",
+    withPictures: "Was ist neu, mit Bildern",
     howTo: "So starten Sie das Programm und prüfen die Datei",
     github: "Die Datei kommt von GitHub (USA). GitHub sieht dabei die Adresse Ihres Anschlusses.",
     newsTitle: "Neuigkeiten",
@@ -151,6 +155,7 @@ const WORDS: Record<Language, Words> = {
     asIs: "Программа бесплатная и распространяется как есть, без гарантий. Ответственность мы несём только там, где её требует закон. Сделайте копию важных файлов.",
     licenceWord: "Лицензия",
     giftLink: "Что нового в 2.7.1",
+    withPictures: "Что нового, с картинками",
     howTo: "Как запустить и как проверить файл",
     github: "Файл загружается с GitHub (США), он видит адрес вашего подключения.",
     newsTitle: "Новости",

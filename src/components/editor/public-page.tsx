@@ -64,6 +64,11 @@ const readClientLanguage = (): Language => {
 
 const readServerLanguage = (): Language => defaultLanguage
 
+// The year in the footer, the same way: the page comes with the year of this version, the browser puts in the current one.
+const noChanges = () => () => {}
+const readYear = () => new Date().getFullYear()
+const readServerYear = () => 2027
+
 export function PublicPage({ blocks, globalContent, theme, styles, cutRelease, renderExtra }: PublicPageProps) {
   const language = useSyncExternalStore(subscribeLanguage, readClientLanguage, readServerLanguage)
   const translations = useMemo(() => getTranslations(language), [language])
@@ -99,7 +104,8 @@ export function PublicPage({ blocks, globalContent, theme, styles, cutRelease, r
   const legacyNav = language === "en" ? globalContent.nav : undefined
   const legacyFooter = language === "en" ? globalContent.footer : undefined
   const navLabel = pickText(localeOverrides?.nav?.getStarted, pickText(legacyNav?.getStarted, translations.nav.getStarted))
-  const footerText = pickText(localeOverrides?.footer?.copyright, pickText(legacyFooter?.copyright, translations.footer.copyright))
+  const year = useSyncExternalStore(noChanges, readYear, readServerYear)
+  const footerText = pickText(localeOverrides?.footer?.copyright, pickText(legacyFooter?.copyright, translations.footer.copyright)).replace(/^(©\s*)20\d\d(?=\s)/, `$1${year}`)
   const dashboardLabel = translations.footer.dashboard || "Dashboard"
   // The renderer puts id="projects" on the first project/portfolio block, so "#projects" always resolves.
   const hasProjects = useMemo(

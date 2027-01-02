@@ -2,9 +2,9 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Bug, Gift } from "lucide-react"
-import { CUT_NEWS, newsParts, type CutNews } from "@/lib/cut-news"
-import { CUT_RELEASE } from "@/lib/cut-release"
+import { ArrowRight, Bug, Gift, Images } from "lucide-react"
+import { CUT_NEWS, newsParts, newsPicture, type CutNews } from "@/lib/cut-news"
+import { CUT_RELEASE, whatsNewUrl } from "@/lib/cut-release"
 import { releaseWords } from "@/lib/cut-release-words"
 import type { Language } from "@/lib/i18n-config"
 
@@ -62,7 +62,7 @@ const FROM_PICTURES: Record<Language, { title: string; text: string; points: rea
       ["Animation", "single frames, for example from a 3D program. Missing frames are named. A transparent background can stay, as ProRes 4444 or as a small WebM file."],
       ["Slide show", "each photo stays for some seconds."],
     ],
-    note: "The real window, here with the Russian interface; the landscape in it is drawn. The program also speaks English and German.",
+    note: "The real window; the landscape in it is drawn.",
   },
   de: {
     title: "Video aus Bildern",
@@ -72,7 +72,7 @@ const FROM_PICTURES: Record<Language, { title: string; text: string; points: rea
       ["Animation", "Einzelbilder, zum Beispiel aus einem 3D-Programm. Fehlende Bilder werden genannt. Ein transparenter Hintergrund kann bleiben, als ProRes 4444 oder als kleine WebM-Datei."],
       ["Diashow", "jedes Foto steht einige Sekunden."],
     ],
-    note: "Das echte Fenster, hier mit russischer Oberfläche; die Landschaft darin ist gezeichnet. Das Programm spricht auch Deutsch und Englisch.",
+    note: "Das echte Fenster; die Landschaft darin ist gezeichnet.",
   },
   ru: {
     title: "Видео из картинок",
@@ -89,6 +89,7 @@ const FROM_PICTURES: Record<Language, { title: string; text: string; points: rea
 /** New in 2.7: a folder of pictures becomes a video. */
 export function CutFromPictures({ language }: { language: Language }) {
   const t = FROM_PICTURES[language]
+  const news = CUT_NEWS.find((item) => item.slug === "2-7-1")
   return (
     <section id="pictures" data-testid="cut-from-pictures" className="scroll-mt-28 grid items-center gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-12">
       <div className="space-y-5">
@@ -103,7 +104,7 @@ export function CutFromPictures({ language }: { language: Language }) {
         </ul>
       </div>
       <figure className="space-y-2">
-        <Image src="/assets/cut/story/from_pictures.jpg" alt={CUT_NEWS.find((news) => news.slug === "2-7-1")?.picture.alt[language] ?? t.title} width={1056} height={494} sizes="(min-width: 1024px) 620px, 100vw" className="h-auto w-full rounded-xl border border-white/10 shadow-2xl shadow-black/50" />
+        {news && <Image {...newsPicture(news, language)} alt={news.picture.alt[language]} sizes="(min-width: 1024px) 620px, 100vw" className="h-auto w-full rounded-xl border border-white/10 shadow-2xl shadow-black/50" />}
         <figcaption className="text-sm text-gray-400">{t.note}</figcaption>
       </figure>
     </section>
@@ -117,7 +118,7 @@ export function CutNewsList({ language }: { language: Language }) {
       <h2 className={heading}>{t.newsTitle}</h2>
       {CUT_NEWS.map((news) => (
         <Link key={news.slug} href={`/cut/news/${news.slug}`} className="grid overflow-hidden rounded-xl border border-white/10 bg-[#141414] transition hover:border-[#d8b26a]/60 md:grid-cols-2">
-          <Image src={news.picture.src} alt="" width={news.picture.width} height={news.picture.height} sizes="(min-width: 768px) 560px, 100vw" className="h-full w-full object-cover" />
+          <Image {...newsPicture(news, language)} alt="" sizes="(min-width: 768px) 560px, 100vw" className="h-full w-full object-cover" />
           <span className="flex flex-col justify-center gap-3 p-6 md:p-8">
             <span className="text-sm text-gray-400">{day(news.date, language)}</span>
             <span className="text-balance text-2xl font-bold leading-snug text-white">{news.words[language].title}</span>
@@ -144,7 +145,7 @@ export function CutNewsPost({ news, language }: { news: CutNews; language: Langu
       </header>
       {news.gift && <p className="text-pretty text-xl font-medium leading-relaxed text-[#e7c88a]">{t.gift}</p>}
       <figure className="space-y-2">
-        <Image src={news.picture.src} alt={news.picture.alt[language]} width={news.picture.width} height={news.picture.height} sizes="(min-width: 768px) 736px, 100vw" priority className="h-auto w-full rounded-xl border border-white/10" />
+        <Image {...newsPicture(news, language)} alt={news.picture.alt[language]} sizes="(min-width: 768px) 736px, 100vw" priority className="h-auto w-full rounded-xl border border-white/10" />
         <figcaption className="text-sm text-gray-400">{news.note?.[language] ?? t.pictureNote}</figcaption>
       </figure>
       <div className="space-y-6 text-pretty text-lg leading-relaxed text-gray-200">
@@ -161,6 +162,14 @@ export function CutNewsPost({ news, language }: { news: CutNews; language: Langu
             )}
           </section>
         ))}
+        {news.pictures && (
+          <p>
+            <a href={whatsNewUrl(language, news.slug.replaceAll("-", "."))} target="_blank" rel="noopener noreferrer" data-testid="cut-whats-new" className="inline-flex items-center gap-2 font-semibold text-[#e7c88a] underline underline-offset-4 hover:text-white">
+              <Images className="h-5 w-5" aria-hidden />
+              {t.withPictures} (GitHub)
+            </a>
+          </p>
+        )}
         <p className="text-base text-gray-300">
           {t.asIs}{" "}
           <Link href="/cut/licence" className="font-semibold text-[#e7c88a] underline underline-offset-4 hover:text-white">

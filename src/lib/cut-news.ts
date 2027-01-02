@@ -4,25 +4,33 @@ import type { Language } from "@/lib/i18n-config"
 /** News about LinArt Cut: listed on /cut, each with its own address /cut/news/<slug>. Vladimir speaks in the first person; each language is written on its own. */
 type Part = { title?: string; text?: string; list?: readonly string[] }
 type Words = { title: string; short: string; parts: readonly Part[]; model: string }
-export type CutNews = { slug: string; date: string; picture: { src: string; width: number; height: number; alt: Record<Language, string> }; /** The post opens with the words of the gift. */ gift?: boolean; /** Line below the picture; without it that of the trial version with drawn people. */ note?: Record<Language, string>; words: Record<Language, Words> }
+export type CutNews = { slug: string; date: string; picture: { src: string; width: number; height: number; alt: Record<Language, string>; /** The same picture with the window in the language of the reader. */ own?: Record<Language, { src: string; width: number; height: number }> }; /** The post opens with the words of the gift. */ gift?: boolean; /** Line below the picture; without it that of the trial version with drawn people. */ note?: Record<Language, string>; /** whats-new/<version>/ with pictures is on GitHub. */ pictures?: boolean; words: Record<Language, Words> }
+
+export const newsPicture = (news: CutNews, language: Language) => news.picture.own?.[language] ?? { src: news.picture.src, width: news.picture.width, height: news.picture.height }
 
 export const CUT_NEWS: readonly CutNews[] = [
   {
     slug: "2-7-1",
+    pictures: true,
     date: "2027-01-02",
     picture: {
-      src: "/assets/cut/story/from_pictures.jpg",
-      width: 1056,
-      height: 494,
+      src: "/assets/cut/story/from_pictures_en.jpg",
+      width: 1600,
+      height: 706,
+      own: {
+        en: { src: "/assets/cut/story/from_pictures_en.jpg", width: 1600, height: 706 },
+        de: { src: "/assets/cut/story/from_pictures_de.jpg", width: 1600, height: 749 },
+        ru: { src: "/assets/cut/story/from_pictures_ru.jpg", width: 1600, height: 722 },
+      },
       alt: {
-        en: "The window “Video from pictures”: 480 photos recognised as a time lapse, with the choice of time lapse, animation or slide show",
-        de: "Das Fenster „Video aus Bildern“: 480 Fotos als Zeitraffer erkannt, zur Wahl stehen Zeitraffer, Animation und Diashow",
-        ru: "Окно «Видео из картинок»: 480 фото распознаны как таймлапс, можно выбрать таймлапс, анимацию или слайд-шоу",
+        en: "The window “Video from pictures”: 240 photos recognised as a time lapse, with the choice of time lapse, animation or slide show",
+        de: "Das Fenster „Video aus Bildern“: 240 Fotos als Zeitraffer erkannt, zur Wahl stehen Zeitraffer, Animation und Diashow",
+        ru: "Окно «Видео из картинок»: 240 фото распознаны как таймлапс, можно выбрать таймлапс, анимацию или слайд-шоу",
       },
     },
     note: {
-      en: "The real window, here with the Russian interface; the landscape in it is drawn. The program also speaks English and German.",
-      de: "Das echte Fenster, hier mit russischer Oberfläche; die Landschaft darin ist gezeichnet. Das Programm spricht auch Deutsch und Englisch.",
+      en: "The real window; the landscape in it is drawn.",
+      de: "Das echte Fenster; die Landschaft darin ist gezeichnet.",
       ru: "Настоящее окно программы, пейзаж в нём нарисован.",
     },
     words: {
