@@ -11,22 +11,26 @@ import type { Language } from "@/lib/i18n-config"
  * url: a whole https address (GitHub Releases), or "/cut/<file>" when the file lies in the cut folder of this server.
  * size: exact size in bytes.   sha256: 64 characters, Get-FileHash <file>
  */
+// TODO 2.7.1: size and sha256 of both files are empty until the build is finished; until then there is no button and no notice for the program.
+//            node C:\Code\LinArtCut\drafts\release_268\finalize_271.mjs <setup.exe> <zip> <program folder> fills them in from the real files.
 export const CUT_RELEASE = {
-  version: "2.6.9",
+  version: "2.7.1",
   beta: true,
-  published: "2027-01-01",
-  setup: { file: "LinArtCut-2.6.9-setup.exe", url: "https://github.com/Vikinges/linart-cut/releases/download/v2.6.9-beta/LinArtCut-2.6.9-setup.exe", size: 450350954, sha256: "b3d116c53dec955d5591165c4fb23c3f6b80aa0b56f3ad2c4296f5b7a40d4746" },
-  archive: { file: "LinArtCut-2.6.9.zip", url: "https://github.com/Vikinges/linart-cut/releases/download/v2.6.9-beta/LinArtCut-2.6.9.zip", size: 585999674, sha256: "95faa30bc90b8516f837bb6783b2cf4298891d0088d217233ae2647756b7458a" },
-  /** Archive with the source code of FFmpeg and its GPL parts, offered beside the download; https or /cut/... Empty = no line about it. 2.6.9 has the same FFmpeg as 2.6.8 (finalize_269.mjs compares), so the archive of that release stays. */
+  published: "2027-01-02",
+  setup: { file: "LinArtCut-2.7.1-setup.exe", url: "https://github.com/Vikinges/linart-cut/releases/download/v2.7.1-beta/LinArtCut-2.7.1-setup.exe", size: 0, sha256: "" },
+  archive: { file: "LinArtCut-2.7.1.zip", url: "https://github.com/Vikinges/linart-cut/releases/download/v2.7.1-beta/LinArtCut-2.7.1.zip", size: 0, sha256: "" },
+  /** Archive with the source code of FFmpeg and its GPL parts, offered beside the download; https or /cut/... Empty = no line about it. 2.7.1 has the same FFmpeg as 2.6.8 (finalize_271.mjs compares), so the archive of that release stays. */
   sourceUrl: "https://github.com/Vikinges/linart-cut/releases/download/v2.6.8-beta/LinArtCut-2.6.8-ffmpeg-source.zip",
+  /** LibRaw 0.22.2 opens RAW photos (LGPL-2.1): its source code as published on libraw.org, offered beside the download. */
+  rawSourceUrl: "https://github.com/Vikinges/linart-cut/releases/download/v2.7.1-beta/LibRaw-0.22.2.tar.gz",
   /**
    * What the program itself reads at /cut/update.json once a day, when its owner has allowed that: three lines for each language, each up to 200
    * characters, no addresses. Change them together with the version; scripts/check-cut-release.ts looks after that.
    */
   notes: {
-    en: ["The program tells you about new versions, if you allow it.", "Music can be heard under speech and plays to the end of the film.", "Logo and titles are seen whole in the film for the phone."],
-    de: ["Das Programm meldet neue Versionen, wenn Sie es erlauben.", "Musik ist unter Sprache zu hören und läuft bis zum Ende des Films.", "Logo und Titel sind im Film fürs Telefon ganz zu sehen."],
-    ru: ["Программа сама скажет, когда выйдет новая версия, если вы разрешите.", "Музыка слышна под речью и звучит до конца фильма.", "Логотип и титры целиком видны в фильме для телефона."],
+    en: ["Video from pictures: time lapse, animation or slide show from one folder.", "Subtitles in 96 languages and with any font of your computer.", "Photos from the phone (HEIC) and RAW photos open by themselves."],
+    de: ["Video aus Bildern: Zeitraffer, Animation oder Diashow aus einem Ordner.", "Untertitel in 96 Sprachen und mit jeder Schrift Ihres Computers.", "Fotos vom Handy (HEIC) und RAW-Fotos öffnen sich von selbst."],
+    ru: ["Видео из картинок: таймлапс, анимация или слайд-шоу из одной папки.", "Субтитры на 96 языках и любым шрифтом компьютера.", "Фото с телефона (HEIC) и RAW открываются сами."],
   } as Record<Language, readonly string[]>,
   /** Vladimir's yes to the text in cut-licence/terms.ts: 31 December 2026, 18:50. The same text must lie in the program folder. */
   licenceApproved: true,
@@ -69,6 +73,7 @@ export function staticCutRelease(): CutRelease | null {
     beta: r.beta,
     published: r.published,
     sourceUrl: ADDRESS.test(r.sourceUrl) ? r.sourceUrl : "",
+    rawSourceUrl: ADDRESS.test(r.rawSourceUrl) ? r.rawSourceUrl : "",
     updatesItself: false,
     notes: {},
   }

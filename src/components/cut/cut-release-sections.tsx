@@ -53,6 +53,63 @@ export function CutLimits({ language }: { language: Language }) {
   )
 }
 
+const FROM_PICTURES: Record<Language, { title: string; text: string; points: readonly (readonly [string, string])[]; note: string }> = {
+  en: {
+    title: "Video from pictures",
+    text: "Drag a folder of pictures into the window. The program sees by itself what is in it and shows how long the video will be.",
+    points: [
+      ["Time lapse", "photos taken at equal intervals. If the brightness jumps from photo to photo, the program offers to remove the flicker."],
+      ["Animation", "single frames, for example from a 3D program. Missing frames are named. A transparent background can stay, as ProRes 4444 or as a small WebM file."],
+      ["Slide show", "each photo stays for some seconds."],
+    ],
+    note: "The real window, here with the Russian interface; the landscape in it is drawn. The program also speaks English and German.",
+  },
+  de: {
+    title: "Video aus Bildern",
+    text: "Ziehen Sie einen Ordner mit Bildern ins Fenster. Das Programm erkennt selbst, was darin ist, und zeigt, wie lang das Video wird.",
+    points: [
+      ["Zeitraffer", "Fotos in gleichen Abständen. Springt die Helligkeit von Foto zu Foto, bietet das Programm an, das Flimmern zu entfernen."],
+      ["Animation", "Einzelbilder, zum Beispiel aus einem 3D-Programm. Fehlende Bilder werden genannt. Ein transparenter Hintergrund kann bleiben, als ProRes 4444 oder als kleine WebM-Datei."],
+      ["Diashow", "jedes Foto steht einige Sekunden."],
+    ],
+    note: "Das echte Fenster, hier mit russischer Oberfläche; die Landschaft darin ist gezeichnet. Das Programm spricht auch Deutsch und Englisch.",
+  },
+  ru: {
+    title: "Видео из картинок",
+    text: "Перетащите папку с картинками в окно. Программа сама поймёт, что в ней, и покажет, сколько секунд получится.",
+    points: [
+      ["Таймлапс", "фото, снятые через равное время. Если яркость прыгает от фото к фото, программа предложит убрать мерцание."],
+      ["Анимация", "отдельные кадры, например из 3D-программы. Пропущенные кадры программа назовёт. Прозрачный фон можно оставить: ProRes 4444 или лёгкий WebM."],
+      ["Слайд-шоу", "каждое фото стоит несколько секунд."],
+    ],
+    note: "Настоящее окно программы, пейзаж в нём нарисован.",
+  },
+}
+
+/** New in 2.7: a folder of pictures becomes a video. */
+export function CutFromPictures({ language }: { language: Language }) {
+  const t = FROM_PICTURES[language]
+  return (
+    <section id="pictures" data-testid="cut-from-pictures" className="scroll-mt-28 grid items-center gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-12">
+      <div className="space-y-5">
+        <h2 className={heading}>{t.title}</h2>
+        <p className="text-pretty text-lg leading-relaxed text-gray-200">{t.text}</p>
+        <ul className="space-y-3">
+          {t.points.map(([name, text]) => (
+            <li key={name} className="border-l-2 border-[#d8b26a] pl-4 leading-relaxed text-gray-300">
+              <span className="font-semibold text-white">{name}:</span> {text}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figure className="space-y-2">
+        <Image src="/assets/cut/story/from_pictures.jpg" alt={CUT_NEWS.find((news) => news.slug === "2-7-1")?.picture.alt[language] ?? t.title} width={1056} height={494} sizes="(min-width: 1024px) 620px, 100vw" className="h-auto w-full rounded-xl border border-white/10 shadow-2xl shadow-black/50" />
+        <figcaption className="text-sm text-gray-400">{t.note}</figcaption>
+      </figure>
+    </section>
+  )
+}
+
 export function CutNewsList({ language }: { language: Language }) {
   const t = releaseWords(language)
   return (

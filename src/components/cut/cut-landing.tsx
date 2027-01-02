@@ -5,7 +5,7 @@ import { Captions, Languages, Music, Palette, Rotate3d, Scissors, ShieldCheck, S
 import { CUT_FILMS } from "@/components/cut/cut-films"
 import { CutFilm } from "@/components/cut/cut-film"
 import { CutInstall } from "@/components/cut/cut-install"
-import { CutLimits, CutNewsList } from "@/components/cut/cut-release-sections"
+import { CutFromPictures, CutLimits, CutNewsList } from "@/components/cut/cut-release-sections"
 import { CutStory, FilmLink } from "@/components/cut/cut-story"
 import { EXPORT_WORDS } from "@/lib/cut-8k"
 import { LICENCE } from "@/lib/cut-licence"
@@ -54,7 +54,7 @@ const T = {
     installTitle: "Install",
     licencesTitle: "Licences",
     sourceCode: "Source code",
-    licences: "LinArt Cut contains open-source components, among them FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper and Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG and phonemizer (GPL-3.0). The full list is in the program under Help → About us. The French voice was made from the SIWIS recordings (University of Edinburgh, CC BY 4.0).",
+    licences: "LinArt Cut contains open-source components, among them FFmpeg (GPL-3.0), LibRaw (LGPL-2.1), PyTorch (BSD), faster-whisper and Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG and phonemizer (GPL-3.0). The full list is in the program under Help → About us. The French voice was made from the SIWIS recordings (University of Edinburgh, CC BY 4.0).",
   },
   de: {
     filmsTitle: "So sieht es aus",
@@ -93,7 +93,7 @@ const T = {
     installTitle: "Installieren",
     licencesTitle: "Lizenzen",
     sourceCode: "Quellcode",
-    licences: "LinArt Cut enthält Open-Source-Komponenten, darunter FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper und Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG und phonemizer (GPL-3.0). Die ganze Liste steht im Programm unter Hilfe → Über uns. Die französische Stimme entstand aus den SIWIS-Aufnahmen (University of Edinburgh, CC BY 4.0).",
+    licences: "LinArt Cut enthält Open-Source-Komponenten, darunter FFmpeg (GPL-3.0), LibRaw (LGPL-2.1), PyTorch (BSD), faster-whisper und Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG und phonemizer (GPL-3.0). Die ganze Liste steht im Programm unter Hilfe → Über uns. Die französische Stimme entstand aus den SIWIS-Aufnahmen (University of Edinburgh, CC BY 4.0).",
   },
   ru: {
     filmsTitle: "Как это выглядит",
@@ -132,7 +132,7 @@ const T = {
     installTitle: "Установка",
     licencesTitle: "Лицензии",
     sourceCode: "Исходный код",
-    licences: "В LinArt Cut есть открытые компоненты, среди них FFmpeg (GPL-3.0), PyTorch (BSD), faster-whisper и Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG и phonemizer (GPL-3.0). Полный список в программе: Справка → О нас. Французский голос создан на записях SIWIS (University of Edinburgh, CC BY 4.0).",
+    licences: "В LinArt Cut есть открытые компоненты, среди них FFmpeg (GPL-3.0), LibRaw (LGPL-2.1), PyTorch (BSD), faster-whisper и Chatterbox (MIT), Kokoro (Apache-2.0), Piper, eSpeak NG и phonemizer (GPL-3.0). Полный список в программе: Справка → О нас. Французский голос создан на записях SIWIS (University of Edinburgh, CC BY 4.0).",
   },
 } as const
 
@@ -165,6 +165,8 @@ export function CutLanding({ language, release, films }: { language: Language; r
       <CutStory language={language} release={release} opening />
 
       {release && <CutNewsList language={language} />}
+
+      {release && <CutFromPictures language={language} />}
 
       {shown.length > 0 && (
         <section className="space-y-10">
@@ -263,6 +265,13 @@ export function CutLanding({ language, release, films }: { language: Language; r
             <a href={release.sourceUrl} rel="noopener noreferrer" className="inline-block text-sm font-semibold text-[#e7c88a] underline underline-offset-4 hover:text-white">
               {words.source}
             </a>
+          )}
+          {release.rawSourceUrl && (
+            <p>
+              <a href={release.rawSourceUrl} rel="noopener noreferrer" className="inline-block text-sm font-semibold text-[#e7c88a] underline underline-offset-4 hover:text-white">
+                {words.rawSource}
+              </a>
+            </p>
           )}
         </section>
       )}

@@ -8,6 +8,96 @@ export type CutNews = { slug: string; date: string; picture: { src: string; widt
 
 export const CUT_NEWS: readonly CutNews[] = [
   {
+    slug: "2-7-1",
+    date: "2027-01-02",
+    picture: {
+      src: "/assets/cut/story/from_pictures.jpg",
+      width: 1056,
+      height: 494,
+      alt: {
+        en: "The window “Video from pictures”: 480 photos recognised as a time lapse, with the choice of time lapse, animation or slide show",
+        de: "Das Fenster „Video aus Bildern“: 480 Fotos als Zeitraffer erkannt, zur Wahl stehen Zeitraffer, Animation und Diashow",
+        ru: "Окно «Видео из картинок»: 480 фото распознаны как таймлапс, можно выбрать таймлапс, анимацию или слайд-шоу",
+      },
+    },
+    note: {
+      en: "The real window, here with the Russian interface; the landscape in it is drawn. The program also speaks English and German.",
+      de: "Das echte Fenster, hier mit russischer Oberfläche; die Landschaft darin ist gezeichnet. Das Programm spricht auch Deutsch und Englisch.",
+      ru: "Настоящее окно программы, пейзаж в нём нарисован.",
+    },
+    words: {
+      en: {
+        title: "LinArt Cut 2.7.1: video from pictures",
+        short: "A folder of pictures becomes a video, subtitles come in 96 languages, and photos from the phone and RAW photos open by themselves. Still a beta.",
+        parts: [
+          { text: "A new version of LinArt Cut is here. It is still a beta and free of charge, for work too." },
+          {
+            title: "What’s new",
+            list: [
+              "Video from pictures: drag in a folder, and the program sees by itself whether it is a time lapse, an animation made of single frames or photos for a slide show. You can save it as a video right away or go on editing it.",
+              "A transparent background can stay: as ProRes 4444 for editing or as a small WebM file.",
+              "For editing and large screens there are ProRes 422 HQ, H.265 with 10 bits and DXV.",
+              "Photos from the phone (HEIC) and RAW photos such as DNG open by themselves. This is new, and I have not tested it with all cameras.",
+              "Subtitles: 96 languages to choose from, Kazakh among them. If the program took the spoken language for another one, you choose it yourself.",
+              "Subtitles can use any font of your computer. If it lacks letters of your language, the whole text appears in a similar font.",
+              "A photo in the preview no longer stays black on a hot laptop.",
+            ],
+          },
+          { title: "Please check the subtitles", text: "The languages are not equally good. Kazakh speech, for example, is recognised less well, and for many languages I do not know the quality yet. The program marks them in the list. Please read the text before you publish the video." },
+          { title: "If you have an older version", text: "Load 2.7.1 from this site and install it over the old one. Your settings and projects stay. Version 2.6.9 tells you about it if you allowed that; 2.6.8 does not." },
+          { text: "If something doesn’t work, write to me: vladimir@linart.club." },
+        ],
+        model: "",
+      },
+      de: {
+        title: "LinArt Cut 2.7.1: Video aus Bildern",
+        short: "Aus einem Ordner mit Bildern wird ein Video, Untertitel gibt es in 96 Sprachen, Handyfotos und RAW-Fotos öffnen sich von selbst. Weiter eine Beta.",
+        parts: [
+          { text: "Eine neue Version von LinArt Cut ist da. Sie ist weiter eine Beta und kostenlos, auch für die Arbeit." },
+          {
+            title: "Das ist neu",
+            list: [
+              "Video aus Bildern: Ziehen Sie einen Ordner hinein, und das Programm erkennt selbst, ob es ein Zeitraffer, eine Animation aus Einzelbildern oder Fotos für eine Diashow sind. Sie können das Ergebnis gleich als Video speichern oder weiter bearbeiten.",
+              "Ein transparenter Hintergrund kann bleiben: als ProRes 4444 zum Schneiden oder als kleine WebM-Datei.",
+              "Für Schnitt und große Bildschirme gibt es ProRes 422 HQ, H.265 mit 10 Bit und DXV.",
+              "Fotos vom Handy (HEIC) und RAW-Fotos wie DNG öffnen sich von selbst. Das ist neu, und ich habe es nicht mit allen Kameras geprüft.",
+              "Untertitel: 96 Sprachen zur Auswahl, auch Kasachisch. Hat das Programm die gesprochene Sprache verwechselt, wählen Sie sie selbst.",
+              "Untertitel können jede Schrift Ihres Computers benutzen. Fehlen ihr Zeichen Ihrer Sprache, erscheint der ganze Text in einer ähnlichen Schrift.",
+              "Ein Foto in der Vorschau bleibt auf einem heißen Laptop nicht mehr schwarz.",
+            ],
+          },
+          { title: "Bitte prüfen Sie die Untertitel", text: "Nicht alle Sprachen sind gleich gut. Kasachische Sprache zum Beispiel wird schlechter erkannt, und bei vielen Sprachen kenne ich die Qualität noch nicht. Das Programm kennzeichnet sie in der Liste. Lesen Sie den Text bitte durch, bevor Sie das Video veröffentlichen." },
+          { title: "Wenn Sie eine ältere Version haben", text: "Laden Sie 2.7.1 von dieser Website und installieren Sie sie über die alte. Ihre Einstellungen und Projekte bleiben. Die Version 2.6.9 meldet sie Ihnen, wenn Sie das erlaubt haben; 2.6.8 nicht." },
+          { text: "Wenn etwas nicht funktioniert, schreiben Sie mir: vladimir@linart.club." },
+        ],
+        model: "",
+      },
+      ru: {
+        title: "LinArt Cut 2.7.1: видео из картинок",
+        short: "Папка с картинками становится видео, субтитры бывают на 96 языках, а фото с телефона и RAW открываются сами. Это по-прежнему бета.",
+        parts: [
+          { text: "Вышла новая версия LinArt Cut. Это по-прежнему бета, и она бесплатная, для работы тоже." },
+          {
+            title: "Что нового",
+            list: [
+              "Видео из картинок: перетащите папку, и программа сама поймёт, таймлапс это, анимация из отдельных кадров или фото для слайд-шоу. Можно сразу сохранить видео или монтировать дальше.",
+              "Прозрачный фон можно оставить: ProRes 4444 для монтажа или лёгкий файл WebM.",
+              "Для монтажа и больших экранов есть ProRes 422 HQ, H.265 10 бит и DXV.",
+              "Фото с телефона (HEIC) и RAW, например DNG, открываются сами. Это новое, и со всеми камерами я это не проверял.",
+              "Субтитры: на выбор 96 языков, есть и казахский. Если программа приняла язык речи за другой, выберите его сами.",
+              "Для субтитров подходит любой шрифт компьютера. Если в нём нет букв вашего языка, весь текст показывается похожим шрифтом.",
+              "Фото в просмотре больше не остаётся чёрным на горячем ноутбуке.",
+            ],
+          },
+          { title: "Проверяйте субтитры", text: "Языки получаются по-разному. Казахская речь, например, распознаётся хуже, а для многих языков я качества пока не знаю. Программа отмечает их в списке. Прочитайте текст, прежде чем публиковать видео." },
+          { title: "Если у вас более старая версия", text: "Скачайте 2.7.1 с этого сайта и установите поверх старой. Настройки и проекты останутся. Версия 2.6.9 сама сообщит о ней, если вы это разрешили, а 2.6.8 не сообщит." },
+          { text: "Если что-то не работает, напишите мне: vladimir@linart.club." },
+        ],
+        model: "",
+      },
+    },
+  },
+  {
     slug: "2-6-9",
     date: "2027-01-01",
     picture: {

@@ -51,6 +51,8 @@ export type CutRelease = {
   beta: boolean
   /** Archive with the source code of FFmpeg and its GPL parts; "" = none. */
   sourceUrl: string
+  /** Archive with the source code of LibRaw (RAW photos, LGPL); "" = none. */
+  rawSourceUrl: string
   /** false: the program does not look for updates, the pages must not promise it. */
   updatesItself: boolean
   /** true: file, url, size and sha256 are those of the installer; false: of the zip. */
@@ -107,7 +109,7 @@ async function loadRelease(): Promise<CutRelease | null> {
       console.error("cut: the program file has another size than announced")
       return null
     }
-    return { version: m.version, published: m.published || "", file: m.url, size: m.size, sha256: m.sha256, notes: m.notes || {}, url: `/cut/${m.url}`, beta: false, sourceUrl: "", updatesItself: true, installer: false, archive: null }
+    return { version: m.version, published: m.published || "", file: m.url, size: m.size, sha256: m.sha256, notes: m.notes || {}, url: `/cut/${m.url}`, beta: false, sourceUrl: "", rawSourceUrl: "", updatesItself: true, installer: false, archive: null }
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") console.error("cut: cannot read update.json", error)
     return null
